@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React-Bootstrap Slot 7 — 25 nhóm Components</title>
+    <!-- CDN cần Internet. Dùng cùng Bootstrap CSS 5.3.1 với bài Slot 4,5. -->
+    <link
+      id="bootstrap-css"
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+    <style>
+      /* Bố cục tài liệu; các ví dụ dùng kiểu Bootstrap mặc định. */
+      html {
+        scroll-padding-top: 80px;
+      }
+      .docs-header {
+        height: 64px;
+      }
+      .docs-layout {
+        width: 100%;
+        margin: 0;
+      }
+      .docs-content {
+        min-width: 0;
+        max-width: none;
+        margin-inline: 0;
+      }
+      #study-sidebar {
+        --bs-offcanvas-width: 280px;
+      }
+      #study-sidebar .nav-link {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.875rem;
+      }
+      pre {
+        padding: 1rem;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        overflow: auto;
+      }
+      pre code {
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (min-width: 992px) {
+        .docs-layout {
+          display: grid;
+          grid-template-columns: 250px minmax(0, 1fr);
+        }
+        #study-sidebar {
+          position: sticky;
+          top: 64px;
+          height: calc(100vh - 64px);
+          align-self: start;
+        }
+        #study-sidebar .offcanvas-body {
+          height: 100%;
+          overflow-y: auto;
+        }
+      }
+      @media print {
+        .docs-header,
+        #study-sidebar,
+        .copy-button {
+          display: none !important;
+        }
+        .docs-layout {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p id="loading" class="m-3 text-body-secondary" role="status">Đang tải React-Bootstrap từ CDN…</p>
+    <div id="load-error" class="alert alert-warning m-3" hidden="">
+      Chưa tải đủ thư viện. Hãy kết nối Internet rồi tải lại file.
+    </div>
+    <noscript><p class="alert alert-warning m-3">Bật JavaScript để mở tài liệu và chạy ví dụ.</p></noscript>
+    <div id="root"></div>
+
+    <!-- React-Bootstrap dùng state của React; không nạp bootstrap.bundle.js. -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/react-bootstrap@2.9.0/dist/react-bootstrap.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Babel giúp chạy JSX trực tiếp trong một file, không cần npm. -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.23.2/babel.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script id="examples-jsx" type="text/babel" data-presets="react">
+      const {
+        Container,
+        Row,
+        Col,
+        Button,
+        ButtonGroup,
+        ToggleButton,
+        ToggleButtonGroup,
+        Navbar,
+        Nav,
+        NavDropdown,
+        Tabs,
+        Tab,
+        Form,
+        InputGroup,
+        FloatingLabel,
+        Modal,
+        Alert,
+        Card,
+        Offcanvas,
+        Table,
+        Accordion,
+        Badge,
+        Breadcrumb,
+        ButtonToolbar,
+        Carousel,
+        CloseButton,
+        Dropdown,
+        DropdownButton,
+        SplitButton,
+        Figure,
+        Image,
+        ListGroup,
+        Overlay,
+        OverlayTrigger,
+        Tooltip,
+        Popover,
+        Pagination,
+        Placeholder,
+        ProgressBar,
+        Spinner,
+        Toast,
+        ToastContainer,
+      } = ReactBootstrap;
+
+      // EXAMPLE: DemoContainers
+      function DemoContainers() {
+        return (
+          <>
+            <Container className="border bg-body-tertiary p-3 mb-2">Container</Container>
+            <Container fluid className="border bg-body-tertiary p-3 mb-2">
+              Container fluid
+            </Container>
+            <Container fluid="md" className="border bg-body-tertiary p-3">
+              Container fluid="md"
+            </Container>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoAutoGrid
+      function DemoAutoGrid() {
+        return (
+          <Container fluid>
+            <Row className="g-2 mb-3">
+              <Col>
+                <div className="border bg-primary-subtle p-3 text-center">1 of 2</div>
+              </Col>
+              <Col>
+                <div className="border bg-primary-subtle p-3 text-center">2 of 2</div>
+              </Col>
+            </Row>
+            <Row className="g-2">
+              <Col>
+                <div className="border bg-success-subtle p-3 text-center">1 of 3</div>
+              </Col>
+              <Col>
+                <div className="border bg-success-subtle p-3 text-center">2 of 3</div>
+              </Col>
+              <Col>
+                <div className="border bg-success-subtle p-3 text-center">3 of 3</div>
+              </Col>
+            </Row>
+          </Container>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoResponsive
+      function DemoResponsive() {
+        const [width, setWidth] = React.useState(390);
+        const [frameBody, setFrameBody] = React.useState(null);
+        const frameHtml =
+          '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">' +
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">' +
+          "</head><body></body></html>";
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-2 mb-3">
+              {[390, 820, 1100].map((size) => (
+                <Button
+                  key={size}
+                  size="sm"
+                  variant="outline-primary"
+                  onClick={() => setWidth(size)}
+                  aria-pressed={width === size}
+                >
+                  {size}px
+                </Button>
+              ))}
+            </div>
+            <Form.Label htmlFor="grid-width">Khung thử: {width}px</Form.Label>
+            <Form.Range
+              id="grid-width"
+              min={320}
+              max={1440}
+              value={width}
+              onChange={(event) => setWidth(Number(event.target.value))}
+            />
+            <div className="overflow-x-auto border rounded">
+              <iframe
+                title="Thử React-Bootstrap Grid"
+                sandbox="allow-same-origin"
+                srcDoc={frameHtml}
+                style={{ width, height: 300, border: 0, display: "block" }}
+                onLoad={(event) => setFrameBody(event.currentTarget.contentDocument.body)}
+              />
+            </div>
+            {frameBody &&
+              ReactDOM.createPortal(
+                <Container fluid className="p-3">
+                  <p className="small">xs=12, md=6, lg=4</p>
+                  <Row className="g-2 mb-3">
+                    {["A", "B", "C"].map((name) => (
+                      <Col key={name} xs={12} md={6} lg={4}>
+                        <div className="border bg-primary-subtle p-3 text-center">{name}</div>
+                      </Col>
+                    ))}
+                  </Row>
+                  <p className="small">Từ sm: 8/4; dưới sm: xếp dọc</p>
+                  <Row className="g-2 mb-3">
+                    <Col sm={8}>
+                      <div className="border bg-success-subtle p-3">sm=8</div>
+                    </Col>
+                    <Col sm={4}>
+                      <div className="border bg-success-subtle p-3">sm=4</div>
+                    </Col>
+                  </Row>
+                  <Row className="g-2">
+                    {[1, 2, 3].map((number) => (
+                      <Col key={number} sm>
+                        <div className="border bg-body-tertiary p-2">sm=true</div>
+                      </Col>
+                    ))}
+                  </Row>
+                </Container>,
+                frameBody,
+              )}
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoButtons
+      function DemoButtons() {
+        const [count, setCount] = React.useState(0);
+        const [loading, setLoading] = React.useState(false);
+        const [active, setActive] = React.useState(false);
+        const variants = [
+          "primary",
+          "secondary",
+          "success",
+          "warning",
+          "danger",
+          "info",
+          "light",
+          "dark",
+          "link",
+        ];
+        React.useEffect(() => {
+          if (!loading) return;
+          const timer = setTimeout(() => setLoading(false), 1500);
+          return () => clearTimeout(timer);
+        }, [loading]);
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-2 mb-3">
+              {variants.map((variant) => (
+                <Button key={variant} variant={variant} onClick={() => setCount(count + 1)}>
+                  {variant}
+                </Button>
+              ))}
+            </div>
+            <div className="d-flex flex-wrap gap-2 mb-3">
+              {variants
+                .filter((variant) => variant !== "link")
+                .map((variant) => (
+                  <Button key={variant} variant={"outline-" + variant} onClick={() => setCount(count + 1)}>
+                    {"outline-" + variant}
+                  </Button>
+                ))}
+            </div>
+            <div className="d-flex flex-wrap gap-2 align-items-center mb-3">
+              <Button size="lg" onClick={() => setCount(count + 1)}>
+                Nút lớn
+              </Button>
+              <Button size="sm" onClick={() => setCount(count + 1)}>
+                Nút nhỏ
+              </Button>
+              <Button disabled>Nút disabled</Button>
+              <Button
+                active={active}
+                variant="outline-primary"
+                aria-pressed={active}
+                onClick={() => setActive(!active)}
+              >
+                Active: {active ? "bật" : "tắt"}
+              </Button>
+              <Button disabled={loading} onClick={() => setLoading(true)}>
+                {loading ? "Đang tải…" : "Loading state"}
+              </Button>
+              <Button as="a" href="#buttons" variant="link" onClick={() => setCount(count + 1)}>
+                Button dạng link
+              </Button>
+            </div>
+            <div className="d-grid gap-2 mb-3">
+              <Button variant="outline-secondary" onClick={() => setCount(count + 1)}>
+                Nút rộng toàn hàng bằng d-grid
+              </Button>
+            </div>
+            <p className="mb-0" role="status">
+              Số lần nhấn: {count}
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoToggles
+      function DemoToggles() {
+        const [checked, setChecked] = React.useState(false);
+        const [outline, setOutline] = React.useState(false);
+        const [radio, setRadio] = React.useState("1");
+        const radios = [
+          { name: "Active", value: "1" },
+          { name: "Radio 2", value: "2" },
+          { name: "Radio 3", value: "3" },
+        ];
+        return (
+          <>
+            <div className="d-flex gap-2 flex-wrap mb-3">
+              <ToggleButton
+                id="filled-check"
+                type="checkbox"
+                value="filled"
+                variant="secondary"
+                checked={checked}
+                onChange={(event) => setChecked(event.currentTarget.checked)}
+              >
+                Checkbox: {checked ? "Đã chọn" : "Chưa chọn"}
+              </ToggleButton>
+              <ToggleButton
+                id="outline-check"
+                type="checkbox"
+                value="outline"
+                variant="outline-primary"
+                checked={outline}
+                onChange={(event) => setOutline(event.currentTarget.checked)}
+              >
+                Outline checkbox
+              </ToggleButton>
+            </div>
+            <p className="small mb-2">Radio dạng nút:</p>
+            <ButtonGroup className="mb-3">
+              {radios.map((item) => (
+                <ToggleButton
+                  key={item.value}
+                  id={"radio-" + item.value}
+                  type="radio"
+                  name="normal-radio"
+                  variant="secondary"
+                  value={item.value}
+                  checked={radio === item.value}
+                  onChange={(event) => setRadio(event.currentTarget.value)}
+                >
+                  {item.name}
+                </ToggleButton>
+              ))}
+            </ButtonGroup>
+            <p className="small mb-2">Radio outline, dùng cùng state:</p>
+            <ButtonGroup>
+              {radios.map((item, index) => (
+                <ToggleButton
+                  key={item.value}
+                  id={"outline-radio-" + item.value}
+                  type="radio"
+                  name="outline-radio"
+                  variant={index % 2 ? "outline-success" : "outline-danger"}
+                  value={item.value}
+                  checked={radio === item.value}
+                  onChange={(event) => setRadio(event.currentTarget.value)}
+                >
+                  {item.name}
+                </ToggleButton>
+              ))}
+            </ButtonGroup>
+            <p className="small mt-3 mb-0" role="status">
+              Giá trị radio: {radio}
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoControlModes
+      function DemoControlModes() {
+        const [value, setValue] = React.useState([1, 3]);
+        const [snapshot, setSnapshot] = React.useState(null);
+        const uncontrolled = React.useRef(null);
+        return (
+          <Row className="g-4">
+            <Col md={6}>
+              <h3 className="h6">Uncontrolled: defaultValue</h3>
+              <div ref={uncontrolled}>
+                <ToggleButtonGroup type="checkbox" defaultValue={[1, 2]} className="mb-3">
+                  {[1, 2, 3].map((number) => (
+                    <ToggleButton
+                      key={number}
+                      id={"un-check-" + number}
+                      value={number}
+                      variant="outline-secondary"
+                    >
+                      {number}
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonGroup>
+                <div>
+                  <ToggleButtonGroup type="radio" name="uncontrolled-options" defaultValue={1}>
+                    {[1, 2].map((number) => (
+                      <ToggleButton
+                        key={number}
+                        id={"un-radio-" + number}
+                        value={number}
+                        variant="outline-secondary"
+                      >
+                        Radio {number}
+                      </ToggleButton>
+                    ))}
+                  </ToggleButtonGroup>
+                </div>
+              </div>
+              <Button
+                size="sm"
+                variant="outline-secondary"
+                className="mt-3"
+                onClick={() => {
+                  const selected = [...uncontrolled.current.querySelectorAll("input:checked")].map(
+                    (input) => input.value,
+                  );
+                  setSnapshot(selected);
+                }}
+              >
+                Đọc lựa chọn hiện tại
+              </Button>
+              {snapshot && <p className="small mt-2">Snapshot: {JSON.stringify(snapshot)}</p>}
+            </Col>
+            <Col md={6}>
+              <h3 className="h6">Controlled: value + onChange</h3>
+              <ToggleButtonGroup type="checkbox" value={value} onChange={setValue} className="mb-3">
+                {[1, 2, 3].map((number) => (
+                  <ToggleButton
+                    key={number}
+                    id={"control-" + number}
+                    value={number}
+                    variant="outline-primary"
+                  >
+                    {number}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonGroup>
+              <p className="small" role="status">
+                State: {JSON.stringify(value)}
+              </p>
+              <Button size="sm" variant="outline-primary" onClick={() => setValue([1, 3])}>
+                Đặt lại state [1,3]
+              </Button>
+            </Col>
+          </Row>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoNavbar
+      function DemoNavbar() {
+        const [selected, setSelected] = React.useState("home");
+        return (
+          <>
+            <Navbar expand="lg" collapseOnSelect className="bg-body-tertiary border rounded">
+              <Container fluid>
+                <Navbar.Brand href="#navbar">React-Bootstrap</Navbar.Brand>
+                <Navbar.Toggle aria-controls="example-navbar" label="Bật/tắt menu ví dụ" />
+                <Navbar.Collapse id="example-navbar">
+                  <Nav className="me-auto" activeKey={selected} onSelect={setSelected}>
+                    <Nav.Link eventKey="home">Home</Nav.Link>
+                    <Nav.Link eventKey="link">Link</Nav.Link>
+                    <NavDropdown title="Dropdown" id="example-dropdown">
+                      <NavDropdown.Item eventKey="action">Action</NavDropdown.Item>
+                      <NavDropdown.Item eventKey="another">Another action</NavDropdown.Item>
+                      <NavDropdown.Item eventKey="something">Something</NavDropdown.Item>
+                      <NavDropdown.Divider />
+                      <NavDropdown.Item eventKey="separated">Separated link</NavDropdown.Item>
+                    </NavDropdown>
+                  </Nav>
+                </Navbar.Collapse>
+              </Container>
+            </Navbar>
+            <p className="small mt-3 mb-0" role="status">
+              Đã chọn: {selected}
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoNavs
+      function DemoNavs() {
+        const [selected, setSelected] = React.useState("home");
+        const [variant, setVariant] = React.useState("pills");
+        const [fill, setFill] = React.useState(false);
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <Form.Select
+                value={variant}
+                onChange={(event) => setVariant(event.target.value)}
+                aria-label="Kiểu Nav"
+                style={{ width: "auto" }}
+              >
+                <option value="">Mặc định</option>
+                <option value="tabs">Tabs</option>
+                <option value="pills">Pills</option>
+                <option value="underline">Underline</option>
+              </Form.Select>
+              <Form.Check
+                id="nav-fill"
+                label="Fill: chia đều chiều rộng"
+                checked={fill}
+                onChange={(event) => setFill(event.target.checked)}
+              />
+            </div>
+            <Nav variant={variant || undefined} fill={fill} activeKey={selected} onSelect={setSelected}>
+              <Nav.Item>
+                <Nav.Link eventKey="home">Active</Nav.Link>
+              </Nav.Item>
+              <Nav.Item>
+                <Nav.Link eventKey="option2">Option 2</Nav.Link>
+              </Nav.Item>
+              <NavDropdown title="Dropdown" id="nav-dropdown">
+                <NavDropdown.Item eventKey="more">Hello there!</NavDropdown.Item>
+              </NavDropdown>
+              <Nav.Item>
+                <Nav.Link eventKey="disabled" disabled>
+                  Disabled
+                </Nav.Link>
+              </Nav.Item>
+            </Nav>
+            <p className="small mt-3 mb-0" role="status">
+              eventKey: {selected}
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoTabs
+      function DemoTabs() {
+        const [key, setKey] = React.useState("home");
+        return (
+          <Tabs id="content-tabs" activeKey={key} onSelect={setKey} className="mb-3">
+            <Tab eventKey="home" title="Home">
+              <p className="mb-0">Home: Grid và Layout.</p>
+            </Tab>
+            <Tab eventKey="profile" title="Profile">
+              <p className="mb-0">Profile: Form và các component.</p>
+            </Tab>
+            <Tab eventKey="contact" title="Contact">
+              <p className="mb-0">Contact: nội dung thay đổi theo eventKey.</p>
+            </Tab>
+            <Tab eventKey="disabled" title="Disabled" disabled>
+              Không mở được tab này.
+            </Tab>
+          </Tabs>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoFormControls
+      function DemoFormControls() {
+        const [email, setEmail] = React.useState("");
+        const [major, setMajor] = React.useState("SE");
+        const [skills, setSkills] = React.useState(["React"]);
+        const [active, setActive] = React.useState(true);
+        const [mode, setMode] = React.useState("online");
+        const [level, setLevel] = React.useState(50);
+        return (
+          <Form onSubmit={(event) => event.preventDefault()}>
+            <Row className="g-3">
+              <Form.Group as={Col} md={6} controlId="controls-email">
+                <Form.Label>Email</Form.Label>
+                <Form.Control
+                  type="email"
+                  placeholder="name@example.com"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+                <Form.Text>Form.Text dùng cho lời nhắc dưới ô nhập.</Form.Text>
+              </Form.Group>
+              <Form.Group as={Col} md={6} controlId="controls-major">
+                <Form.Label>Chuyên ngành</Form.Label>
+                <Form.Select value={major} onChange={(event) => setMajor(event.target.value)}>
+                  <option value="SE">SE</option>
+                  <option value="AI">AI</option>
+                  <option value="GD">GD</option>
+                </Form.Select>
+              </Form.Group>
+              <Form.Group as={Col} md={6} controlId="controls-description">
+                <Form.Label>Mô tả</Form.Label>
+                <Form.Control as="textarea" rows={3} placeholder="Nhập ghi chú…" />
+              </Form.Group>
+              <Form.Group as={Col} md={6} controlId="controls-skills">
+                <Form.Label>Listbox chọn nhiều</Form.Label>
+                <Form.Select
+                  multiple
+                  size={3}
+                  value={skills}
+                  onChange={(event) =>
+                    setSkills([...event.target.selectedOptions].map((option) => option.value))
+                  }
+                >
+                  <option>React</option>
+                  <option>Bootstrap</option>
+                  <option>JavaScript</option>
+                </Form.Select>
+                <Form.Text>Giữ Ctrl hoặc Cmd để chọn nhiều mục.</Form.Text>
+              </Form.Group>
+              <Col md={6}>
+                <Form.Check
+                  id="controls-active"
+                  label="Đang hoạt động"
+                  checked={active}
+                  onChange={(event) => setActive(event.target.checked)}
+                />
+                <Form.Check
+                  type="radio"
+                  id="mode-online"
+                  name="study-mode"
+                  label="Online"
+                  checked={mode === "online"}
+                  onChange={() => setMode("online")}
+                />
+                <Form.Check
+                  type="radio"
+                  id="mode-offline"
+                  name="study-mode"
+                  label="Offline"
+                  checked={mode === "offline"}
+                  onChange={() => setMode("offline")}
+                />
+              </Col>
+              <Col md={6}>
+                <Form.Label htmlFor="controls-range">Mức độ: {level}</Form.Label>
+                <Form.Range
+                  id="controls-range"
+                  min={0}
+                  max={100}
+                  value={level}
+                  onChange={(event) => setLevel(Number(event.target.value))}
+                />
+              </Col>
+            </Row>
+            <p className="small mt-3 mb-0" role="status">
+              State: {JSON.stringify({ email, major, skills, active, mode, level })}
+            </p>
+          </Form>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoInputGroups
+      function DemoInputGroups() {
+        return (
+          <Row className="g-4">
+            <Col md={6}>
+              <Form.Label htmlFor="group-user">Input Group</Form.Label>
+              <InputGroup className="mb-3">
+                <InputGroup.Text id="username-prefix">@</InputGroup.Text>
+                <Form.Control id="group-user" placeholder="Username" aria-describedby="username-prefix" />
+              </InputGroup>
+              <InputGroup className="mb-3">
+                <Form.Control aria-label="Tên email" placeholder="Tên email" />
+                <InputGroup.Text>@example.com</InputGroup.Text>
+              </InputGroup>
+              <InputGroup>
+                <InputGroup.Text>$</InputGroup.Text>
+                <Form.Control type="number" min={0} aria-label="Số tiền" />
+                <InputGroup.Text>.00</InputGroup.Text>
+              </InputGroup>
+            </Col>
+            <Col md={6}>
+              <FloatingLabel controlId="floating-email" label="Email address" className="mb-3">
+                <Form.Control type="email" placeholder="name@example.com" />
+              </FloatingLabel>
+              <FloatingLabel controlId="floating-password" label="Mật khẩu minh họa">
+                <Form.Control type="password" placeholder="Password" aria-describedby="password-hint" />
+              </FloatingLabel>
+              <Form.Text id="password-hint">FloatingLabel cần placeholder trên Form.Control.</Form.Text>
+            </Col>
+          </Row>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoValidation
+      function DemoValidation() {
+        const [validated, setValidated] = React.useState(false);
+        const [result, setResult] = React.useState(null);
+        function handleSubmit(event) {
+          event.preventDefault();
+          const form = event.currentTarget;
+          form.elements.fullName.setCustomValidity(
+            form.elements.fullName.value.trim().length >= 2 ? "" : "Tên quá ngắn",
+          );
+          setValidated(true);
+          if (!form.checkValidity()) {
+            setResult(null);
+            form.querySelector(":invalid").focus();
+            return;
+          }
+          const fields = new FormData(form);
+          setResult({ hoTen: fields.get("fullName").trim(), email: fields.get("email") });
+        }
+        return (
+          <>
+            <Form
+              noValidate
+              validated={validated}
+              onSubmit={handleSubmit}
+              onReset={() => {
+                setValidated(false);
+                setResult(null);
+              }}
+            >
+              <Row className="g-3 mb-3">
+                <Form.Group as={Col} md={6} controlId="valid-name">
+                  <Form.Label>Họ tên</Form.Label>
+                  <Form.Control
+                    name="fullName"
+                    required
+                    placeholder="Ít nhất 2 ký tự"
+                    onChange={(event) => event.target.setCustomValidity("")}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    Nhập họ tên từ 2 ký tự, không chỉ khoảng trắng.
+                  </Form.Control.Feedback>
+                </Form.Group>
+                <Form.Group as={Col} md={6} controlId="valid-email">
+                  <Form.Label>Email</Form.Label>
+                  <Form.Control name="email" required type="email" placeholder="ban@example.com" />
+                  <Form.Control.Feedback type="invalid">Email chưa hợp lệ.</Form.Control.Feedback>
+                </Form.Group>
+              </Row>
+              <Button type="submit">Gửi thử</Button>{" "}
+              <Button type="reset" variant="outline-secondary">
+                Đặt lại
+              </Button>
+            </Form>
+            {result && (
+              <Alert variant="success" className="mt-3 mb-0" role="status">
+                Đã nhận: {JSON.stringify(result)}
+              </Alert>
+            )}
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoModal
+      function DemoModal() {
+        const [show, setShow] = React.useState(false);
+        const [withForm, setWithForm] = React.useState(false);
+        const [email, setEmail] = React.useState("");
+        const [note, setNote] = React.useState("");
+        const [saved, setSaved] = React.useState("");
+        const [size, setSize] = React.useState("");
+        const [staticBackdrop, setStaticBackdrop] = React.useState(false);
+        const [scrollable, setScrollable] = React.useState(false);
+        const [fullscreen, setFullscreen] = React.useState(false);
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <Form.Select
+                aria-label="Kích thước Modal"
+                value={size}
+                onChange={(event) => setSize(event.target.value)}
+                style={{ width: "auto" }}
+              >
+                <option value="">Mặc định</option>
+                <option value="sm">sm</option>
+                <option value="lg">lg</option>
+                <option value="xl">xl</option>
+              </Form.Select>
+              <Form.Check
+                id="modal-static"
+                label="Static backdrop"
+                checked={staticBackdrop}
+                onChange={(event) => setStaticBackdrop(event.target.checked)}
+              />
+              <Form.Check
+                id="modal-scroll"
+                label="Nội dung cuộn"
+                checked={scrollable}
+                onChange={(event) => setScrollable(event.target.checked)}
+              />
+              <Form.Check
+                id="modal-fullscreen"
+                label="Toàn màn hình"
+                checked={fullscreen}
+                onChange={(event) => setFullscreen(event.target.checked)}
+              />
+            </div>
+            <Button
+              onClick={() => {
+                setWithForm(false);
+                setShow(true);
+              }}
+            >
+              Mở Modal
+            </Button>{" "}
+            <Button
+              variant="outline-primary"
+              onClick={() => {
+                setWithForm(true);
+                setShow(true);
+              }}
+            >
+              Modal có form
+            </Button>
+            {saved && (
+              <p className="small mt-3 mb-0" role="status">
+                {saved}
+              </p>
+            )}
+            <Modal
+              show={show}
+              onHide={() => setShow(false)}
+              size={size || undefined}
+              centered
+              scrollable={scrollable}
+              fullscreen={fullscreen}
+              backdrop={staticBackdrop ? "static" : true}
+              keyboard={!staticBackdrop}
+            >
+              <Modal.Header closeButton>
+                <Modal.Title>{withForm ? "Modal có form" : "Modal title"}</Modal.Title>
+              </Modal.Header>
+              <Modal.Body>
+                {withForm ? (
+                  <>
+                    <Form.Group controlId="modal-email" className="mb-3">
+                      <Form.Label>Email</Form.Label>
+                      <Form.Control
+                        autoFocus
+                        type="email"
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                      />
+                    </Form.Group>
+                    <Form.Group controlId="modal-description">
+                      <Form.Label>Ghi chú</Form.Label>
+                      <Form.Control
+                        as="textarea"
+                        rows={3}
+                        value={note}
+                        onChange={(event) => setNote(event.target.value)}
+                      />
+                    </Form.Group>
+                  </>
+                ) : (
+                  <p>Modal body text goes here.</p>
+                )}
+                {scrollable &&
+                  Array.from({ length: 15 }, (_, index) => (
+                    <p key={index}>
+                      Đoạn minh họa {index + 1}: cuộn riêng trong Modal.Body khi nội dung dài.
+                    </p>
+                  ))}
+              </Modal.Body>
+              <Modal.Footer>
+                <Button variant="secondary" onClick={() => setShow(false)}>
+                  Đóng
+                </Button>
+                <Button
+                  onClick={() => {
+                    setSaved(withForm ? "Đã lưu: " + email + " — " + note : "Đã lưu thay đổi.");
+                    setShow(false);
+                  }}
+                >
+                  Lưu thay đổi
+                </Button>
+              </Modal.Footer>
+            </Modal>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoAlerts
+      function DemoAlerts() {
+        const [show, setShow] = React.useState(true);
+        return (
+          <>
+            {["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"].map(
+              (variant) => (
+                <Alert key={variant} variant={variant} className="py-2 mb-2">
+                  Alert {variant}
+                </Alert>
+              ),
+            )}
+            <Alert variant="success" show={show} dismissible onClose={() => setShow(false)} className="mt-3">
+              <Alert.Heading>My Alert</Alert.Heading>
+              <p>Alert có tiêu đề, nội dung và nút đóng.</p>
+              <hr />
+              <div className="d-flex justify-content-end">
+                <Button variant="outline-success" onClick={() => setShow(false)}>
+                  Đóng Alert
+                </Button>
+              </div>
+            </Alert>
+            {!show && (
+              <Button variant="outline-success" onClick={() => setShow(true)}>
+                Hiện lại Alert
+              </Button>
+            )}
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoCards
+      function DemoCards() {
+        const [selected, setSelected] = React.useState(null);
+        const [decoration, setDecoration] = React.useState(true);
+        const [tone, setTone] = React.useState("");
+        const products = [
+          {
+            id: 1,
+            name: "Sản phẩm A",
+            price: 100,
+            image:
+              "https://images.unsplash.com/photo-1753496980924-de92206c54c9?auto=format&fit=crop&w=800&h=450&q=75",
+          },
+          {
+            id: 2,
+            name: "Sản phẩm B",
+            price: 200,
+            image:
+              "https://images.unsplash.com/photo-1627702735043-164607ddcc53?auto=format&fit=crop&w=800&h=450&q=75",
+          },
+          {
+            id: 3,
+            name: "Sản phẩm C",
+            price: 300,
+            image:
+              "https://images.unsplash.com/photo-1722445716692-99fcdf65c541?auto=format&fit=crop&w=800&h=450&q=75",
+          },
+        ];
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <Form.Check
+                id="card-decoration"
+                label="Header / Footer / ListGroup"
+                checked={decoration}
+                onChange={(event) => setDecoration(event.target.checked)}
+              />
+              <Form.Select
+                aria-label="Màu Card"
+                value={tone}
+                onChange={(event) => setTone(event.target.value)}
+                style={{ width: "auto" }}
+              >
+                <option value="">Mặc định</option>
+                <option value="primary">Primary</option>
+                <option value="dark">Dark</option>
+              </Form.Select>
+            </div>
+            <Row className="g-3">
+              {products.map((product) => (
+                <Col key={product.id} xs={12} md={6} lg={4}>
+                  <Card
+                    className="h-100"
+                    bg={tone || undefined}
+                    text={tone ? "white" : undefined}
+                    border={tone || undefined}
+                  >
+                    {decoration && <Card.Header>Sản phẩm nổi bật</Card.Header>}
+                    <Card.Img
+                      variant="top"
+                      src={product.image}
+                      alt={"Ảnh ô tô minh họa " + product.name}
+                      width={800}
+                      height={450}
+                      loading="lazy"
+                      className="img-fluid"
+                    />
+                    <Card.Body className="d-flex flex-column align-items-start">
+                      <Card.Title>{product.name}</Card.Title>
+                      <Card.Subtitle className="mb-2">Card.Subtitle</Card.Subtitle>
+                      <Card.Text>Giá minh họa: {product.price} điểm.</Card.Text>
+                      <Button
+                        variant={tone ? "light" : "primary"}
+                        className="mt-auto"
+                        onClick={() => setSelected(product)}
+                      >
+                        Xem chi tiết
+                      </Button>
+                    </Card.Body>
+                    {decoration && (
+                      <>
+                        <ListGroup variant="flush">
+                          <ListGroup.Item>Thông tin bổ sung</ListGroup.Item>
+                        </ListGroup>
+                        <Card.Footer>Card.Footer</Card.Footer>
+                      </>
+                    )}
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+            <Modal show={selected !== null} onHide={() => setSelected(null)} centered>
+              <Modal.Header closeButton>
+                <Modal.Title>{selected?.name}</Modal.Title>
+              </Modal.Header>
+              <Modal.Body>Giá minh họa: {selected?.price} điểm.</Modal.Body>
+              <Modal.Footer>
+                <Button variant="secondary" onClick={() => setSelected(null)}>
+                  Đóng
+                </Button>
+              </Modal.Footer>
+            </Modal>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoExercise
+      function DemoExercise() {
+        const [name, setName] = React.useState("");
+        const [major, setMajor] = React.useState("SE");
+        const [students, setStudents] = React.useState([]);
+        const [selected, setSelected] = React.useState(null);
+        function handleSubmit(event) {
+          event.preventDefault();
+          if (name.trim().length < 2) return;
+          setStudents([...students, { id: Date.now(), name: name.trim(), major }]);
+          setName("");
+        }
+        return (
+          <>
+            <Form onSubmit={handleSubmit}>
+              <Row className="g-3 align-items-end">
+                <Form.Group as={Col} md={6} controlId="exercise-name">
+                  <Form.Label>Họ tên</Form.Label>
+                  <Form.Control
+                    required
+                    minLength={2}
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                  />
+                </Form.Group>
+                <Form.Group as={Col} md={3} controlId="exercise-major">
+                  <Form.Label>Chuyên ngành</Form.Label>
+                  <Form.Select value={major} onChange={(event) => setMajor(event.target.value)}>
+                    <option>SE</option>
+                    <option>AI</option>
+                    <option>GD</option>
+                  </Form.Select>
+                </Form.Group>
+                <Col md={3}>
+                  <Button type="submit" disabled={name.trim().length < 2}>
+                    Thêm sinh viên
+                  </Button>
+                </Col>
+              </Row>
+            </Form>
+            <Alert variant="info" className="mt-3">
+              Có {students.length} sinh viên trong phiên này.
+            </Alert>
+            <Row className="g-3">
+              {students.map((student) => (
+                <Col key={student.id} md={6} lg={4}>
+                  <Card>
+                    <Card.Body>
+                      <Card.Title>{student.name}</Card.Title>
+                      <Card.Text>{student.major}</Card.Text>
+                      <Button variant="outline-primary" onClick={() => setSelected(student)}>
+                        Xem sinh viên
+                      </Button>
+                    </Card.Body>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+            <Modal show={selected !== null} onHide={() => setSelected(null)}>
+              <Modal.Header closeButton>
+                <Modal.Title>Chi tiết sinh viên</Modal.Title>
+              </Modal.Header>
+              <Modal.Body>
+                {selected?.name} — {selected?.major}
+              </Modal.Body>
+            </Modal>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoAccordion
+      function DemoAccordion() {
+        const [key, setKey] = React.useState("0");
+        const [multiple, setMultiple] = React.useState(false);
+        const [flush, setFlush] = React.useState(false);
+        return (
+          <>
+            <div className="d-flex gap-3 flex-wrap mb-3">
+              <Form.Check
+                id="accordion-flush"
+                label="Flush"
+                checked={flush}
+                onChange={(event) => setFlush(event.target.checked)}
+              />
+              <Form.Check
+                id="accordion-multiple"
+                label="Mở nhiều mục"
+                checked={multiple}
+                onChange={(event) => {
+                  const enabled = event.target.checked;
+                  setKey(enabled ? (key ? [key] : []) : Array.isArray(key) ? key[0] || null : key);
+                  setMultiple(enabled);
+                }}
+              />
+              <Button size="sm" variant="outline-secondary" onClick={() => setKey(multiple ? [] : null)}>
+                Đóng tất cả
+              </Button>
+            </div>
+            <Accordion activeKey={key} onSelect={setKey} alwaysOpen={multiple} flush={flush}>
+              {["Container và Grid", "Props và State", "Component tái sử dụng"].map((title, index) => (
+                <Accordion.Item key={title} eventKey={String(index)}>
+                  <Accordion.Header>{title}</Accordion.Header>
+                  <Accordion.Body>
+                    Nội dung mục {index + 1}. eventKey xác định mục; activeKey điều khiển trạng thái mở.
+                  </Accordion.Body>
+                </Accordion.Item>
+              ))}
+            </Accordion>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoBadges
+      function DemoBadges() {
+        const [count, setCount] = React.useState(3);
+        const [pill, setPill] = React.useState(true);
+        return (
+          <>
+            <h3 className="h5">
+              Thông báo <Badge bg="secondary">New</Badge>
+            </h3>
+            <div className="d-flex flex-wrap gap-2 mb-3">
+              {["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"].map(
+                (color) => (
+                  <Badge
+                    key={color}
+                    bg={color}
+                    pill={pill}
+                    text={["warning", "info", "light"].includes(color) ? "dark" : undefined}
+                  >
+                    {color}
+                  </Badge>
+                ),
+              )}
+            </div>
+            <Form.Check
+              id="badge-pill"
+              label="Bo tròn pill"
+              checked={pill}
+              onChange={(event) => setPill(event.target.checked)}
+              className="mb-3"
+            />
+            <Button onClick={() => setCount(count + 1)}>
+              Thêm thông báo{" "}
+              <Badge bg="light" text="dark">
+                {count}
+              </Badge>
+              <span className="visually-hidden"> thông báo</span>
+            </Button>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoBreadcrumbs
+      function DemoBreadcrumbs() {
+        const fullPath = ["Trang chủ", "Thư viện", "Dữ liệu"];
+        const [path, setPath] = React.useState(fullPath);
+        return (
+          <>
+            <Breadcrumb>
+              {path.map((name, index) => (
+                <Breadcrumb.Item
+                  key={name}
+                  active={index === path.length - 1}
+                  href="#breadcrumbs"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setPath(path.slice(0, index + 1));
+                  }}
+                >
+                  {name}
+                </Breadcrumb.Item>
+              ))}
+            </Breadcrumb>
+            <Button size="sm" variant="outline-primary" onClick={() => setPath(fullPath)}>
+              Mở lại Dữ liệu
+            </Button>
+            <p className="small mt-2 mb-0" role="status">
+              Đường dẫn hiện tại: {path.join(" / ")}
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoButtonGroups
+      function DemoButtonGroups() {
+        const [size, setSize] = React.useState("");
+        const [vertical, setVertical] = React.useState(false);
+        const [selected, setSelected] = React.useState("Giữa");
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <Form.Select
+                aria-label="Kích thước nhóm nút"
+                value={size}
+                onChange={(event) => setSize(event.target.value)}
+                style={{ width: "auto" }}
+              >
+                <option value="">Mặc định</option>
+                <option value="sm">sm</option>
+                <option value="lg">lg</option>
+              </Form.Select>
+              <Form.Check
+                id="group-vertical"
+                label="Nhóm dọc"
+                checked={vertical}
+                onChange={(event) => setVertical(event.target.checked)}
+              />
+            </div>
+            <ButtonToolbar className="gap-3" aria-label="Thanh công cụ ví dụ">
+              <ButtonGroup size={size || undefined} vertical={vertical} aria-label="Chọn vị trí">
+                {["Trái", "Giữa", "Phải"].map((name) => (
+                  <Button
+                    key={name}
+                    variant="outline-primary"
+                    active={selected === name}
+                    onClick={() => setSelected(name)}
+                  >
+                    {name}
+                  </Button>
+                ))}
+              </ButtonGroup>
+              <ButtonGroup size={size || undefined} vertical={vertical} aria-label="Nhóm có Dropdown">
+                <Button variant="secondary" onClick={() => setSelected("Lưu")}>
+                  Lưu
+                </Button>
+                <DropdownButton
+                  as={ButtonGroup}
+                  title="Thêm"
+                  id="group-dropdown"
+                  variant="secondary"
+                  onSelect={setSelected}
+                >
+                  <Dropdown.Item eventKey="Sao chép">Sao chép</Dropdown.Item>
+                  <Dropdown.Item eventKey="Chia sẻ">Chia sẻ</Dropdown.Item>
+                </DropdownButton>
+              </ButtonGroup>
+            </ButtonToolbar>
+            <p className="small mt-3 mb-0" role="status">
+              Đã chọn: {selected}
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoCarousel
+      function DemoCarousel() {
+        const [index, setIndex] = React.useState(0);
+        const [running, setRunning] = React.useState(false);
+        const [fade, setFade] = React.useState(false);
+        const [animated, setAnimated] = React.useState(true);
+        const [dark, setDark] = React.useState(false);
+        const photos = [
+          "https://images.unsplash.com/photo-1753496980924-de92206c54c9?auto=format&fit=crop&w=960&h=360&q=75",
+          "https://images.unsplash.com/photo-1627702735043-164607ddcc53?auto=format&fit=crop&w=960&h=360&q=75",
+          "https://images.unsplash.com/photo-1722445716692-99fcdf65c541?auto=format&fit=crop&w=960&h=360&q=75",
+        ];
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 mb-3">
+              <Form.Check
+                id="carousel-running"
+                label="Tự chạy"
+                checked={running}
+                onChange={(event) => setRunning(event.target.checked)}
+              />
+              <Form.Check
+                id="carousel-fade"
+                label="Crossfade"
+                checked={fade}
+                onChange={(event) => setFade(event.target.checked)}
+              />
+              <Form.Check
+                id="carousel-slide"
+                label="Hiệu ứng"
+                checked={animated}
+                onChange={(event) => setAnimated(event.target.checked)}
+              />
+              <Form.Check
+                id="carousel-dark"
+                label="Nút tối"
+                checked={dark}
+                onChange={(event) => setDark(event.target.checked)}
+              />
+            </div>
+            <Carousel
+              activeIndex={index}
+              onSelect={setIndex}
+              interval={running ? 2500 : null}
+              fade={fade}
+              slide={animated}
+              variant={dark ? "dark" : undefined}
+            >
+              {photos.map((photo, item) => (
+                <Carousel.Item key={photo} interval={item === 1 ? 3500 : 2500}>
+                  <img
+                    className="d-block w-100"
+                    src={photo}
+                    width={960}
+                    height={360}
+                    style={{ height: "auto" }}
+                    alt={"Ô tô minh họa slide " + (item + 1)}
+                    loading="lazy"
+                  />
+                  <Carousel.Caption className="bg-dark bg-opacity-75 rounded p-2 text-white">
+                    <h3 className="h5">Slide {item + 1}</h3>
+                    <p className="mb-0 d-none d-sm-block">Ảnh, caption, nút chuyển và indicators.</p>
+                  </Carousel.Caption>
+                </Carousel.Item>
+              ))}
+            </Carousel>
+            <p className="small mt-2 mb-0" role="status">
+              Đang xem slide {index + 1} / 3.
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoCloseButton
+      function DemoCloseButton() {
+        const [visible, setVisible] = React.useState(true);
+        const [disabled, setDisabled] = React.useState(false);
+        const [white, setWhite] = React.useState(false);
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 mb-3">
+              <Form.Check
+                id="close-disabled"
+                label="Disabled"
+                checked={disabled}
+                onChange={(event) => setDisabled(event.target.checked)}
+              />
+              <Form.Check
+                id="close-white"
+                label="Nút trắng trên nền tối"
+                checked={white}
+                onChange={(event) => setWhite(event.target.checked)}
+              />
+            </div>
+            {visible ? (
+              <div
+                className={
+                  "d-flex align-items-center justify-content-between border rounded p-3 " +
+                  (white ? "bg-dark text-white" : "bg-body-tertiary")
+                }
+              >
+                <span>Khung nội dung có nút đóng.</span>
+                <CloseButton
+                  aria-label="Đóng khung minh họa"
+                  disabled={disabled}
+                  variant={white ? "white" : undefined}
+                  onClick={() => setVisible(false)}
+                />
+              </div>
+            ) : (
+              <Button variant="outline-primary" onClick={() => setVisible(true)}>
+                Hiện lại khung
+              </Button>
+            )}
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoDropdowns
+      function DemoDropdowns() {
+        const [direction, setDirection] = React.useState("down");
+        const [alignEnd, setAlignEnd] = React.useState(false);
+        const [dark, setDark] = React.useState(false);
+        const [autoClose, setAutoClose] = React.useState("true");
+        const [selected, setSelected] = React.useState("Chưa chọn");
+        const closeMode = autoClose === "true" ? true : autoClose === "false" ? false : autoClose;
+        return (
+          <>
+            <Row className="g-3 mb-3">
+              <Col sm={6} md={3}>
+                <Form.Label htmlFor="dropdown-direction">Hướng mở</Form.Label>
+                <Form.Select
+                  id="dropdown-direction"
+                  value={direction}
+                  onChange={(event) => setDirection(event.target.value)}
+                >
+                  {["down", "up", "start", "end"].map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </Form.Select>
+              </Col>
+              <Col sm={6} md={3}>
+                <Form.Label htmlFor="dropdown-autoclose">autoClose</Form.Label>
+                <Form.Select
+                  id="dropdown-autoclose"
+                  value={autoClose}
+                  onChange={(event) => setAutoClose(event.target.value)}
+                >
+                  {["true", "inside", "outside", "false"].map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </Form.Select>
+              </Col>
+              <Col md={6} className="d-flex flex-wrap align-items-end gap-3">
+                <Form.Check
+                  id="dropdown-align"
+                  label="Căn cuối"
+                  checked={alignEnd}
+                  onChange={(event) => setAlignEnd(event.target.checked)}
+                />
+                <Form.Check
+                  id="dropdown-dark"
+                  label="Menu tối"
+                  checked={dark}
+                  onChange={(event) => setDark(event.target.checked)}
+                />
+              </Col>
+            </Row>
+            <div className="d-flex flex-wrap gap-3">
+              <Dropdown
+                drop={direction}
+                align={alignEnd ? "end" : "start"}
+                autoClose={closeMode}
+                onSelect={setSelected}
+              >
+                <Dropdown.Toggle id="demo-dropdown" variant="primary">
+                  Dropdown
+                </Dropdown.Toggle>
+                <Dropdown.Menu variant={dark ? "dark" : undefined}>
+                  <Dropdown.Header>Nhóm thao tác</Dropdown.Header>
+                  <Dropdown.Item eventKey="Mở">Mở</Dropdown.Item>
+                  <Dropdown.Item eventKey="Lưu">Lưu</Dropdown.Item>
+                  <Dropdown.Item disabled>Không khả dụng</Dropdown.Item>
+                  <Dropdown.Divider />
+                  <Dropdown.Item eventKey="Thoát">Thoát</Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown>
+              <DropdownButton
+                id="quick-dropdown"
+                title="DropdownButton"
+                variant="secondary"
+                onSelect={setSelected}
+              >
+                <Dropdown.Item eventKey="Tùy chọn A">Tùy chọn A</Dropdown.Item>
+                <Dropdown.Item eventKey="Tùy chọn B">Tùy chọn B</Dropdown.Item>
+              </DropdownButton>
+              <SplitButton
+                id="split-dropdown"
+                title="Nút tách"
+                variant="success"
+                onClick={() => setSelected("Thao tác chính")}
+                onSelect={setSelected}
+              >
+                <Dropdown.Item eventKey="Thao tác phụ">Thao tác phụ</Dropdown.Item>
+              </SplitButton>
+            </div>
+            <p className="small mt-3 mb-0" role="status">
+              Đã chọn: {selected}
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoFigures
+      function DemoFigures() {
+        return (
+          <Figure className="mb-0" style={{ maxWidth: 600 }}>
+            <Figure.Image
+              fluid
+              width={600}
+              height={338}
+              loading="lazy"
+              alt="Ô tô Porsche màu vàng bên cạnh tường trắng"
+              src="https://images.unsplash.com/photo-1627702735043-164607ddcc53?auto=format&fit=crop&w=600&h=338&q=75"
+            />
+            <Figure.Caption>
+              Figure.Image đi kèm Figure.Caption để chú thích ảnh. Ảnh minh họa từ Unsplash.
+            </Figure.Caption>
+          </Figure>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoImages
+      function DemoImages() {
+        const photo =
+          "https://images.unsplash.com/photo-1753496980924-de92206c54c9?auto=format&fit=crop&w=240&h=240&q=75";
+        return (
+          <Row className="g-3">
+            <Col xs={6} md={4}>
+              <Image
+                src={photo}
+                alt="Ảnh ô tô bo góc"
+                width={240}
+                height={240}
+                fluid
+                rounded
+                loading="lazy"
+              />
+              <p className="small mt-2 mb-0">fluid + rounded</p>
+            </Col>
+            <Col xs={6} md={4}>
+              <Image
+                src={photo}
+                alt="Ảnh ô tô hình tròn"
+                width={240}
+                height={240}
+                fluid
+                roundedCircle
+                loading="lazy"
+              />
+              <p className="small mt-2 mb-0">fluid + roundedCircle</p>
+            </Col>
+            <Col xs={6} md={4}>
+              <Image
+                src={photo}
+                alt="Ảnh ô tô có khung thumbnail"
+                width={240}
+                height={240}
+                fluid
+                thumbnail
+                loading="lazy"
+              />
+              <p className="small mt-2 mb-0">fluid + thumbnail</p>
+            </Col>
+          </Row>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoListGroups
+      function DemoListGroups() {
+        const [selected, setSelected] = React.useState("react");
+        const [flush, setFlush] = React.useState(false);
+        const [horizontal, setHorizontal] = React.useState(false);
+        const [numbered, setNumbered] = React.useState(false);
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 mb-3">
+              <Form.Check
+                id="list-flush"
+                label="Flush"
+                checked={flush}
+                onChange={(event) => setFlush(event.target.checked)}
+              />
+              <Form.Check
+                id="list-horizontal"
+                label="Ngang từ md"
+                checked={horizontal}
+                onChange={(event) => setHorizontal(event.target.checked)}
+              />
+              <Form.Check
+                id="list-numbered"
+                label="Đánh số"
+                checked={numbered}
+                onChange={(event) => setNumbered(event.target.checked)}
+              />
+            </div>
+            <ListGroup
+              activeKey={selected}
+              onSelect={setSelected}
+              variant={flush ? "flush" : undefined}
+              horizontal={horizontal ? "md" : false}
+              numbered={numbered}
+            >
+              <ListGroup.Item action eventKey="react">
+                React{" "}
+                <Badge bg="secondary" pill className="ms-2">
+                  3
+                </Badge>
+              </ListGroup.Item>
+              <ListGroup.Item action eventKey="bootstrap" variant="success">
+                Bootstrap
+              </ListGroup.Item>
+              <ListGroup.Item action eventKey="javascript">
+                JavaScript
+              </ListGroup.Item>
+              <ListGroup.Item action eventKey="disabled" disabled>
+                Mục disabled
+              </ListGroup.Item>
+            </ListGroup>
+            <p className="small mt-3 mb-0" role="status">
+              Nội dung đang chọn: {selected}
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoOffcanvas
+      function DemoOffcanvas() {
+        const [show, setShow] = React.useState(false);
+        const [placement, setPlacement] = React.useState("end");
+        const [backdrop, setBackdrop] = React.useState("true");
+        const [scroll, setScroll] = React.useState(false);
+        return (
+          <>
+            <Row className="g-3 mb-3">
+              <Col sm={6} md={3}>
+                <Form.Label htmlFor="offcanvas-placement">Vị trí</Form.Label>
+                <Form.Select
+                  id="offcanvas-placement"
+                  value={placement}
+                  onChange={(event) => setPlacement(event.target.value)}
+                >
+                  {["start", "end", "top", "bottom"].map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </Form.Select>
+              </Col>
+              <Col sm={6} md={3}>
+                <Form.Label htmlFor="offcanvas-backdrop">Backdrop</Form.Label>
+                <Form.Select
+                  id="offcanvas-backdrop"
+                  value={backdrop}
+                  onChange={(event) => setBackdrop(event.target.value)}
+                >
+                  {["true", "false", "static"].map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </Form.Select>
+              </Col>
+              <Col md={6} className="d-flex align-items-end">
+                <Form.Check
+                  id="offcanvas-scroll"
+                  label="Cho cuộn trang bên dưới"
+                  checked={scroll}
+                  onChange={(event) => setScroll(event.target.checked)}
+                />
+              </Col>
+            </Row>
+            <Button onClick={() => setShow(true)}>Mở Offcanvas ví dụ</Button>
+            <Offcanvas
+              show={show}
+              onHide={() => setShow(false)}
+              placement={placement}
+              scroll={scroll}
+              backdrop={backdrop === "static" ? "static" : backdrop === "true"}
+              keyboard={backdrop !== "static"}
+              aria-labelledby="demo-offcanvas-title"
+            >
+              <Offcanvas.Header closeButton>
+                <Offcanvas.Title id="demo-offcanvas-title">Offcanvas {placement}</Offcanvas.Title>
+              </Offcanvas.Header>
+              <Offcanvas.Body>
+                <p>Panel độc lập với sidebar của tài liệu.</p>
+                <p>
+                  Chế độ static trong ví dụ này không đóng bằng click nền hay Escape. Dùng X hoặc nút Đóng.
+                </p>
+                <Button variant="outline-secondary" onClick={() => setShow(false)}>
+                  Đóng panel
+                </Button>
+              </Offcanvas.Body>
+            </Offcanvas>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoOverlays
+      function DemoOverlays() {
+        const [placement, setPlacement] = React.useState("top");
+        const [show, setShow] = React.useState(false);
+        const target = React.useRef(null);
+        return (
+          <>
+            <Form.Label htmlFor="overlay-placement">Vị trí</Form.Label>
+            <Form.Select
+              id="overlay-placement"
+              value={placement}
+              onChange={(event) => setPlacement(event.target.value)}
+              className="mb-3"
+              style={{ maxWidth: 220 }}
+            >
+              {["top", "right", "bottom", "left"].map((value) => (
+                <option key={value}>{value}</option>
+              ))}
+            </Form.Select>
+            <div className="d-flex flex-wrap gap-3">
+              <OverlayTrigger
+                placement={placement}
+                delay={{ show: 150, hide: 100 }}
+                overlay={<Tooltip id="hover-tooltip">Tooltip: di chuột hoặc focus nút.</Tooltip>}
+              >
+                <Button variant="secondary">Thử Tooltip</Button>
+              </OverlayTrigger>
+              <OverlayTrigger
+                trigger="click"
+                rootClose
+                placement={placement}
+                overlay={
+                  <Popover id="click-popover">
+                    <Popover.Header as="h3">Popover</Popover.Header>
+                    <Popover.Body>Popover có tiêu đề và nội dung. Click ra ngoài để đóng.</Popover.Body>
+                  </Popover>
+                }
+              >
+                <Button variant="outline-primary">Bật Popover</Button>
+              </OverlayTrigger>
+              <Button ref={target} onClick={() => setShow(!show)}>
+                Overlay dùng state
+              </Button>
+              <Overlay
+                target={target.current}
+                show={show}
+                placement={placement}
+                rootClose
+                onHide={() => setShow(false)}
+              >
+                <Tooltip id="controlled-tooltip">show + target + placement điều khiển Overlay.</Tooltip>
+              </Overlay>
+              <OverlayTrigger
+                placement={placement}
+                overlay={<Tooltip id="disabled-tooltip">Bọc nút disabled bằng span.</Tooltip>}
+              >
+                <span className="d-inline-block" tabIndex={0}>
+                  <Button disabled style={{ pointerEvents: "none" }}>
+                    Nút disabled
+                  </Button>
+                </span>
+              </OverlayTrigger>
+            </div>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoPagination
+      function DemoPagination() {
+        const [page, setPage] = React.useState(1);
+        const [size, setSize] = React.useState("");
+        const pageCount = 10;
+        const items = Array.from({ length: 30 }, (_, index) => "Mục dữ liệu " + (index + 1));
+        const change = (next) => setPage(Math.max(1, Math.min(pageCount, next)));
+        const middle = Array.from({ length: 8 }, (_, index) => index + 2).filter(
+          (number) => Math.abs(number - page) <= 1,
+        );
+        return (
+          <>
+            <Form.Select
+              aria-label="Kích thước phân trang"
+              value={size}
+              onChange={(event) => setSize(event.target.value)}
+              className="mb-3"
+              style={{ width: "auto" }}
+            >
+              <option value="">Mặc định</option>
+              <option value="sm">sm</option>
+              <option value="lg">lg</option>
+            </Form.Select>
+            <ListGroup className="mb-3">
+              {items.slice((page - 1) * 3, page * 3).map((item) => (
+                <ListGroup.Item key={item}>{item}</ListGroup.Item>
+              ))}
+            </ListGroup>
+            <div className="overflow-x-auto">
+              <Pagination size={size || undefined} aria-label="Trang dữ liệu">
+                <Pagination.First disabled={page === 1} onClick={() => change(1)} />
+                <Pagination.Prev disabled={page === 1} onClick={() => change(page - 1)} />
+                <Pagination.Item active={page === 1} onClick={() => change(1)}>
+                  1
+                </Pagination.Item>
+                {page > 3 && <Pagination.Ellipsis disabled />}
+                {middle.map((number) => (
+                  <Pagination.Item key={number} active={page === number} onClick={() => change(number)}>
+                    {number}
+                  </Pagination.Item>
+                ))}
+                {page < 8 && <Pagination.Ellipsis disabled />}
+                <Pagination.Item active={page === 10} onClick={() => change(10)}>
+                  10
+                </Pagination.Item>
+                <Pagination.Next disabled={page === pageCount} onClick={() => change(page + 1)} />
+                <Pagination.Last disabled={page === pageCount} onClick={() => change(pageCount)} />
+              </Pagination>
+            </div>
+            <p className="small mb-0" role="status">
+              Trang {page} / {pageCount}. Pagination chỉ tạo UI; ứng dụng tự cắt dữ liệu theo state.
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoPlaceholders
+      function DemoPlaceholders() {
+        const [loading, setLoading] = React.useState(true);
+        const [animation, setAnimation] = React.useState("glow");
+        return (
+          <>
+            <div className="d-flex gap-3 flex-wrap mb-3">
+              <Button variant="outline-primary" onClick={() => setLoading(!loading)}>
+                {loading ? "Hiện dữ liệu" : "Hiện placeholder"}
+              </Button>
+              <Form.Select
+                aria-label="Hiệu ứng placeholder"
+                value={animation}
+                onChange={(event) => setAnimation(event.target.value)}
+                style={{ width: "auto" }}
+              >
+                <option>glow</option>
+                <option>wave</option>
+              </Form.Select>
+            </div>
+            <Card style={{ maxWidth: "24rem" }} aria-busy={loading}>
+              <Card.Body>
+                {loading ? (
+                  <>
+                    <Placeholder as={Card.Title} animation={animation}>
+                      <Placeholder xs={6} />
+                    </Placeholder>
+                    <Placeholder as={Card.Text} animation={animation}>
+                      <Placeholder xs={7} /> <Placeholder xs={4} /> <Placeholder xs={9} />{" "}
+                      <Placeholder xs={5} />
+                    </Placeholder>
+                    <Placeholder.Button variant="primary" xs={6} aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    <Card.Title>Dữ liệu đã sẵn sàng</Card.Title>
+                    <Card.Text>Nội dung thay cho skeleton loading.</Card.Text>
+                    <Button onClick={() => setLoading(true)}>Tải lại</Button>
+                  </>
+                )}
+              </Card.Body>
+            </Card>
+            <div className="mt-3" aria-hidden="true">
+              <Placeholder xs={8} size="lg" bg="secondary" /> <Placeholder xs={3} size="sm" bg="success" />
+            </div>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoProgress
+      function DemoProgress() {
+        const [value, setValue] = React.useState(45);
+        const [striped, setStriped] = React.useState(true);
+        const [animated, setAnimated] = React.useState(false);
+        const [hiddenLabel, setHiddenLabel] = React.useState(false);
+        return (
+          <>
+            <Form.Label htmlFor="progress-value">Tiến độ: {value}%</Form.Label>
+            <Form.Range
+              id="progress-value"
+              min={0}
+              max={100}
+              value={value}
+              onChange={(event) => setValue(Number(event.target.value))}
+            />
+            <div className="d-flex flex-wrap gap-3 mb-3">
+              <Form.Check
+                id="progress-striped"
+                label="Striped"
+                checked={striped}
+                onChange={(event) => setStriped(event.target.checked)}
+              />
+              <Form.Check
+                id="progress-animated"
+                label="Animated"
+                checked={animated}
+                onChange={(event) => setAnimated(event.target.checked)}
+              />
+              <Form.Check
+                id="progress-hidden"
+                label="Ẩn nhãn trực quan"
+                checked={hiddenLabel}
+                onChange={(event) => setHiddenLabel(event.target.checked)}
+              />
+            </div>
+            <ProgressBar
+              now={value}
+              label={value + "%"}
+              visuallyHidden={hiddenLabel}
+              striped={striped}
+              animated={animated}
+              variant={value < 40 ? "danger" : value < 75 ? "warning" : "success"}
+              className="mb-3"
+            />
+            <p className="small mb-2">Stacked: nhiều phần trong một thanh</p>
+            <ProgressBar>
+              <ProgressBar now={35} variant="success" label="35%" key={1} />
+              <ProgressBar now={20} variant="warning" label="20%" key={2} />
+              <ProgressBar now={15} variant="danger" label="15%" key={3} />
+            </ProgressBar>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoSpinners
+      function DemoSpinners() {
+        const [animation, setAnimation] = React.useState("border");
+        const [small, setSmall] = React.useState(false);
+        const [loading, setLoading] = React.useState(false);
+        React.useEffect(() => {
+          if (!loading) return;
+          const timer = setTimeout(() => setLoading(false), 1500);
+          return () => clearTimeout(timer);
+        }, [loading]);
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <Form.Select
+                aria-label="Kiểu Spinner"
+                value={animation}
+                onChange={(event) => setAnimation(event.target.value)}
+                style={{ width: "auto" }}
+              >
+                <option>border</option>
+                <option>grow</option>
+              </Form.Select>
+              <Form.Check
+                id="spinner-small"
+                label="Kích thước sm"
+                checked={small}
+                onChange={(event) => setSmall(event.target.checked)}
+              />
+            </div>
+            <div className="d-flex flex-wrap gap-3 mb-3">
+              {["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"].map(
+                (variant) => (
+                  <Spinner
+                    key={variant}
+                    animation={animation}
+                    variant={variant}
+                    size={small ? "sm" : undefined}
+                    role="status"
+                  >
+                    <span className="visually-hidden">Đang tải {variant}</span>
+                  </Spinner>
+                ),
+              )}
+            </div>
+            <Button disabled={loading} onClick={() => setLoading(true)}>
+              {loading && (
+                <Spinner as="span" size="sm" animation="border" aria-hidden="true" className="me-2" />
+              )}
+              {loading ? "Đang tải…" : "Tải thử 1,5 giây"}
+            </Button>
+            <p className="small mt-2 mb-0">
+              Spinner là chỉ báo chờ; ví dụ dùng state và bộ hẹn giờ để minh họa.
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoTables
+      function DemoTables() {
+        const [striped, setStriped] = React.useState("rows");
+        const [dark, setDark] = React.useState(false);
+        const [small, setSmall] = React.useState(false);
+        const [bordered, setBordered] = React.useState(true);
+        const [query, setQuery] = React.useState("");
+        const [ascending, setAscending] = React.useState(true);
+        const people = [
+          { id: 1, name: "An", major: "SE", email: "an@example.com" },
+          { id: 2, name: "Bình", major: "AI", email: "binh@example.com" },
+          { id: 3, name: "Chi", major: "GD", email: "chi@example.com" },
+        ];
+        const rows = people
+          .filter((person) =>
+            (person.name + " " + person.major)
+              .toLocaleLowerCase("vi")
+              .includes(query.toLocaleLowerCase("vi")),
+          )
+          .sort((a, b) => (ascending ? 1 : -1) * a.name.localeCompare(b.name, "vi"));
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <Form.Select
+                aria-label="Kiểu sọc bảng"
+                value={striped}
+                onChange={(event) => setStriped(event.target.value)}
+                style={{ width: "auto" }}
+              >
+                <option value="rows">Sọc hàng</option>
+                <option value="columns">Sọc cột</option>
+                <option value="none">Không sọc</option>
+              </Form.Select>
+              <Form.Check
+                id="table-dark"
+                label="Dark"
+                checked={dark}
+                onChange={(event) => setDark(event.target.checked)}
+              />
+              <Form.Check
+                id="table-small"
+                label="Small"
+                checked={small}
+                onChange={(event) => setSmall(event.target.checked)}
+              />
+              <Form.Check
+                id="table-bordered"
+                label="Bordered"
+                checked={bordered}
+                onChange={(event) => setBordered(event.target.checked)}
+              />
+            </div>
+            <Form.Control
+              type="search"
+              aria-label="Lọc bảng sinh viên"
+              placeholder="Lọc theo tên / chuyên ngành…"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="mb-3"
+            />
+            <Table
+              responsive
+              hover
+              striped={striped === "columns" ? "columns" : striped === "rows"}
+              bordered={bordered}
+              variant={dark ? "dark" : undefined}
+              size={small ? "sm" : undefined}
+            >
+              <caption>{rows.length} sinh viên. Nhấn tiêu đề Tên để đổi thứ tự.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col" aria-sort={ascending ? "ascending" : "descending"}>
+                    <Button
+                      size="sm"
+                      variant={dark ? "outline-light" : "outline-secondary"}
+                      onClick={() => setAscending(!ascending)}
+                    >
+                      Tên {ascending ? "A–Z" : "Z–A"}
+                    </Button>
+                  </th>
+                  <th scope="col">Chuyên ngành</th>
+                  <th scope="col">Email</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((person) => (
+                  <tr key={person.id}>
+                    <td>{person.id}</td>
+                    <td>{person.name}</td>
+                    <td>{person.major}</td>
+                    <td>{person.email}</td>
+                  </tr>
+                ))}
+                {!rows.length && (
+                  <tr>
+                    <td colSpan={4}>Không có kết quả.</td>
+                  </tr>
+                )}
+              </tbody>
+            </Table>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoToasts
+      function DemoToasts() {
+        const [show, setShow] = React.useState(false);
+        const [second, setSecond] = React.useState(false);
+        const [stacked, setStacked] = React.useState(false);
+        const [autohide, setAutohide] = React.useState(false);
+        const [position, setPosition] = React.useState("top-end");
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <Button
+                onClick={() => {
+                  setShow(true);
+                  setSecond(true);
+                }}
+              >
+                Hiện Toast
+              </Button>
+              <Form.Check
+                id="toast-autohide"
+                label="Tự ẩn sau 2,5 giây"
+                checked={autohide}
+                onChange={(event) => setAutohide(event.target.checked)}
+              />
+              <Form.Check
+                id="toast-stacked"
+                label="Xếp chồng"
+                checked={stacked}
+                onChange={(event) => setStacked(event.target.checked)}
+              />
+              <Form.Select
+                aria-label="Vị trí Toast"
+                value={position}
+                onChange={(event) => setPosition(event.target.value)}
+                style={{ width: "auto" }}
+              >
+                {[
+                  "top-start",
+                  "top-center",
+                  "top-end",
+                  "middle-start",
+                  "middle-center",
+                  "middle-end",
+                  "bottom-start",
+                  "bottom-center",
+                  "bottom-end",
+                ].map((value) => (
+                  <option key={value}>{value}</option>
+                ))}
+              </Form.Select>
+            </div>
+            <div
+              className="position-relative border rounded bg-body-tertiary"
+              style={{ minHeight: stacked ? 300 : 180 }}
+              aria-live="polite"
+            >
+              <ToastContainer position={position} className="p-3">
+                <Toast show={show} onClose={() => setShow(false)} autohide={autohide} delay={2500}>
+                  <Toast.Header>
+                    <strong className="me-auto">React-Bootstrap</strong>
+                    <small>Vừa xong</small>
+                  </Toast.Header>
+                  <Toast.Body>Đã thực hiện thao tác. Đây là Toast minh họa.</Toast.Body>
+                </Toast>
+                {stacked && (
+                  <Toast
+                    show={second}
+                    onClose={() => setSecond(false)}
+                    autohide={autohide}
+                    delay={3500}
+                    bg="primary"
+                    className="text-white"
+                  >
+                    <Toast.Header>
+                      <strong className="me-auto">Thông báo thứ hai</strong>
+                      <small>Vừa xong</small>
+                    </Toast.Header>
+                    <Toast.Body>Toast có thể xếp chồng và có màu nền riêng.</Toast.Body>
+                  </Toast>
+                )}
+              </ToastContainer>
+            </div>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoFormExtras
+      function DemoFormExtras() {
+        const [size, setSize] = React.useState("");
+        const [disabled, setDisabled] = React.useState(false);
+        const [enabled, setEnabled] = React.useState(true);
+        const [file, setFile] = React.useState("");
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <Form.Select
+                aria-label="Kích thước Form.Control"
+                value={size}
+                onChange={(event) => setSize(event.target.value)}
+                style={{ width: "auto" }}
+              >
+                <option value="">Mặc định</option>
+                <option value="sm">sm</option>
+                <option value="lg">lg</option>
+              </Form.Select>
+              <Form.Check
+                id="extras-disabled"
+                label="Disabled"
+                checked={disabled}
+                onChange={(event) => setDisabled(event.target.checked)}
+              />
+            </div>
+            <Row className="g-3">
+              <Form.Group as={Col} md={6} controlId="extras-input">
+                <Form.Label>Input có kích thước</Form.Label>
+                <Form.Control size={size || undefined} disabled={disabled} placeholder="Nhập nội dung…" />
+              </Form.Group>
+              <Form.Group as={Col} md={6} controlId="extras-readonly">
+                <Form.Label>Read only</Form.Label>
+                <Form.Control readOnly value="Có thể đọc và sao chép" />
+              </Form.Group>
+              <Form.Group as={Col} md={6} controlId="extras-plaintext">
+                <Form.Label>Plaintext</Form.Label>
+                <Form.Control plaintext readOnly defaultValue="student@example.com" />
+              </Form.Group>
+              <Form.Group as={Col} md={6} controlId="extras-file">
+                <Form.Label>File input (chỉ đọc tên trong trang)</Form.Label>
+                <Form.Control
+                  type="file"
+                  size={size || undefined}
+                  disabled={disabled}
+                  onChange={(event) => setFile(event.target.files[0]?.name || "")}
+                />
+                {file && <Form.Text>{file}</Form.Text>}
+              </Form.Group>
+              <Col md={6}>
+                <Form.Check
+                  type="switch"
+                  id="extras-switch"
+                  label="Switch"
+                  disabled={disabled}
+                  checked={enabled}
+                  onChange={(event) => setEnabled(event.target.checked)}
+                />
+              </Col>
+              <Form.Group as={Col} md={6} controlId="extras-color">
+                <Form.Label>Color input</Form.Label>
+                <Form.Control type="color" defaultValue="#0d6efd" title="Chọn màu" disabled={disabled} />
+              </Form.Group>
+            </Row>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // ===== Code JSX lấy từ chính hàm ví dụ, không sao chép HTML sau khi render. =====
+      function sourceOf(name) {
+        const text = document.getElementById("examples-jsx").textContent;
+        const marker = "// EXAMPLE: " + name;
+        const start = text.indexOf(marker) + marker.length;
+        const end = text.indexOf("// END EXAMPLE", start);
+        const raw = text
+          .slice(start, end)
+          .replace(/^\s*\n/, "")
+          .trimEnd();
+        const lines = raw.split("\n");
+        const indent = Math.min(
+          ...lines.filter((line) => line.trim()).map((line) => line.match(/^\s*/)[0].length),
+        );
+        const code = lines.map((line) => line.slice(indent)).join("\n");
+        const names = [...new Set([...code.matchAll(/<([A-Z]\w*)[.\s/>]/g)].map((match) => match[1]))].filter(
+          (item) => item !== "React",
+        );
+        return (
+          'import React from "react";\n' +
+          (code.includes("ReactDOM.") ? 'import * as ReactDOM from "react-dom";\n' : "") +
+          "import { " +
+          names.join(", ") +
+          ' } from "react-bootstrap";\n\n' +
+          code +
+          "\n\nexport default " +
+          name +
+          ";"
+        );
+      }
+      function CodeBlock({ name, code, title = "Xem code JSX" }) {
+        const [status, setStatus] = React.useState("Sao chép code");
+        const text = code || sourceOf(name);
+        async function copy() {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const previous = document.activeElement;
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.cssText = "position:fixed;left:-9999px";
+            document.body.append(area);
+            area.focus({ preventScroll: true });
+            area.select();
+            const copied = document.execCommand("copy");
+            area.remove();
+            previous?.focus({ preventScroll: true });
+            if (!copied) {
+              setStatus("Chọn code rồi Ctrl+C");
+              return;
+            }
+          }
+          setStatus("Đã sao chép");
+        }
+        return (
+          <details className="mb-3 code-panel">
+            <summary>{title}</summary>
+            <Button size="sm" variant="outline-secondary" className="my-2 copy-button" onClick={copy}>
+              {status}
+            </Button>
+            <pre>
+              <code>{text}</code>
+            </pre>
+          </details>
+        );
+      }
+
+      const lessons = [
+        { id: "overview", title: "Giới thiệu", group: "Bắt đầu", slides: "3–5" },
+        { id: "setup", title: "Cài đặt & cách chạy", group: "Bắt đầu", slides: "6" },
+        {
+          id: "containers",
+          title: "Container",
+          group: "Layout",
+          slides: "7",
+          component: DemoContainers,
+          note: 'Container thường có max-width; fluid luôn rộng 100%; fluid="md" bắt đầu giới hạn từ md. Chiều rộng còn phụ thuộc phần tử cha.',
+          docs: "https://react-bootstrap.netlify.app/docs/layout/grid/",
+        },
+        {
+          id: "auto-grid",
+          title: "Auto-layout columns",
+          group: "Layout",
+          slides: "8",
+          component: DemoAutoGrid,
+          note: "Không truyền số cột thì các Col tự chia đều. Cấu trúc vẫn là Container → Row → Col.",
+          docs: "https://react-bootstrap.netlify.app/docs/layout/grid/",
+        },
+        {
+          id: "responsive",
+          title: "Responsive Grid",
+          group: "Layout",
+          slides: "9",
+          component: DemoResponsive,
+          note: "xs <576; sm ≥576; md ≥768; lg ≥992; xl ≥1200; xxl ≥1400px. Prop sm không ghi giá trị tương đương sm={true}. Khung thử dùng React Portal để render component thật trong viewport riêng.",
+          docs: "https://react-bootstrap.netlify.app/docs/layout/grid/",
+        },
+        {
+          id: "buttons",
+          title: "Buttons",
+          group: "Buttons & State",
+          slides: "10",
+          component: DemoButtons,
+          note: 'variant chọn kiểu nút; size="sm" / "lg" chọn kích thước. onClick cập nhật state và render lại.',
+          docs: "https://react-bootstrap.netlify.app/docs/components/buttons/",
+        },
+        {
+          id: "button-groups",
+          title: "Button group / Toolbar",
+          component: DemoButtonGroups,
+          docs: "https://react-bootstrap.netlify.app/docs/components/button-group/",
+          note: "ButtonGroup ghép nút; size và vertical đổi bố cục. ButtonToolbar nhóm nhiều cụm, có thể lồng Dropdown.",
+          group: "Buttons & State",
+        },
+        {
+          id: "toggles",
+          title: "Checkbox / Radio",
+          group: "Buttons & State",
+          slides: "11–12",
+          component: DemoToggles,
+          note: "Checkbox dùng checked; radio cùng nhóm có cùng name. Mỗi ToggleButton cần id riêng, value đúng và onChange nếu controlled.",
+          docs: "https://react-bootstrap.netlify.app/docs/components/buttons/",
+        },
+        {
+          id: "control-modes",
+          title: "Controlled / Uncontrolled",
+          group: "Buttons & State",
+          slides: "13",
+          component: DemoControlModes,
+          note: "Controlled: component cha truyền value + onChange. Uncontrolled: defaultValue đặt giá trị ban đầu, ToggleButtonGroup tự quản lý lựa chọn. Thay defaultValue không phải cách điều khiển giá trị hiện tại.",
+          docs: "https://react-bootstrap.netlify.app/docs/components/buttons/",
+        },
+        {
+          id: "navbar",
+          title: "Navbar",
+          group: "Navigation",
+          slides: "14–15",
+          component: DemoNavbar,
+          note: 'expand="lg" mở rộng từ lg; dưới lg có Navbar.Toggle và Navbar.Collapse. Thử Dropdown hoặc chọn một mục để thấy eventKey.',
+          docs: "https://react-bootstrap.netlify.app/docs/components/navbar/",
+        },
+        {
+          id: "navs",
+          title: "Navs & kiểu hiển thị",
+          group: "Navigation",
+          slides: "16–17",
+          component: DemoNavs,
+          note: 'activeKey xác định mục chọn, onSelect nhận eventKey. variant thay kiểu tabs/pills/underline; fill chia đều khoảng trống. Nav mặc định render div; nếu dùng as="ul" thì Nav.Item nên as="li".',
+          docs: "https://react-bootstrap.netlify.app/docs/components/navs/",
+        },
+        {
+          id: "tabs",
+          title: "Tabs có nội dung",
+          group: "Navigation",
+          slides: "17 · thực hành thêm",
+          component: DemoTabs,
+          note: 'Nav variant="tabs" chủ yếu tạo kiểu. Tabs + Tab ghép điều hướng với nội dung theo eventKey. Không dùng nav-tabs theo chiều dọc với CSS mặc định.',
+          docs: "https://react-bootstrap.netlify.app/docs/components/tabs/",
+        },
+        {
+          id: "breadcrumbs",
+          title: "Breadcrumbs",
+          component: DemoBreadcrumbs,
+          docs: "https://react-bootstrap.netlify.app/docs/components/breadcrumb/",
+          note: "Breadcrumb.Item active là vị trí hiện tại; nhấn các mục trước để đổi đường dẫn minh họa.",
+          group: "Navigation",
+        },
+        {
+          id: "list-groups",
+          title: "List groups",
+          component: DemoListGroups,
+          docs: "https://react-bootstrap.netlify.app/docs/components/list-group/",
+          note: 'ListGroup.Item có active, disabled, action và variant. Thử flush, numbered và horizontal="md"; state quyết định nội dung được chọn.',
+          group: "Navigation",
+        },
+        {
+          id: "pagination",
+          title: "Pagination",
+          component: DemoPagination,
+          docs: "https://react-bootstrap.netlify.app/docs/components/pagination/",
+          note: "Pagination có Item, First, Prev, Ellipsis, Next, Last và size. Ví dụ tự chia 30 mục thành 10 trang bằng state.",
+          group: "Navigation",
+        },
+        {
+          id: "form-controls",
+          title: "Form Controls",
+          group: "Forms",
+          slides: "18",
+          component: DemoFormControls,
+          note: "Form.Group controlId nối label với input. Form.Control, Form.Text, Form.Select, Form.Check và Form.Range tương ứng các dạng trong slide.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/form-control/",
+        },
+        {
+          id: "form-extras",
+          title: "Form: size / file / switch",
+          component: DemoFormExtras,
+          docs: "https://react-bootstrap.netlify.app/docs/forms/form-control/",
+          note: "Bổ sung kích thước input, disabled, readOnly, plaintext, file, switch và color. File input chỉ hiện tên tệp trong trang, không gửi ra ngoài.",
+          group: "Forms",
+        },
+        {
+          id: "input-groups",
+          title: "Input Group / Floating",
+          group: "Forms",
+          slides: "18",
+          component: DemoInputGroups,
+          note: "InputGroup ghép tiền tố/hậu tố với ô nhập. FloatingLabel đặt nhãn nổi; ô nhập vẫn cần placeholder.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/input-group/",
+        },
+        {
+          id: "validation",
+          title: "Validation",
+          group: "Forms",
+          slides: "18",
+          component: DemoValidation,
+          note: "noValidate tắt hộp thông báo mặc định của trình duyệt. validated bật giao diện kiểm tra; checkValidity() vẫn dùng ràng buộc HTML.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/validation/",
+        },
+        {
+          id: "accordion",
+          title: "Accordion",
+          component: DemoAccordion,
+          docs: "https://react-bootstrap.netlify.app/docs/components/accordion/",
+          note: "activeKey điều khiển mục mở; flush bỏ viền ngoài; alwaysOpen cho mở nhiều mục và dùng mảng key.",
+          group: "Components · nội dung",
+        },
+        {
+          id: "alerts",
+          title: "Alerts",
+          group: "Components · nội dung",
+          slides: "21",
+          component: DemoAlerts,
+          note: "variant chọn màu; dismissible thêm nút X; onClose cập nhật state. Alert.Heading và nội dung con giúp tạo thông báo đầy đủ.",
+          docs: "https://react-bootstrap.netlify.app/docs/components/alerts/",
+        },
+        {
+          id: "badges",
+          title: "Badges",
+          component: DemoBadges,
+          docs: "https://react-bootstrap.netlify.app/docs/components/badge/",
+          note: "bg chọn màu, text chọn màu chữ, pill bo tròn. Badge hiển thị nhãn hoặc số đếm.",
+          group: "Components · nội dung",
+        },
+        {
+          id: "cards",
+          title: "Cards + ảnh",
+          group: "Components · nội dung",
+          slides: "22",
+          component: DemoCards,
+          note: 'Card.Img variant="top" đặt ảnh phía trên. Card.Body chứa Title, Text và Button. Ảnh minh họa từ Unsplash cần Internet; dùng ảnh thật thay holder.js trong slide.',
+          docs: "https://react-bootstrap.netlify.app/docs/components/cards/",
+        },
+        {
+          id: "carousel",
+          title: "Carousels",
+          component: DemoCarousel,
+          docs: "https://react-bootstrap.netlify.app/docs/components/carousel/",
+          note: 'activeIndex + onSelect điều khiển slide. Thử tự chạy, fade, slide và variant="dark"; Carousel.Item có interval riêng.',
+          group: "Components · nội dung",
+        },
+        {
+          id: "figures",
+          title: "Figures",
+          component: DemoFigures,
+          docs: "https://react-bootstrap.netlify.app/docs/components/figures/",
+          note: "Figure kết hợp ảnh và chú thích. Figure.Image fluid co theo vùng chứa; thay ảnh placeholder bằng ảnh thật.",
+          group: "Components · nội dung",
+        },
+        {
+          id: "images",
+          title: "Images",
+          component: DemoImages,
+          docs: "https://react-bootstrap.netlify.app/docs/components/images/",
+          note: "Image hỗ trợ fluid, rounded, roundedCircle và thumbnail. Dùng ảnh vuông để roundedCircle thành hình tròn.",
+          group: "Components · nội dung",
+        },
+        {
+          id: "close-button",
+          title: "Close Button",
+          component: DemoCloseButton,
+          docs: "https://react-bootstrap.netlify.app/docs/components/close-button/",
+          note: 'CloseButton chỉ là nút đóng; onClick cần cập nhật state. Dùng aria-label rõ nghĩa, disabled và variant="white" khi cần.',
+          group: "Components · nội dung",
+        },
+        {
+          id: "dropdowns",
+          title: "Dropdowns",
+          component: DemoDropdowns,
+          docs: "https://react-bootstrap.netlify.app/docs/components/dropdowns/",
+          note: "Thử Dropdown, DropdownButton và SplitButton. drop đổi hướng, align căn menu, autoClose chọn lúc đóng: true, inside, outside hoặc false.",
+          group: "Components · nội dung",
+        },
+        {
+          id: "modal",
+          title: "Modal",
+          group: "Components · lớp phủ",
+          slides: "19–20",
+          component: DemoModal,
+          note: "show điều khiển mở/đóng; onHide xử lý nút X, Escape và backdrop. Modal giữ focus bên trong; autoFocus hoạt động trên ô nhập. Mỗi lần chỉ mở một Modal.",
+          docs: "https://react-bootstrap.netlify.app/docs/components/modal/",
+        },
+        {
+          id: "offcanvas",
+          title: "Offcanvas",
+          component: DemoOffcanvas,
+          docs: "https://react-bootstrap.netlify.app/docs/components/offcanvas/",
+          note: "show + onHide điều khiển panel; placement chọn start/end/top/bottom. Thử backdrop, static và scroll. Sidebar của tài liệu cũng dùng responsive Offcanvas.",
+          group: "Components · lớp phủ",
+        },
+        {
+          id: "overlays",
+          title: "Overlay / Tooltip / Popover",
+          component: DemoOverlays,
+          docs: "https://react-bootstrap.netlify.app/docs/components/overlays/",
+          note: "Overlay dùng target ref và show. OverlayTrigger xử lý hover/focus/click; Tooltip và Popover tạo nội dung; rootClose đóng khi click ngoài.",
+          group: "Components · lớp phủ",
+        },
+        {
+          id: "toasts",
+          title: "Toasts",
+          component: DemoToasts,
+          docs: "https://react-bootstrap.netlify.app/docs/components/toasts/",
+          note: "show + onClose điều khiển Toast; autohide + delay tự ẩn. ToastContainer hỗ trợ vị trí, xếp chồng và màu bg.",
+          group: "Components · lớp phủ",
+        },
+        {
+          id: "placeholders",
+          title: "Placeholders",
+          component: DemoPlaceholders,
+          docs: "https://react-bootstrap.netlify.app/docs/components/placeholder/",
+          note: "Placeholder mô phỏng phần nội dung đang tải. Thử animation glow/wave, xs, size, bg và Placeholder.Button. Không dùng skeleton thay thông báo trạng thái bắt buộc.",
+          group: "Components · trạng thái",
+        },
+        {
+          id: "progress",
+          title: "Progress bars",
+          component: DemoProgress,
+          docs: "https://react-bootstrap.netlify.app/docs/components/progress/",
+          note: "now cập nhật tiến độ; label hiện phần trăm. Có visuallyHidden, variant, striped, animated và các thanh xếp chồng.",
+          group: "Components · trạng thái",
+        },
+        {
+          id: "spinners",
+          title: "Spinners",
+          component: DemoSpinners,
+          docs: "https://react-bootstrap.netlify.app/docs/components/spinners/",
+          note: 'animation="border" hoặc "grow"; variant và size đổi màu/kích thước. Thêm role="status" và chữ visually-hidden; nút đang tải nên disabled.',
+          group: "Components · trạng thái",
+        },
+        {
+          id: "tables",
+          title: "Tables",
+          component: DemoTables,
+          docs: "https://react-bootstrap.netlify.app/docs/components/table/",
+          note: 'Table hỗ trợ striped hàng/cột, bordered, hover, variant="dark", size="sm" và responsive. Lọc/sắp xếp trong ví dụ là JavaScript bổ sung.',
+          group: "Components · trạng thái",
+        },
+        {
+          id: "exercise",
+          title: "Exercise 10",
+          group: "Thực hành & tra cứu",
+          slides: "23",
+          component: DemoExercise,
+          note: "Bài thực hành gợi ý cho Exercise 10: thêm sinh viên và xem chi tiết bằng Form, Grid, Card, Modal, Alert. Slide chỉ nêu tên bài tập; ví dụ này được bổ sung để ôn chung. Tải lại trang sẽ xóa dữ liệu.",
+        },
+        { id: "cheatsheet", title: "Cheat Sheet", group: "Thực hành & tra cứu", slides: "24 · tổng hợp" },
+      ];
+
+      const cheatRows = [
+        ["Container", "<Container fluid>", "Khung nội dung rộng 100%"],
+        ["Grid", "<Row><Col md={6}>…</Col></Row>", "6/12 cột từ md"],
+        ["Grid", "<Col sm>", "Auto layout từ sm"],
+        ["Grid", "<Col md={{ span: 6, offset: 3 }}>", "Chiều rộng và offset"],
+        ["Button", 'variant="primary" / "outline-primary"', "Kiểu nút"],
+        ["Button", 'size="sm" / "lg", disabled', "Kích thước / vô hiệu hóa"],
+        ["Checkbox", "checked={value} onChange={…}", "Điều khiển checkbox"],
+        ["Radio", "name, value, checked, onChange", "Một lựa chọn trong nhóm"],
+        ["Controlled", "value={state} onChange={setState}", "Cha quản lý giá trị hiện tại"],
+        ["Uncontrolled", "defaultValue={initialValue}", "Giá trị ban đầu"],
+        ["ToggleButtonGroup", 'type="checkbox" value={[1,3]}', "Checkbox dùng mảng giá trị"],
+        ["ToggleButtonGroup", 'type="radio" name="options" value={1}', "Radio dùng một giá trị"],
+        ["Navbar", 'expand="lg"', "Mở rộng từ lg"],
+        ["Navbar", "Navbar.Toggle + Navbar.Collapse", "Menu ở màn hình nhỏ"],
+        ["Nav", "activeKey / eventKey / onSelect", "Giá trị chọn / khóa từng mục / sự kiện"],
+        ["Nav", 'variant="tabs" / "pills" / "underline"', "Kiểu hiển thị"],
+        ["Tabs", '<Tabs><Tab eventKey="home" title="Home">', "Tab điều khiển nội dung"],
+        ["Form", 'Form.Group controlId="name"', "Nối nhãn với ô nhập"],
+        ["Form", 'Form.Control as="textarea"', "Ô nhập nhiều dòng"],
+        ["Form", "Form.Select multiple", "Listbox nhiều lựa chọn"],
+        ["Form", "Form.Check / Form.Range", "Checkbox, radio / thanh kéo"],
+        ["Form", "InputGroup / FloatingLabel", "Tiền tố, hậu tố / nhãn nổi"],
+        ["Validation", "noValidate validated={validated}", "Tự chọn thời điểm hiện kiểu kiểm tra"],
+        ["Validation", "form.checkValidity()", "Kiểm tra ràng buộc HTML"],
+        ["Modal", "show={show} onHide={…}", "Mở / đóng bằng state"],
+        ["Modal", "Modal.Header / Body / Footer", "Cấu trúc nội dung"],
+        ["Alert", "variant, dismissible, onClose", "Màu, nút đóng, xử lý đóng"],
+        ["Card", "Card.Img / Body / Title / Text", "Ảnh và các phần của card"],
+        ["JSX", "className, htmlFor, onClick", "Class, nhãn và sự kiện trong JSX"],
+        ["Danh sách", "items.map(item => <Col key={item.id}>…)", "Mỗi phần tử cần key ổn định"],
+        ["Accordion", "activeKey / onSelect / alwaysOpen / flush", "Mục mở, nhiều mục và viền"],
+        ["Badge", "bg / text / pill", "Màu nền, màu chữ và bo tròn"],
+        ["Breadcrumb", "Breadcrumb.Item active", "Vị trí hiện tại trong đường dẫn"],
+        ["ButtonGroup", "size / vertical", "Nhóm nút theo kích thước hoặc chiều dọc"],
+        ["ButtonToolbar", "<ButtonToolbar><ButtonGroup>…", "Thanh công cụ nhiều nhóm"],
+        ["Carousel", "activeIndex / onSelect / interval", "Slide hiện tại và thời gian tự chạy"],
+        ["Carousel", 'fade / slide / variant="dark"', "Chuyển mờ, bật hiệu ứng và màu nút"],
+        ["CloseButton", "aria-label / disabled / onClick", "Nút đóng có tên truy cập"],
+        ["Dropdown", "Dropdown.Toggle + Dropdown.Menu + Dropdown.Item", "Cấu trúc menu thả xuống"],
+        ["Dropdown", "drop / align / autoClose", "Hướng, căn chỉnh và thời điểm đóng"],
+        ["DropdownButton / SplitButton", "title / onSelect", "Nút menu gọn / nút tách"],
+        ["Figure", "Figure.Image + Figure.Caption", "Ảnh kèm chú thích"],
+        ["Image", "fluid / rounded / roundedCircle / thumbnail", "Ảnh co giãn và kiểu khung"],
+        ["ListGroup", "action / activeKey / onSelect", "Danh sách có thể chọn"],
+        ["ListGroup", 'flush / numbered / horizontal="md"', "Viền, số thứ tự, bố cục ngang"],
+        ["Offcanvas", "show / onHide / placement", "Panel mở đóng theo vị trí"],
+        ["Offcanvas", "backdrop / scroll / responsive", "Nền ngoài, cuộn và breakpoint"],
+        ["Overlay", "target / show / placement / rootClose", "Điều khiển phần nổi theo ref"],
+        ["OverlayTrigger", "trigger / delay / overlay", "Kích hoạt Tooltip và Popover"],
+        ["Tooltip / Popover", "id / Popover.Header / Popover.Body", "Nội dung chú thích"],
+        ["Pagination", "Item / First / Prev / Next / Last / Ellipsis", "Các nút phân trang"],
+        ["Placeholder", "xs / size / bg / animation", "Skeleton về chiều rộng, kích thước và hiệu ứng"],
+        ["ProgressBar", "now / label / striped / animated", "Thanh tiến độ"],
+        ["Spinner", 'animation="border" / "grow", variant, size', "Chỉ báo đang tải"],
+        ["Table", "striped / bordered / hover / responsive", "Các kiểu bảng"],
+        ["Toast", "show / onClose / autohide / delay / bg", "Thông báo ngắn"],
+        ["ToastContainer", 'position="top-end"', "Vị trí nhóm Toast"],
+        ["Form.Control", "size / disabled / readOnly / plaintext", "Kích thước và trạng thái ô nhập"],
+        ["Form.Check", 'type="switch"', "Công tắc bật/tắt"],
+        ["Modal", "size / fullscreen / scrollable / backdrop", "Các biến thể hộp thoại"],
+      ];
+
+      function CheatSheet() {
+        const [query, setQuery] = React.useState("");
+        const normalize = (text) =>
+          text
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d");
+        const rows = cheatRows.filter((row) => normalize(row.join(" ")).includes(normalize(query.trim())));
+        return (
+          <>
+            <Form.Control
+              type="search"
+              placeholder="Tìm component, prop hoặc công dụng…"
+              aria-label="Tìm cú pháp"
+              className="mb-3"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            <p className="small text-body-secondary" role="status">
+              {rows.length} cú pháp
+            </p>
+            <Table bordered striped responsive size="sm">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Cú pháp</th>
+                  <th>Công dụng</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row[1]}>
+                    <td>{row[0]}</td>
+                    <td>
+                      <code>{row[1]}</code>
+                    </td>
+                    <td>{row[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+            {!rows.length && <p>Không tìm thấy.</p>}
+          </>
+        );
+      }
+
+      function Overview() {
+        return (
+          <>
+            <p>
+              React-Bootstrap cung cấp các component React tái sử dụng dựa trên Bootstrap. Giá trị được quản
+              lý qua props và state, phù hợp với cách React render giao diện.
+            </p>
+            <Table bordered responsive size="sm">
+              <thead>
+                <tr>
+                  <th>Bootstrap HTML</th>
+                  <th>React-Bootstrap JSX</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <code>{'<button class="btn btn-primary">'}</code>
+                  </td>
+                  <td>
+                    <code>{'<Button variant="primary">'}</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>{'<div class="col-md-6">'}</code>
+                  </td>
+                  <td>
+                    <code>{"<Col md={6}>"}</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>data-bs-toggle="modal"</code>
+                  </td>
+                  <td>
+                    <code>{"<Modal show={show} onHide={…}>"}</code>
+                  </td>
+                </tr>
+              </tbody>
+            </Table>
+            <p className="mb-0">
+              Lợi ích chính: component hóa, responsive, thống nhất giao diện, tùy biến bằng props và tích hợp
+              state của React.
+            </p>
+          </>
+        );
+      }
+      function Setup() {
+        return (
+          <>
+            <p>
+              <strong>File này chạy trực tiếp, không cần npm.</strong> Cần Internet để tải Bootstrap CSS
+              5.3.1, React/ReactDOM 18.2.0, React-Bootstrap 2.9.0 và Babel 7.23.2 từ CDN.
+            </p>
+            <p>
+              Khác Slot 4,5, ví dụ Slot 7 giữ <strong>JSX và React-Bootstrap thật</strong>. Babel chuyển JSX
+              để trình duyệt chạy. Không nạp Bootstrap JavaScript bundle vì các component được React-Bootstrap
+              quản lý.
+            </p>
+            <CodeBlock
+              title="Xem cách cài trong dự án React"
+              code={
+                'npm install react-bootstrap bootstrap\n\n// Trong main.jsx hoặc App.jsx\nimport "bootstrap/dist/css/bootstrap.min.css";\nimport Button from "react-bootstrap/Button";\n\nexport default function App() {\n  return <Button variant="primary">Primary Button</Button>;\n}'
+              }
+            />
+            <p className="small mb-0">
+              Bản mở rộng có ví dụ cho cả 25 nhóm Components và các biến thể thường dùng. API chi tiết nằm ở
+              liên kết Tài liệu gốc. Code dưới mỗi ví dụ có import để dùng trong dự án React. Trong file HTML
+              này, các component được lấy từ biến toàn cục ReactBootstrap. Các nút thử và bài tập tổng hợp là
+              phần bổ sung để thực hành.
+            </p>
+          </>
+        );
+      }
+
+      function App() {
+        const [menuOpen, setMenuOpen] = React.useState(false);
+        const pendingLesson = React.useRef(null);
+        const [navigationQuery, setNavigationQuery] = React.useState("");
+        const normalizeNav = (text) =>
+          text
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d");
+        const filteredLessons = lessons.filter((lesson) =>
+          normalizeNav(lesson.title + " " + lesson.group).includes(normalizeNav(navigationQuery.trim())),
+        );
+        const [active, setActive] = React.useState(() =>
+          lessons.some((item) => "#" + item.id === location.hash) ? location.hash.slice(1) : "overview",
+        );
+        function scrollToLesson(id) {
+          if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+          document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+          setActive(id);
+        }
+        React.useEffect(() => {
+          document.getElementById("loading").hidden = true;
+          if (!("IntersectionObserver" in window)) return;
+          const observer = new IntersectionObserver(
+            (entries) => {
+              const visible = entries.filter((entry) => entry.isIntersecting);
+              if (visible.length) setActive(visible[visible.length - 1].target.id);
+            },
+            { rootMargin: "-80px 0px -65% 0px", threshold: 0 },
+          );
+          document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
+          return () => observer.disconnect();
+        }, []);
+        return (
+          <>
+            <header className="docs-header sticky-top border-bottom bg-body-tertiary d-flex align-items-center">
+              <div className="container-fluid px-3 px-lg-4 d-flex align-items-center justify-content-between">
+                <span className="fw-semibold">
+                  React-Bootstrap <span className="fw-normal">/ Slot 7</span>
+                </span>
+                <Button
+                  size="sm"
+                  variant="outline-primary"
+                  className="d-lg-none"
+                  onClick={() => setMenuOpen(true)}
+                  aria-controls="study-sidebar"
+                >
+                  Mục lục
+                </Button>
+              </div>
+            </header>
+            <div className="docs-layout">
+              <Offcanvas
+                responsive="lg"
+                show={menuOpen}
+                onHide={() => setMenuOpen(false)}
+                onExited={() => {
+                  const id = pendingLesson.current;
+                  pendingLesson.current = null;
+                  if (id) requestAnimationFrame(() => scrollToLesson(id));
+                }}
+                id="study-sidebar"
+                className="bg-body-tertiary border-end"
+                aria-labelledby="sidebar-title"
+              >
+                <Offcanvas.Header closeButton className="d-lg-none">
+                  <Offcanvas.Title id="sidebar-title">Mục lục</Offcanvas.Title>
+                </Offcanvas.Header>
+                <Offcanvas.Body className="d-block px-3 py-4">
+                  <Form.Control
+                    type="search"
+                    size="sm"
+                    className="mb-3"
+                    placeholder="Tìm mục…"
+                    aria-label="Tìm trong mục lục"
+                    value={navigationQuery}
+                    onChange={(event) => setNavigationQuery(event.target.value)}
+                  />
+                  {!filteredLessons.length && <p className="small">Không tìm thấy mục.</p>}
+                  <Nav
+                    variant="pills"
+                    className="flex-column gap-1"
+                    aria-label="Mục lục ôn tập"
+                    activeKey={active}
+                  >
+                    {filteredLessons.map((lesson, index) => (
+                      <React.Fragment key={lesson.id}>
+                        {(index === 0 || lesson.group !== filteredLessons[index - 1].group) && (
+                          <p
+                            className={
+                              "small fw-semibold text-body-secondary px-3 mb-1 " + (index ? "mt-3" : "")
+                            }
+                          >
+                            {lesson.group}
+                          </p>
+                        )}
+                        <Nav.Link
+                          href={"#" + lesson.id}
+                          eventKey={lesson.id}
+                          aria-current={active === lesson.id ? "location" : undefined}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            setActive(lesson.id);
+                            if (menuOpen) {
+                              // Đợi panel đóng, scrollbar và độ rộng trang được khôi phục.
+                              pendingLesson.current = lesson.id;
+                              setMenuOpen(false);
+                            } else scrollToLesson(lesson.id);
+                          }}
+                        >
+                          {lesson.title}
+                        </Nav.Link>
+                      </React.Fragment>
+                    ))}
+                  </Nav>
+                </Offcanvas.Body>
+              </Offcanvas>
+              <main className="docs-content container py-4 px-3 px-lg-4" id="main-content">
+                <h1 className="h2">Ví dụ ôn tập React-Bootstrap</h1>
+                <p className="text-body-secondary">
+                  Slot 7 + đủ 25 nhóm trong danh mục Components chính thức. Chọn mục ở sidebar, thử ví dụ và
+                  mở code JSX.
+                </p>
+                {lessons.map((lesson) => {
+                  const Example = lesson.component;
+                  return (
+                    <section id={lesson.id} className="mb-5" key={lesson.id}>
+                      <h2 className="h4">{lesson.title}</h2>
+                      <p className="small text-body-secondary">
+                        {lesson.slides ? "Slide " + lesson.slides : "Bổ sung từ tài liệu chính thức"}
+                        {lesson.docs && (
+                          <>
+                            {" "}
+                            ·{" "}
+                            <a href={lesson.docs} target="_blank" rel="noopener">
+                              Tài liệu gốc
+                            </a>
+                          </>
+                        )}
+                      </p>
+                      {lesson.note && <p>{lesson.note}</p>}
+                      {Example ? (
+                        <>
+                          <div className="border rounded p-3 mb-3 demo">
+                            <Example />
+                          </div>
+                          <CodeBlock name={Example.name} />
+                        </>
+                      ) : lesson.id === "overview" ? (
+                        <Overview />
+                      ) : lesson.id === "setup" ? (
+                        <Setup />
+                      ) : (
+                        <CheatSheet />
+                      )}
+                    </section>
+                  );
+                })}
+                <footer className="border-top pt-3 small">
+                  <p>
+                    Nguồn: Slot7_React-BootStrap.pptx (slide 3–24) và 25 trang Components của React-Bootstrap.
+                    Các mục mở rộng có liên kết nguồn riêng; ví dụ được dựng lại để thực hành, không sao chép
+                    giao diện hình chụp.
+                  </p>
+                  <p className="mb-0">
+                    <a
+                      href="https://react-bootstrap.netlify.app/docs/getting-started/introduction/"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Tài liệu React-Bootstrap
+                    </a>{" "}
+                    · Ảnh Cards:{" "}
+                    <a
+                      href="https://unsplash.com/photos/a-bright-yellow-sports-car-parked-outside-qSrLLKe-lGw"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      A
+                    </a>
+                    ,{" "}
+                    <a
+                      href="https://unsplash.com/photos/yellow-porsche-911-parked-near-white-building-AiVbZJtEDGw"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      B
+                    </a>
+                    ,{" "}
+                    <a
+                      href="https://unsplash.com/photos/a-yellow-sports-car-parked-in-a-parking-lot-cwuxdlwvVEU"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      C
+                    </a>{" "}
+                    (Unsplash).
+                  </p>
+                </footer>
+              </main>
+            </div>
+          </>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+    <script>
+      window.addEventListener("load", function () {
+        if (!window.React || !window.ReactDOM || !window.ReactBootstrap || !window.Babel) {
+          document.getElementById("loading").hidden = true;
+          document.getElementById("load-error").hidden = false;
+        }
+      });
+    </script>
+  </body>
+</html>

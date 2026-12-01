@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap Slot 4,5 — Ví dụ ôn tập</title>
+    <!-- Bootstrap 5.3.1 CDN cần Internet. -->
+    <link
+      id="bootstrap-css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+    <style>
+      /* Chỉ hỗ trợ phần đọc tài liệu; ví dụ dùng class Bootstrap mặc định. */
+      html {
+        scroll-padding-top: 80px;
+      }
+      .docs-header {
+        height: 64px;
+      }
+      .docs-layout {
+        width: 100%;
+        margin: 0;
+      }
+      .docs-content {
+        min-width: 0;
+        max-width: none;
+        margin-inline: 0;
+      }
+      #study-sidebar {
+        --bs-offcanvas-width: 280px;
+      }
+      #study-sidebar .nav-link {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.875rem;
+      }
+      @media (min-width: 992px) {
+        .docs-layout {
+          display: grid;
+          grid-template-columns: 250px minmax(0, 1fr);
+        }
+        #study-sidebar {
+          position: sticky;
+          top: 64px;
+          height: calc(100vh - 64px);
+          align-self: start;
+        }
+        #study-sidebar .offcanvas-body {
+          height: 100%;
+          overflow-y: auto;
+        }
+      }
+      @media print {
+        .docs-header,
+        #study-sidebar {
+          display: none !important;
+        }
+        .docs-layout {
+          display: block;
+        }
+      }
+      pre {
+        padding: 1rem;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+      }
+      pre code {
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="docs-header sticky-top border-bottom bg-body-tertiary d-flex align-items-center">
+      <div class="container-fluid px-3 px-lg-4 d-flex align-items-center justify-content-between">
+        <div>
+          <span class="fw-semibold">Bootstrap Slot 4,5</span
+          ><span class="badge text-bg-secondary ms-2">5.3.1</span>
+        </div>
+        <button
+          class="btn btn-sm btn-outline-primary d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#study-sidebar"
+          aria-controls="study-sidebar"
+        >
+          Mục lục
+        </button>
+      </div>
+    </header>
+    <div class="docs-layout">
+      <!-- Sidebar luôn hiện trên máy tính; thu gọn thành menu trên màn hình nhỏ. -->
+      <aside
+        class="offcanvas-lg offcanvas-start bg-body-tertiary border-end"
+        id="study-sidebar"
+        tabindex="-1"
+        aria-labelledby="sidebar-title"
+      >
+        <div class="offcanvas-header d-lg-none border-bottom">
+          <h2 class="offcanvas-title h5" id="sidebar-title">Mục lục ôn tập</h2>
+          <button
+            class="btn-close"
+            type="button"
+            data-bs-dismiss="offcanvas"
+            data-bs-target="#study-sidebar"
+            aria-label="Đóng mục lục"
+          ></button>
+        </div>
+        <div class="offcanvas-body d-block px-3 py-4">
+          <nav class="nav nav-pills flex-column gap-1" aria-label="Mục lục ôn tập">
+            <p class="small fw-semibold text-body-secondary px-3 mb-1">Bắt đầu</p>
+            <a class="nav-link active" href="#setup" aria-current="location">Cài đặt Bootstrap</a>
+            <p class="small fw-semibold text-body-secondary px-3 mt-3 mb-1">Layout</p>
+            <a class="nav-link" href="#containers">01. Container</a>
+            <a class="nav-link" href="#grid">02. Grid 12 cột</a>
+            <a class="nav-link" href="#responsive">03. Responsive</a>
+            <a class="nav-link" href="#nesting">04. Nesting</a>
+            <a class="nav-link" href="#alignment">05. Alignment</a>
+            <a class="nav-link" href="#wrapping">06. Wrapping / Column break</a>
+            <a class="nav-link" href="#order-offset">07. Order / Offset / Margin</a>
+            <p class="small fw-semibold text-body-secondary px-3 mt-3 mb-1">Components</p>
+            <a class="nav-link" href="#collapse">08. Collapse</a>
+            <a class="nav-link" href="#accordion">09. Accordion</a>
+            <a class="nav-link" href="#tooltip">10. Tooltip</a>
+            <a class="nav-link" href="#popover">11. Popover</a>
+            <a class="nav-link" href="#modal">12. Modal</a>
+            <a class="nav-link" href="#navbar">13. Navbar</a>
+            <a class="nav-link" href="#tabs">14. Tabs &amp; Pills</a>
+            <a class="nav-link" href="#carousel">15. Carousel</a>
+            <a class="nav-link" href="#cards">16. Cards + Grid</a>
+            <p class="small fw-semibold text-body-secondary px-3 mt-3 mb-1">Form &amp; tra cứu</p>
+            <a class="nav-link" href="#forms">17. Form Controls</a>
+            <a class="nav-link" href="#cheatsheet">18. Cheat Sheet</a>
+          </nav>
+        </div>
+      </aside>
+      <main class="docs-content container py-4 px-3 px-lg-4" id="main-content">
+        <h1 class="h2">Ví dụ ôn tập Bootstrap</h1>
+        <p class="text-body-secondary">Xem ví dụ, thử tương tác và mở code bên dưới.</p>
+        <section class="lesson mb-5" id="setup">
+          <h2 class="h4">Cài đặt Bootstrap</h2>
+          <p class="text-body-secondary small">Slide 12–13</p>
+          <p>
+            Một file HTML/CSS/JavaScript thuần. Mở bằng trình duyệt có Internet để tải Bootstrap 5.3.1 CDN.
+            Các ví dụ JSX đã đổi sang HTML: className → class, htmlFor → for; sự kiện dùng addEventListener.
+          </p>
+          <p class="small">
+            Bám theo Slot4,5_Bootstrap.pptx. Dùng cú pháp Bootstrap 5: <code>data-bs-*</code>, không cần
+            jQuery.
+          </p>
+          <div id="cdn-warning" class="alert alert-warning" role="alert" hidden>
+            Chưa tải được Bootstrap. Hãy kiểm tra Internet và tải lại trang.
+          </div>
+          <noscript
+            ><p class="alert alert-warning">Bật JavaScript để chạy các ví dụ và xem code.</p></noscript
+          >
+          <details class="code-panel">
+            <summary>Xem khung HTML và CDN</summary>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Bootstrap Slot 4,5&lt;/title&gt;
+    &lt;!-- CDN cần Internet --&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+    &lt;style&gt;/* CSS riêng nếu cần */&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Đặt các ví dụ ở đây --&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+    &lt;script&gt;/* JavaScript riêng, đặt sau Bootstrap */&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="containers">
+          <h2 class="h4">01. Container</h2>
+          <p class="text-body-secondary small">Slide 18</p>
+          <p>
+            <code>container</code> có chiều rộng tối đa theo breakpoint; <code>container-fluid</code> rộng
+            100%; <code>container-md</code> rộng 100% trước md.
+          </p>
+          <div class="border rounded p-3 mb-3" id="container-example">
+            <!-- Chiều rộng thực tế cũng bị giới hạn bởi phần tử cha. -->
+            <div class="container border bg-body-tertiary p-2 mb-2 text-center">.container</div>
+            <div class="container-fluid border bg-body-tertiary p-2 mb-2 text-center">.container-fluid</div>
+            <div class="container-md border bg-body-tertiary p-2 mb-2 text-center">.container-md</div>
+          </div>
+          <p class="small">
+            Nếu cột cha hẹp, các thanh có thể bằng nhau. Thử lại trong khung Responsive bên dưới.
+          </p>
+          <details class="code-panel mb-3" data-source="container-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="grid">
+          <h2 class="h4">02. Grid 12 cột</h2>
+          <p class="text-body-secondary small">Slide 19–23</p>
+          <p>
+            Cấu trúc: <code>container → row → col</code>. Số sau col- là số phần trên tổng 12.
+            <code>g-2</code> tạo khoảng cách giữa cột và hàng.
+          </p>
+          <div class="border rounded p-3 mb-3" id="grid-example">
+            <!-- Hai cột bằng nhau: 6 + 6 = 12. -->
+            <p class="small fw-semibold mb-2">Hai cột bằng nhau</p>
+            <div class="row g-2 mb-3">
+              <div class="col-6"><div class="border p-3 text-center bg-primary-subtle">A · col-6</div></div>
+              <div class="col-6"><div class="border p-3 text-center bg-success-subtle">B · col-6</div></div>
+            </div>
+            <!-- Ba cột bằng nhau: 4 + 4 + 4 = 12. -->
+            <p class="small fw-semibold mb-2">Ba cột bằng nhau</p>
+            <div class="row g-2 mb-3">
+              <div class="col-4"><div class="border p-3 text-center bg-primary-subtle">A · col-4</div></div>
+              <div class="col-4"><div class="border p-3 text-center bg-success-subtle">B · col-4</div></div>
+              <div class="col-4"><div class="border p-3 text-center bg-warning-subtle">C · col-4</div></div>
+            </div>
+            <!-- Sidebar và nội dung: 3 + 9 = 12. -->
+            <p class="small fw-semibold mb-2">Hai cột không bằng nhau</p>
+            <div class="row g-2 mb-3">
+              <div class="col-3"><div class="border p-3 text-center bg-primary-subtle">col-3</div></div>
+              <div class="col-9">
+                <div class="border p-3 text-center bg-success-subtle">Nội dung · col-9</div>
+              </div>
+            </div>
+            <!-- .col không có số: tự chia đều phần không gian còn lại. -->
+            <p class="small fw-semibold mb-2">Tự động chia đều</p>
+            <div class="row g-2">
+              <div class="col"><div class="border p-3 text-center bg-primary-subtle">A · col</div></div>
+              <div class="col"><div class="border p-3 text-center bg-success-subtle">B · col</div></div>
+              <div class="col"><div class="border p-3 text-center bg-warning-subtle">C · col</div></div>
+            </div>
+            <!-- Slide 21: một cột cố định, các cột còn lại tự chia. -->
+            <p class="mt-3 small fw-semibold mb-2">Một cột cố định, hai cột tự chia</p>
+            <div class="row g-2 mb-3">
+              <div class="col"><div class="border p-3 text-center bg-primary-subtle">col</div></div>
+              <div class="col-6"><div class="border p-3 text-center bg-success-subtle">col-6</div></div>
+              <div class="col"><div class="border p-3 text-center bg-warning-subtle">col</div></div>
+            </div>
+            <!-- col-md-auto: từ md, chiều rộng theo nội dung tự nhiên. -->
+            <p class="small fw-semibold mb-2">Cột có chiều rộng theo nội dung</p>
+            <div class="row g-2 justify-content-center">
+              <div class="col col-lg-2"><div class="border p-3 text-center bg-primary-subtle">col</div></div>
+              <div class="col-md-auto">
+                <div class="border p-3 text-center bg-success-subtle">Nội dung tự quyết định chiều rộng</div>
+              </div>
+              <div class="col col-lg-2"><div class="border p-3 text-center bg-warning-subtle">col</div></div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="grid-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="responsive">
+          <h2 class="h4">03. Responsive</h2>
+          <p class="text-body-secondary small">Slide 20–23</p>
+          <p>
+            Class từ một breakpoint tiếp tục áp dụng ở kích thước lớn hơn. Ví dụ
+            <code>col-12 col-md-6 col-lg-4</code>: 1 cột → 2 cột → 3 cột.
+          </p>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <caption class="visually-hidden">
+                Các breakpoint Bootstrap 5.3.1
+              </caption>
+              <thead>
+                <tr>
+                  <th>xs</th>
+                  <th>sm</th>
+                  <th>md</th>
+                  <th>lg</th>
+                  <th>xl</th>
+                  <th>xxl</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt; 576px</td>
+                  <td>≥ 576px</td>
+                  <td>≥ 768px</td>
+                  <td>≥ 992px</td>
+                  <td>≥ 1200px</td>
+                  <td>≥ 1400px</td>
+                </tr>
+                <tr>
+                  <td><code>col-12</code></td>
+                  <td><code>col-sm-6</code></td>
+                  <td><code>col-md-6</code></td>
+                  <td><code>col-lg-4</code></td>
+                  <td><code>col-xl-3</code></td>
+                  <td><code>col-xxl-2</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="d-flex gap-2 flex-wrap mb-3" role="group" aria-label="Chiều rộng xem thử">
+            <button class="btn btn-sm btn-outline-primary" type="button" data-width="390">390px</button>
+            <button class="btn btn-sm btn-outline-primary" type="button" data-width="820">820px</button>
+            <button class="btn btn-sm btn-outline-primary" type="button" data-width="1100">1100px</button>
+          </div>
+          <label class="form-label" for="viewport-width"
+            >Chiều rộng: <output id="viewport-output">390px</output></label
+          >
+          <input class="form-range" id="viewport-width" type="range" min="320" max="1440" value="390" />
+          <div class="border rounded p-2 overflow-x-auto mb-3">
+            <iframe
+              id="responsive-frame"
+              title="Thử Responsive"
+              sandbox="allow-same-origin"
+              style="width: 390px; height: 480px; border: 0"
+            ></iframe>
+          </div>
+          <p class="small">Khung dùng viewport riêng. Kéo ngang nếu khung thử rộng hơn màn hình.</p>
+          <template id="responsive-example">
+            <!-- Cùng CSS Bootstrap; mỗi iframe có viewport riêng. -->
+            <main class="p-3">
+              <p class="small fw-bold mb-2">Container theo chiều rộng khung</p>
+              <div class="container border bg-body-tertiary p-2 mb-2 text-center">.container</div>
+              <div class="container-fluid border bg-body-tertiary p-2 mb-2 text-center">.container-fluid</div>
+              <div class="container-md border bg-body-tertiary p-2 mb-2 text-center">.container-md</div>
+              <p class="small fw-bold mt-4 mb-2">col-12 col-md-6 col-lg-4</p>
+              <div class="row g-2">
+                <div class="col-12 col-md-6 col-lg-4">
+                  <div class="border p-3 text-center bg-primary-subtle">A</div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                  <div class="border p-3 text-center bg-success-subtle">B</div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                  <div class="border p-3 text-center bg-warning-subtle">C</div>
+                </div>
+              </div>
+              <!-- Viết ngắn bằng row-cols: đặt số cột trên hàng cha. -->
+              <p class="small fw-bold mt-4 mb-2">row-cols-1 row-cols-md-2 row-cols-lg-3</p>
+              <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-2">
+                <div class="col"><div class="border p-3 text-center bg-primary-subtle">A</div></div>
+                <div class="col"><div class="border p-3 text-center bg-success-subtle">B</div></div>
+                <div class="col"><div class="border p-3 text-center bg-warning-subtle">C</div></div>
+              </div>
+            </main>
+          </template>
+          <details class="code-panel mb-3" data-source="responsive-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="nesting">
+          <h2 class="h4">04. Nesting</h2>
+          <p class="text-body-secondary small">Slide 24</p>
+          <p>
+            Đặt một <code>row</code> mới bên trong cột. Lưới con chia lại 12 phần theo chiều rộng cột cha.
+          </p>
+          <div class="border rounded p-3 mb-3" id="nesting-example">
+            <div class="row g-3">
+              <div class="col-sm-3">
+                <div class="h-100 border p-3 text-center bg-primary-subtle">Sidebar<br />col-sm-3</div>
+              </div>
+              <div class="col-sm-9">
+                <div class="p-3 border rounded bg-white">
+                  <p class="small mb-2">Cột cha: <code>col-sm-9</code></p>
+                  <div class="row g-2">
+                    <div class="col-8 col-sm-6">
+                      <div class="border p-3 text-center bg-success-subtle">A · 8 / sm:6</div>
+                    </div>
+                    <div class="col-4 col-sm-6">
+                      <div class="border p-3 text-center bg-warning-subtle">B · 4 / sm:6</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="nesting-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="alignment">
+          <h2 class="h4">05. Alignment</h2>
+          <p class="text-body-secondary small">Slide 26</p>
+          <p>
+            Với flex theo hàng: <code>justify-content-*</code> căn ngang, <code>align-items-*</code> căn dọc.
+            Hàng cần chiều cao để thấy căn dọc.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-3">
+            <div>
+              <label class="form-label" for="horizontal-align">Căn ngang</label
+              ><select class="form-select" id="horizontal-align">
+                <option>start</option>
+                <option selected>center</option>
+                <option>end</option>
+                <option>between</option>
+                <option>around</option>
+                <option>evenly</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="vertical-align">Căn dọc</label
+              ><select class="form-select" id="vertical-align">
+                <option>start</option>
+                <option selected>center</option>
+                <option>end</option>
+              </select>
+            </div>
+          </div>
+          <div class="border rounded p-3 mb-3" id="alignment-example">
+            <div
+              id="alignment-row"
+              class="row justify-content-center align-items-center g-2 bg-body-tertiary border p-2"
+              style="min-height: 180px"
+            >
+              <div class="col-4"><div class="border p-3 text-center bg-primary-subtle">A · col-4</div></div>
+              <div class="col-4"><div class="border p-3 text-center bg-success-subtle">B · col-4</div></div>
+            </div>
+            <!-- Căn giữa cả hai chiều bằng flex; chiều cao do CSS riêng đặt. -->
+            <div
+              class="d-flex justify-content-center align-items-center mt-3 border p-3"
+              style="min-height: 100px"
+            >
+              Căn giữa cả hai chiều
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="alignment-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="wrapping">
+          <h2 class="h4">06. Wrapping &amp; Column break</h2>
+          <p class="text-body-secondary small">Slide 27</p>
+          <p>
+            9 + 4 &gt; 12 nên B xuống dòng; B + C = 10 nên cùng hàng mới. Dùng <code>w-100</code> để chủ động
+            ép xuống dòng.
+          </p>
+          <div class="border rounded p-3 mb-3" id="wrapping-example">
+            <div class="row g-2 bg-body-tertiary border p-2">
+              <div class="col-9"><div class="border p-3 text-center bg-primary-subtle">A · col-9</div></div>
+              <div class="col-4"><div class="border p-3 text-center bg-success-subtle">B · col-4</div></div>
+              <div class="col-6"><div class="border p-3 text-center bg-warning-subtle">C · col-6</div></div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="wrapping-example">
+            <summary>Xem code HTML</summary>
+          </details>
+          <div class="border rounded p-3 mb-3" id="column-break-example">
+            <div class="row g-2">
+              <div class="col-6 col-sm-3"><div class="border p-3 text-center bg-primary-subtle">A</div></div>
+              <div class="col-6 col-sm-3"><div class="border p-3 text-center bg-success-subtle">B</div></div>
+              <!-- Chiếm 100% hàng để C và D bắt đầu hàng tiếp theo. -->
+              <div class="w-100" aria-hidden="true"></div>
+              <div class="col-6 col-sm-3"><div class="border p-3 text-center bg-primary-subtle">C</div></div>
+              <div class="col-6 col-sm-3"><div class="border p-3 text-center bg-success-subtle">D</div></div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="column-break-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="order-offset">
+          <h2 class="h4">07. Order / Offset / Margin</h2>
+          <p class="text-body-secondary small">Slide 28–30</p>
+          <p>
+            <code>order-*</code> đổi thứ tự hiển thị, không đổi DOM. <code>offset-md-3</code> chừa 3 cột từ
+            md. <code>ms-auto</code> đẩy phần tử về cuối hàng trong LTR.
+          </p>
+          <button
+            class="btn btn-sm btn-outline-primary mb-3"
+            type="button"
+            id="toggle-order"
+            aria-pressed="true"
+          >
+            Order đang bật: B · C · A
+          </button>
+          <div class="border rounded p-3 mb-3" id="order-example">
+            <!-- DOM luôn A, B, C; order chỉ thay đổi thứ tự trực quan. -->
+            <div class="row g-2">
+              <div class="col order-3" data-order="3">
+                <div class="border p-3 text-center bg-primary-subtle">A · order-3</div>
+              </div>
+              <div class="col order-1" data-order="1">
+                <div class="border p-3 text-center bg-success-subtle">B · order-1</div>
+              </div>
+              <div class="col order-2" data-order="2">
+                <div class="border p-3 text-center bg-warning-subtle">C · order-2</div>
+              </div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="order-example">
+            <summary>Xem code HTML</summary>
+          </details>
+          <div class="border rounded p-3 mb-3" id="offset-example">
+            <div class="row g-2 bg-body-tertiary border p-2">
+              <div class="col-md-6 offset-md-3">
+                <div class="border p-3 text-center bg-primary-subtle">col-md-6 offset-md-3</div>
+              </div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="offset-example">
+            <summary>Xem code HTML</summary>
+          </details>
+          <div class="border rounded p-3 mb-3" id="margin-example">
+            <div class="row g-2 bg-body-tertiary border p-2">
+              <div class="col-4"><div class="border p-3 text-center bg-primary-subtle">A · col-4</div></div>
+              <div class="col-4 ms-auto">
+                <div class="border p-3 text-center bg-success-subtle">B · ms-auto</div>
+              </div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="margin-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="collapse">
+          <h2 class="h4">08. Collapse</h2>
+          <p class="text-body-secondary small">Slide 36</p>
+          <p>Nhấn để ẩn/hiện. <code>data-bs-target</code> phải trỏ đúng ID nội dung.</p>
+          <div class="border rounded p-3 mb-3" id="collapse-example">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapse-content"
+              aria-expanded="false"
+              aria-controls="collapse-content"
+            >
+              Ẩn / hiện ghi chú
+            </button>
+            <div class="collapse mt-3" id="collapse-content">
+              <div class="card card-body">
+                Bootstrap tự thêm / xóa class <code>show</code>. Collapse cần Bootstrap JavaScript; chỉ CSS là
+                chưa đủ.
+              </div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="collapse-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="accordion">
+          <h2 class="h4">09. Accordion</h2>
+          <p class="text-body-secondary small">Slide 36</p>
+          <p>Nhóm Collapse. <code>data-bs-parent</code> giúp chỉ mở một mục mỗi lần.</p>
+          <div class="border rounded p-3 mb-3" id="accordion-example">
+            <div class="accordion" id="study-accordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header m-0">
+                  <button
+                    type="button"
+                    class="accordion-button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#accordion-one"
+                    aria-expanded="true"
+                    aria-controls="accordion-one"
+                  >
+                    Container và Grid
+                  </button>
+                </h3>
+                <div
+                  id="accordion-one"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#study-accordion"
+                >
+                  <div class="accordion-body">
+                    Container bọc nội dung. Row tạo hàng flex. Các cột chia không gian theo hệ 12 phần.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header m-0">
+                  <button
+                    type="button"
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#accordion-two"
+                    aria-expanded="false"
+                    aria-controls="accordion-two"
+                  >
+                    Breakpoint áp dụng khi nào?
+                  </button>
+                </h3>
+                <div id="accordion-two" class="accordion-collapse collapse" data-bs-parent="#study-accordion">
+                  <div class="accordion-body">
+                    <code>col-md-6</code> có hiệu lực từ 768px trở lên, tiếp tục áp dụng ở lg/xl/xxl nếu không
+                    có class ghi đè.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header m-0">
+                  <button
+                    type="button"
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#accordion-three"
+                    aria-expanded="false"
+                    aria-controls="accordion-three"
+                  >
+                    Mở nhiều mục cùng lúc?
+                  </button>
+                </h3>
+                <div
+                  id="accordion-three"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#study-accordion"
+                >
+                  <div class="accordion-body">
+                    Bỏ thuộc tính <code>data-bs-parent</code> khỏi từng phần nội dung để các mục có thể mở độc
+                    lập.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="accordion-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="tooltip">
+          <h2 class="h4">10. Tooltip</h2>
+          <p class="text-body-secondary small">Slide 38</p>
+          <p>Di chuột hoặc focus nút bằng phím Tab. Cần khởi tạo <code>new bootstrap.Tooltip(...)</code>.</p>
+          <div class="d-flex gap-3 flex-wrap border rounded p-3 mb-3" id="tooltip-example">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-toggle="tooltip"
+              data-bs-placement="top"
+              data-bs-title="Hello Bootstrap!"
+            >
+              Chú thích phía trên
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              data-bs-toggle="tooltip"
+              data-bs-placement="bottom"
+              data-bs-title="Tooltip đã được khởi tạo bằng JavaScript."
+            >
+              Chú thích phía dưới
+            </button>
+          </div>
+          <details class="code-panel mb-3" data-source="tooltip-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="popover">
+          <h2 class="h4">11. Popover</h2>
+          <p class="text-body-secondary small">Slide 39</p>
+          <p>
+            Nhấn nút để bật/tắt tiêu đề và nội dung. Cần khởi tạo <code>new bootstrap.Popover(...)</code>.
+          </p>
+          <div class="border rounded p-3 mb-3" id="popover-example">
+            <button
+              type="button"
+              class="btn btn-danger"
+              data-bs-toggle="popover"
+              data-bs-placement="top"
+              data-bs-title="Ghi nhớ về Popover"
+              data-bs-content="Popover cần khởi tạo JavaScript. Bundle của Bootstrap đã chứa Popper để tính vị trí."
+            >
+              Bật / tắt Popover
+            </button>
+          </div>
+          <details class="code-panel mb-3" data-source="popover-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="modal">
+          <h2 class="h4">12. Modal</h2>
+          <p class="text-body-secondary small">Slide 40</p>
+          <p>
+            <code>modal → modal-dialog → modal-content → header / body / footer</code>. Thử nhập và lưu ghi
+            chú trong phiên này.
+          </p>
+          <div class="border rounded p-3 mb-3" id="modal-example">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#study-modal"
+            >
+              Mở Modal
+            </button>
+            <p id="saved-note" class="small text-secondary mt-3 mb-0" role="status">
+              Chưa lưu ghi chú trong phiên này.
+            </p>
+            <div
+              class="modal fade"
+              id="study-modal"
+              tabindex="-1"
+              aria-labelledby="study-modal-title"
+              aria-hidden="true"
+            >
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h3 class="modal-title fs-5 m-0" id="study-modal-title">Ghi chú ôn tập</h3>
+                    <button
+                      type="button"
+                      class="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Đóng hộp thoại"
+                    ></button>
+                  </div>
+                  <div class="modal-body">
+                    <label class="form-label" for="modal-note">Hôm nay bạn cần ôn gì?</label
+                    ><textarea
+                      class="form-control"
+                      id="modal-note"
+                      rows="3"
+                      maxlength="300"
+                      placeholder="Ví dụ: tự viết Grid và Modal"
+                    ></textarea>
+                    <p class="small text-secondary mt-2 mb-0">
+                      Chỉ minh họa trong trang; tải lại sẽ xóa ghi chú.
+                    </p>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button
+                    ><button type="button" class="btn btn-primary" id="save-note">Lưu ghi chú</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="modal-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="navbar">
+          <h2 class="h4">13. Navbar</h2>
+          <p class="text-body-secondary small">Slide 41–42</p>
+          <p>
+            <code>navbar-expand-lg</code> mở rộng menu từ 992px. Thu cửa sổ xuống dưới lg để thử nút menu.
+          </p>
+          <div class="border rounded p-3 mb-3" id="navbar-example">
+            <nav
+              class="navbar navbar-expand-lg bg-dark rounded"
+              data-bs-theme="dark"
+              aria-label="Navbar ví dụ"
+            >
+              <div class="container-fluid">
+                <a class="navbar-brand" href="#navbar">My Website</a>
+                <button
+                  type="button"
+                  class="navbar-toggler"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#demo-navbar-menu"
+                  aria-controls="demo-navbar-menu"
+                  aria-expanded="false"
+                  aria-label="Bật / tắt menu"
+                >
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="demo-navbar-menu">
+                  <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                      <a class="nav-link active" aria-current="page" href="#navbar">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#cards">Products</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#forms">Contact</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </nav>
+          </div>
+          <details class="code-panel mb-3" data-source="navbar-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="tabs">
+          <h2 class="h4">14. Tabs &amp; Pills</h2>
+          <p class="text-body-secondary small">Slide 43</p>
+          <p>
+            <code>nav-tabs</code> tạo kiểu; <code>data-bs-toggle="tab"</code> và <code>tab-pane</code> giúp
+            chuyển nội dung.
+          </p>
+          <button
+            class="btn btn-sm btn-outline-primary mb-3"
+            type="button"
+            id="toggle-tab-style"
+            aria-pressed="false"
+          >
+            Đổi sang Pills
+          </button>
+          <div class="border rounded p-3 mb-3" id="tabs-example">
+            <ul class="nav nav-tabs" id="study-tabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  type="button"
+                  class="nav-link active"
+                  id="home-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#home-pane"
+                  role="tab"
+                  aria-controls="home-pane"
+                  aria-selected="true"
+                >
+                  Home
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  type="button"
+                  class="nav-link"
+                  id="profile-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#profile-pane"
+                  role="tab"
+                  aria-controls="profile-pane"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Profile
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  type="button"
+                  class="nav-link"
+                  id="contact-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#contact-pane"
+                  role="tab"
+                  aria-controls="contact-pane"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Contact
+                </button>
+              </li>
+            </ul>
+            <div class="tab-content border border-top-0 rounded-bottom bg-white p-3">
+              <div
+                class="tab-pane fade show active"
+                id="home-pane"
+                role="tabpanel"
+                aria-labelledby="home-tab"
+                tabindex="0"
+              >
+                Home: ôn Container, Grid và Responsive.
+              </div>
+              <div
+                class="tab-pane fade"
+                id="profile-pane"
+                role="tabpanel"
+                aria-labelledby="profile-tab"
+                tabindex="0"
+              >
+                Profile: Card và Form dùng để trình bày, nhập dữ liệu.
+              </div>
+              <div
+                class="tab-pane fade"
+                id="contact-pane"
+                role="tabpanel"
+                aria-labelledby="contact-tab"
+                tabindex="0"
+              >
+                Contact: đây là nội dung tab thứ ba, chuyển bằng Bootstrap Tab plugin.
+              </div>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="tabs-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="carousel">
+          <h2 class="h4">15. Carousel</h2>
+          <p class="text-body-secondary small">Slide 44–45</p>
+          <p>
+            Dùng nút trước/sau hoặc chỉ báo để chuyển slide. Ví dụ dùng khối chữ thay ảnh để giữ code ngắn.
+          </p>
+          <div id="carousel-example" class="border rounded p-3 mb-3">
+            <div id="study-carousel" class="carousel slide" role="region" aria-label="Carousel ví dụ">
+              <div class="carousel-indicators">
+                <button
+                  type="button"
+                  data-bs-target="#study-carousel"
+                  data-bs-slide-to="0"
+                  class="active"
+                  aria-current="true"
+                  aria-label="Slide 1"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#study-carousel"
+                  data-bs-slide-to="1"
+                  aria-label="Slide 2"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#study-carousel"
+                  data-bs-slide-to="2"
+                  aria-label="Slide 3"
+                ></button>
+              </div>
+              <div class="carousel-inner text-center text-white">
+                <div class="carousel-item active">
+                  <div class="bg-secondary p-5">
+                    <h3 class="h4">Slide 1</h3>
+                    <p class="mb-4">Container &amp; Grid</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="bg-primary p-5">
+                    <h3 class="h4">Slide 2</h3>
+                    <p class="mb-4">Bootstrap Components</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="bg-success p-5">
+                    <h3 class="h4">Slide 3</h3>
+                    <p class="mb-4">Form Controls</p>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="carousel-control-prev"
+                data-bs-target="#study-carousel"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span
+                ><span class="visually-hidden">Slide trước</span>
+              </button>
+              <button
+                type="button"
+                class="carousel-control-next"
+                data-bs-target="#study-carousel"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon" aria-hidden="true"></span
+                ><span class="visually-hidden">Slide sau</span>
+              </button>
+            </div>
+          </div>
+          <button
+            class="btn btn-sm btn-outline-primary mb-3"
+            type="button"
+            id="toggle-carousel"
+            aria-pressed="false"
+          >
+            Bật tự chạy
+          </button>
+          <details class="code-panel mb-3" data-source="carousel-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="cards">
+          <h2 class="h4">16. Cards + Grid</h2>
+          <p class="text-body-secondary small">Slide 46–48</p>
+          <p>
+            Ba card dùng <code>col-12 col-md-6 col-lg-4</code>. Nhấn nút để mở Modal chi tiết. Danh sách viết
+            bằng HTML thuần thay cho JSX map().
+          </p>
+          <div id="cards-example" class="border rounded p-3 mb-3">
+            <div class="row g-3">
+              <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <img
+                    src="https://images.unsplash.com/photo-1753496980924-de92206c54c9?auto=format&amp;fit=crop&amp;w=800&amp;h=450&amp;q=75"
+                    class="card-img-top img-fluid"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    alt="Ô tô thể thao màu vàng trong bãi đỗ — sản phẩm A"
+                  />
+                  <div class="card-body d-flex flex-column align-items-start">
+                    <h3 class="card-title mt-0">Sản phẩm A</h3>
+                    <p class="card-text small text-secondary">Nội dung mô tả sản phẩm.</p>
+                    <p class="fw-semibold">100 điểm</p>
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary mt-auto"
+                      data-bs-toggle="modal"
+                      data-bs-target="#product-modal"
+                      data-product="Sản phẩm A"
+                      data-price="100"
+                    >
+                      Xem chi tiết
+                    </button>
+                  </div>
+                </article>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <img
+                    src="https://images.unsplash.com/photo-1627702735043-164607ddcc53?auto=format&amp;fit=crop&amp;w=800&amp;h=450&amp;q=75"
+                    class="card-img-top img-fluid"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    alt="Ô tô Porsche màu vàng cạnh tường trắng — sản phẩm B"
+                  />
+                  <div class="card-body d-flex flex-column align-items-start">
+                    <h3 class="card-title mt-0">Sản phẩm B</h3>
+                    <p class="card-text small text-secondary">Nội dung mô tả sản phẩm.</p>
+                    <p class="fw-semibold">200 điểm</p>
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary mt-auto"
+                      data-bs-toggle="modal"
+                      data-bs-target="#product-modal"
+                      data-product="Sản phẩm B"
+                      data-price="200"
+                    >
+                      Xem chi tiết
+                    </button>
+                  </div>
+                </article>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <img
+                    src="https://images.unsplash.com/photo-1722445716692-99fcdf65c541?auto=format&amp;fit=crop&amp;w=800&amp;h=450&amp;q=75"
+                    class="card-img-top img-fluid"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    alt="Ô tô thể thao màu vàng tại khu trưng bày — sản phẩm C"
+                  />
+                  <div class="card-body d-flex flex-column align-items-start">
+                    <h3 class="card-title mt-0">Sản phẩm C</h3>
+                    <p class="card-text small text-secondary">Nội dung mô tả sản phẩm.</p>
+                    <p class="fw-semibold">300 điểm</p>
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary mt-auto"
+                      data-bs-toggle="modal"
+                      data-bs-target="#product-modal"
+                      data-product="Sản phẩm C"
+                      data-price="300"
+                    >
+                      Xem chi tiết
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div
+              class="modal fade"
+              id="product-modal"
+              tabindex="-1"
+              aria-labelledby="product-title"
+              aria-hidden="true"
+            >
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h3 class="modal-title fs-5 m-0" id="product-title">Chi tiết sản phẩm</h3>
+                    <button
+                      type="button"
+                      class="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Đóng chi tiết"
+                    ></button>
+                  </div>
+                  <div class="modal-body">
+                    <p id="product-description" class="mb-0"></p>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="small text-body-secondary">
+            Ảnh minh họa từ Unsplash (cần Internet):
+            <a
+              href="https://unsplash.com/photos/a-bright-yellow-sports-car-parked-outside-qSrLLKe-lGw"
+              target="_blank"
+              rel="noopener"
+              >ảnh A</a
+            >,
+            <a
+              href="https://unsplash.com/photos/yellow-porsche-911-parked-near-white-building-AiVbZJtEDGw"
+              target="_blank"
+              rel="noopener"
+              >ảnh B</a
+            >,
+            <a
+              href="https://unsplash.com/photos/a-yellow-sports-car-parked-in-a-parking-lot-cwuxdlwvVEU"
+              target="_blank"
+              rel="noopener"
+              >ảnh C</a
+            >.
+          </p>
+          <details class="code-panel mb-3" data-source="cards-example">
+            <summary>Xem code HTML</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="forms">
+          <h2 class="h4">17. Form Controls</h2>
+          <p class="text-body-secondary small">Slide 49–51</p>
+          <p>Thử gửi trống để xem validation; điền đủ để xem kết quả. Dữ liệu chỉ hiển thị trên trang.</p>
+          <div class="border rounded p-3 mb-3" id="form-example">
+            <form id="student-form" class="needs-validation" novalidate="">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="student-name" class="form-label"
+                    >Họ và tên <span class="text-danger">*</span></label
+                  ><input
+                    type="text"
+                    class="form-control"
+                    id="student-name"
+                    name="fullName"
+                    placeholder="Nguyễn Văn A"
+                    required=""
+                    minlength="2"
+                    maxlength="80"
+                    autocomplete="name"
+                    aria-describedby="name-help"
+                  />
+                  <div id="name-help" class="form-text">Nhập ít nhất 2 ký tự, không chỉ khoảng trắng.</div>
+                  <div class="invalid-feedback">Vui lòng nhập họ tên từ 2 ký tự.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="student-email" class="form-label"
+                    >Email <span class="text-danger">*</span></label
+                  ><input
+                    type="email"
+                    class="form-control"
+                    id="student-email"
+                    name="email"
+                    placeholder="ban@example.com"
+                    required=""
+                    autocomplete="email"
+                  />
+                  <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+                </div>
+                <div class="col-12">
+                  <label for="student-major" class="form-label"
+                    >Chuyên ngành <span class="text-danger">*</span></label
+                  ><select class="form-select" id="student-major" name="major" required="">
+                    <option value="" selected="">Chọn chuyên ngành</option>
+                    <option value="SE">SE — Software Engineering</option>
+                    <option value="AI">AI — Artificial Intelligence</option>
+                    <option value="GD">GD — Graphic Design</option>
+                  </select>
+                  <div class="invalid-feedback">Hãy chọn một chuyên ngành.</div>
+                </div>
+                <fieldset class="col-12">
+                  <legend class="fs-6 mb-2">Giới tính (không bắt buộc)</legend>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="gender"
+                      id="gender-male"
+                      value="Nam"
+                    /><label class="form-check-label" for="gender-male">Nam</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="gender"
+                      id="gender-female"
+                      value="Nữ"
+                    /><label class="form-check-label" for="gender-female">Nữ</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="gender"
+                      id="gender-private"
+                      value="Không chia sẻ"
+                      checked=""
+                    /><label class="form-check-label" for="gender-private">Không chia sẻ</label>
+                  </div>
+                </fieldset>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="student-active"
+                      name="active"
+                      checked=""
+                    /><label class="form-check-label" for="student-active">Đang hoạt động (Active)</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="student-description">Mô tả</label
+                  ><textarea
+                    class="form-control"
+                    id="student-description"
+                    name="description"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Ghi chú về nội dung bạn đang ôn…"
+                  ></textarea>
+                </div>
+                <div class="col-12 d-flex gap-2 flex-wrap">
+                  <button type="submit" class="btn btn-primary">Gửi thử dữ liệu</button
+                  ><button type="reset" class="btn btn-outline-secondary">Đặt lại form</button>
+                </div>
+              </div>
+            </form>
+            <div id="form-result" class="mt-4" role="status" aria-live="polite" hidden="">
+              <h3 class="mt-0">Dữ liệu vừa nhập</h3>
+              <pre class="rounded"><code id="form-result-code"></code></pre>
+            </div>
+          </div>
+          <details class="code-panel mb-3" data-source="form-example">
+            <summary>Xem code HTML</summary>
+          </details>
+          <details class="code-panel mb-3" data-script="form-script">
+            <summary>Xem code JavaScript</summary>
+          </details>
+        </section>
+        <section class="lesson mb-5" id="cheatsheet">
+          <h2 class="h4">18. Cheat Sheet</h2>
+          <p class="text-body-secondary small">Tổng hợp</p>
+          <p>Tìm class theo cú pháp hoặc công dụng, có thể gõ không dấu.</p>
+          <div class="d-flex gap-2 flex-wrap mb-3">
+            <input
+              class="form-control w-auto flex-grow-1"
+              id="cheat-search"
+              type="search"
+              placeholder="Ví dụ: col-md, margin, ẩn"
+              aria-label="Tìm cú pháp"
+            /><button class="btn btn-outline-primary" type="button" id="copy-cheatsheet">
+              Sao chép bảng
+            </button>
+          </div>
+          <p class="small text-body-secondary" id="cheat-count" role="status"></p>
+          <div id="cheat-tables"></div>
+          <p id="cheat-empty" hidden>Không tìm thấy.</p>
+          <details class="code-panel mb-3" data-script="app-script">
+            <summary>Xem JavaScript chung của các ví dụ</summary>
+          </details>
+        </section>
+        <p id="copy-status" class="small text-success" role="status" aria-live="polite"></p>
+        <footer class="border-top pt-3 small">
+          <a href="https://getbootstrap.com/docs/5.3/" target="_blank" rel="noopener"
+            >Tài liệu Bootstrap 5.3</a
+          >
+          · CDN trong file được khóa ở 5.3.1.
+        </footer>
+      </main>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+      crossorigin="anonymous"
+    ></script>
+    <script id="form-script">
+      "use strict";
+
+      const studentForm = document.getElementById("student-form");
+      const nameInput = document.getElementById("student-name");
+      const resultBox = document.getElementById("form-result");
+      const resultCode = document.getElementById("form-result-code");
+
+      // Không chấp nhận tên chỉ có dấu cách.
+      function validateName() {
+        nameInput.setCustomValidity(
+          nameInput.value.trim().length >= 2 ? "" : "Họ tên phải có ít nhất 2 ký tự.",
+        );
+      }
+      nameInput.addEventListener("input", validateName);
+
+      studentForm.addEventListener("submit", (event) => {
+        event.preventDefault(); // Ví dụ cục bộ: không tải lại, không gửi dữ liệu ra ngoài.
+        validateName();
+        studentForm.classList.add("was-validated");
+
+        if (!studentForm.checkValidity()) {
+          resultBox.hidden = true;
+          studentForm.querySelector(":invalid").focus();
+          return;
+        }
+
+        const fields = new FormData(studentForm);
+        const student = {
+          hoTen: fields.get("fullName").trim(),
+          email: fields.get("email").trim(),
+          chuyenNganh: fields.get("major"),
+          gioiTinh: fields.get("gender"),
+          dangHoatDong: fields.has("active"),
+          moTa: fields.get("description").trim(),
+        };
+
+        // textContent giúp nội dung nhập được hiển thị như văn bản.
+        resultCode.textContent = JSON.stringify(student, null, 4);
+        resultBox.hidden = false;
+      });
+
+      studentForm.addEventListener("reset", () => {
+        studentForm.classList.remove("was-validated");
+        nameInput.setCustomValidity("");
+        resultBox.hidden = true;
+        resultCode.textContent = "";
+      });
+    </script>
+    <script id="app-script">
+      // ===== Hiện code của ví dụ; các ID phải duy nhất khi ghép code. =====
+      const all = (selector) => [...document.querySelectorAll(selector)];
+      const get = (id) => document.getElementById(id);
+      // Sidebar: tô sáng mục đang đọc; đóng menu sau khi chọn trên điện thoại.
+      const lessonLinks = all("#study-sidebar .nav-link");
+      function setActiveSection(id) {
+        lessonLinks.forEach((link) => {
+          const active = link.hash === "#" + id;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }
+      setActiveSection(
+        lessonLinks.some((link) => link.hash === location.hash) ? location.hash.slice(1) : "setup",
+      );
+      lessonLinks.forEach((link) =>
+        link.addEventListener("click", () => {
+          setActiveSection(link.hash.slice(1));
+          if (typeof bootstrap !== "undefined") {
+            bootstrap.Offcanvas.getInstance(get("study-sidebar"))?.hide();
+          }
+        }),
+      );
+      if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.filter((entry) => entry.isIntersecting);
+            if (visible.length) setActiveSection(visible[visible.length - 1].target.id);
+          },
+          { rootMargin: "-80px 0px -65% 0px", threshold: 0 },
+        );
+        all("#main-content > .lesson").forEach((section) => sectionObserver.observe(section));
+      }
+      function refreshCode(panel) {
+        const source = get(panel.dataset.source || panel.dataset.script);
+        const text = panel.dataset.script ? source.textContent : source.innerHTML;
+        const lines = text.trimEnd().replace(/^\n/, "").split("\n");
+        const indent = Math.min(
+          ...lines.filter((line) => line.trim()).map((line) => line.match(/^\s*/)[0].length),
+        );
+        panel.querySelector("code").textContent = lines.map((line) => line.slice(indent)).join("\n");
+      }
+      all("[data-source], [data-script]").forEach((panel) => {
+        panel.insertAdjacentHTML("beforeend", "<pre><code></code></pre>");
+        refreshCode(panel);
+      });
+
+      // Sao chép: có fallback khi mở file trực tiếp bằng file://.
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const previous = document.activeElement;
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.cssText = "position:fixed;left:-9999px";
+          document.body.append(area);
+          area.focus({ preventScroll: true });
+          area.select();
+          const copied = document.execCommand("copy");
+          area.remove();
+          previous?.focus({ preventScroll: true });
+          if (!copied) {
+            get("copy-status").textContent = "Hãy chọn code và nhấn Ctrl+C.";
+            return;
+          }
+        }
+        get("copy-status").textContent = "Đã sao chép.";
+      }
+      all("details.code-panel").forEach((panel) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-sm btn-outline-secondary copy-code my-2";
+        button.textContent = "Sao chép code";
+        panel.querySelector("pre").before(button);
+        button.addEventListener("click", () => copyText(panel.querySelector("code").textContent));
+      });
+
+      // ===== Responsive: khung có viewport riêng và cùng CDN Bootstrap. =====
+      const frame = get("responsive-frame");
+      frame.srcdoc =
+        '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">' +
+        '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+        get("bootstrap-css").outerHTML +
+        "</head><body>" +
+        get("responsive-example").innerHTML +
+        "</body></html>";
+      function setFrameWidth(value) {
+        const width = Number(value);
+        frame.style.width = width + "px";
+        get("viewport-width").value = width;
+        const tier =
+          width >= 1400
+            ? "xxl"
+            : width >= 1200
+              ? "xl"
+              : width >= 992
+                ? "lg"
+                : width >= 768
+                  ? "md"
+                  : width >= 576
+                    ? "sm"
+                    : "xs";
+        const columns = width >= 992 ? 3 : width >= 768 ? 2 : 1;
+        get("viewport-output").textContent = width + "px · " + tier + " · " + columns + " cột";
+        all("[data-width]").forEach((button) =>
+          button.setAttribute("aria-pressed", String(Number(button.dataset.width) === width)),
+        );
+      }
+      get("viewport-width").addEventListener("input", (event) => setFrameWidth(event.target.value));
+      all("[data-width]").forEach((button) =>
+        button.addEventListener("click", () => setFrameWidth(button.dataset.width)),
+      );
+      setFrameWidth(390);
+
+      // ===== Thay class căn chỉnh và thứ tự; code hiển thị cũng cập nhật. =====
+      function updateAlignment() {
+        get("alignment-row").className =
+          "row border bg-body-tertiary p-2 g-2 justify-content-" +
+          get("horizontal-align").value +
+          " align-items-" +
+          get("vertical-align").value;
+        refreshCode(document.querySelector('[data-source="alignment-example"]'));
+      }
+      get("horizontal-align").addEventListener("change", updateAlignment);
+      get("vertical-align").addEventListener("change", updateAlignment);
+      get("toggle-order").addEventListener("click", (event) => {
+        const enabled = event.currentTarget.getAttribute("aria-pressed") !== "true";
+        event.currentTarget.setAttribute("aria-pressed", String(enabled));
+        event.currentTarget.textContent = enabled ? "Order đang bật: B · C · A" : "Order đang tắt: A · B · C";
+        all("#order-example [data-order]").forEach((column) => {
+          column.classList.toggle("order-" + column.dataset.order, enabled);
+          const box = column.firstElementChild;
+          box.textContent = box.textContent[0] + (enabled ? " · order-" + column.dataset.order : " · col");
+        });
+        refreshCode(document.querySelector('[data-source="order-example"]'));
+      });
+
+      // ===== Tra cứu class Bootstrap. =====
+      const cheatGroups = [
+        [
+          "Layout",
+          [
+            ["container", "Container có max-width theo breakpoint"],
+            ["container-fluid", "Rộng 100% phần tử cha"],
+            ["container-md", "Rộng 100% trước md; có max-width từ md"],
+            ["row", "Tạo hàng flex; bọc các cột"],
+            ["col", "Tự động chia đều không gian"],
+            ["col-6", "Chiếm 6/12 cột ở mọi kích thước"],
+            ["col-md-6", "Chiếm 6/12 cột từ 768px"],
+            ["col-lg-4", "Chiếm 4/12 cột từ 992px"],
+            ["col-md-auto", "Chiều rộng theo nội dung từ md"],
+            ["row-cols-3", "3 phần tử mỗi hàng"],
+            ["row-cols-1 row-cols-md-2 row-cols-lg-3", "1 / 2 / 3 cột theo breakpoint"],
+            ["offset-md-3", "Chừa 3/12 cột phía start từ md"],
+            ["order-1", "Thứ tự hiển thị; hỗ trợ order-0 đến order-5"],
+            ["order-first / order-last", "Hiển thị đầu / cuối trong flex"],
+          ],
+        ],
+        [
+          "Flexbox",
+          [
+            ["d-flex", "Bật display: flex"],
+            ["flex-column", "Trục chính theo chiều dọc"],
+            ["flex-row", "Trục chính theo chiều ngang"],
+            ["justify-content-start", "Căn đầu trục chính"],
+            ["justify-content-center", "Căn giữa trục chính"],
+            ["justify-content-end", "Căn cuối trục chính"],
+            ["justify-content-between", "Dàn đều, sát hai đầu"],
+            ["justify-content-around", "Khoảng trống bao quanh mỗi phần tử"],
+            ["justify-content-evenly", "Mọi khoảng trống bằng nhau"],
+            ["align-items-center", "Căn giữa trục phụ"],
+            ["align-items-start / align-items-end", "Căn đầu / cuối trục phụ"],
+            ["align-self-center", "Căn giữa một phần tử theo trục phụ"],
+            ["flex-wrap", "Cho phép xuống dòng"],
+          ],
+        ],
+        [
+          "Spacing",
+          [
+            ["m-3", "Margin cả bốn phía"],
+            ["mt-3", "Margin top"],
+            ["mb-3", "Margin bottom"],
+            ["ms-3", "Margin start: bên trái trong LTR"],
+            ["me-3", "Margin end: bên phải trong LTR"],
+            ["mx-3", "Margin hai bên ngang"],
+            ["my-3", "Margin trên và dưới"],
+            ["ms-auto", "Margin start tự động, đẩy về cuối hàng trong LTR"],
+            ["p-3", "Padding bốn phía"],
+            ["px-3", "Padding hai bên ngang"],
+            ["py-3", "Padding trên và dưới"],
+            ["gap-3", "Khoảng cách phần tử flex / CSS grid"],
+            ["g-3", "Gutter của Bootstrap row"],
+            ["gx-3 / gy-3", "Gutter ngang / dọc của row"],
+            ["0 / 1 / 2 / 3 / 4 / 5", "Thang spacing mặc định: 0 / .25 / .5 / 1 / 1.5 / 3rem"],
+          ],
+        ],
+        [
+          "Color & Button",
+          [
+            ["bg-primary", "Nền xanh dương"],
+            ["bg-success", "Nền xanh lá"],
+            ["bg-danger", "Nền đỏ"],
+            ["bg-warning", "Nền vàng"],
+            ["bg-dark", "Nền tối"],
+            ["text-white", "Chữ trắng"],
+            ["text-center", "Căn giữa văn bản"],
+            ["fw-bold", "Chữ đậm"],
+            ["btn btn-primary", "Nút xanh dương"],
+            ["btn btn-danger", "Nút đỏ"],
+            ["btn btn-success", "Nút xanh lá"],
+            ["btn btn-outline-primary", "Nút viền xanh"],
+            ["btn-sm / btn-lg", "Nút nhỏ / lớn"],
+          ],
+        ],
+        [
+          "Card",
+          [
+            ["card", "Khung card"],
+            ["card-body", "Nội dung card"],
+            ["card-title", "Tiêu đề"],
+            ["card-text", "Văn bản"],
+            ["card-img-top", "Ảnh phía trên"],
+            ["card-header", "Đầu card"],
+            ["card-footer", "Cuối card"],
+          ],
+        ],
+        [
+          "Form",
+          [
+            ["form-label", "Nhãn input"],
+            ["form-control", "Input / textarea"],
+            ["form-select", "Select"],
+            ["form-check", "Khung checkbox / radio"],
+            ["form-check-input", "Input checkbox / radio"],
+            ["form-check-label", "Nhãn checkbox / radio"],
+            ["form-text", "Chú thích dưới trường nhập"],
+            ["invalid-feedback", "Thông báo lỗi"],
+            ["was-validated", "Hiện kiểu validation dựa trên :valid / :invalid"],
+            ['required / minlength / type="email"', "Ràng buộc HTML; không phải class Bootstrap"],
+          ],
+        ],
+        [
+          "Navbar & Tabs",
+          [
+            ["navbar", "Thanh điều hướng"],
+            ["navbar-brand", "Tên thương hiệu"],
+            ["navbar-nav", "Danh sách điều hướng"],
+            ["navbar-expand-lg", "Mở rộng từ 992px"],
+            ["navbar-toggler", "Nút bật / tắt menu"],
+            ["navbar-collapse", "Phần menu thu gọn"],
+            ["nav-item", "Phần tử điều hướng"],
+            ["nav-link", "Liên kết hoặc nút điều hướng"],
+            ["nav nav-tabs", "Kiểu tab"],
+            ["nav nav-pills", "Kiểu pills"],
+            ["tab-content / tab-pane", "Khung / từng vùng nội dung tab"],
+            ["active", "Phần tử đang được chọn"],
+            ['data-bs-toggle="tab"', "Bật Tab plugin để chuyển nội dung"],
+          ],
+        ],
+        [
+          "Modal",
+          [
+            ["modal", "Hộp thoại"],
+            ["modal-dialog", "Khung định vị modal"],
+            ["modal-content", "Khối nội dung"],
+            ["modal-header", "Phần đầu"],
+            ["modal-body", "Phần thân"],
+            ["modal-footer", "Phần cuối"],
+            ["modal-dialog-centered", "Căn giữa hộp thoại theo chiều dọc"],
+            ['data-bs-toggle="modal"', "Nút kích hoạt modal"],
+            ['data-bs-target="#id"', "Chọn phần tử đích theo ID"],
+            ['data-bs-dismiss="modal"', "Đóng modal"],
+          ],
+        ],
+        [
+          "Display & Size",
+          [
+            ["d-none", "Ẩn phần tử"],
+            ["d-block", "Hiển thị block"],
+            ["d-flex", "Hiển thị flex"],
+            ["d-none d-md-block", "Ẩn dưới md, hiện block từ md"],
+            ["w-100", "Rộng 100%"],
+            ["w-50", "Rộng 50%"],
+            ["h-100", "Cao 100%"],
+            ["border", "Đường viền"],
+            ["rounded", "Bo góc"],
+            ["shadow", "Đổ bóng"],
+            ["img-fluid", "Ảnh max-width:100%; height:auto"],
+            ["visually-hidden", "Ẩn trực quan, vẫn cung cấp cho công nghệ hỗ trợ"],
+          ],
+        ],
+        [
+          "Collapse, Tooltip, Popover & Carousel",
+          [
+            ["collapse / collapse show", "Nội dung thu gọn / đang mở"],
+            ['data-bs-toggle="collapse"', "Kích hoạt Collapse"],
+            ["accordion / accordion-item", "Khung Accordion / từng mục"],
+            ["accordion-button / accordion-body", "Nút tiêu đề / nội dung Accordion"],
+            ['data-bs-parent="#id"', "Giới hạn một mục mở trong Accordion"],
+            ['data-bs-toggle="tooltip"', "Đánh dấu Tooltip; cần new bootstrap.Tooltip(...)"],
+            ["data-bs-title", "Nội dung Tooltip hoặc tiêu đề Popover"],
+            ['data-bs-toggle="popover"', "Đánh dấu Popover; cần new bootstrap.Popover(...)"],
+            ["data-bs-content", "Nội dung Popover"],
+            ["carousel slide", "Khung trình chiếu có hiệu ứng"],
+            ["carousel-inner / carousel-item", "Danh sách / từng slide"],
+            ['data-bs-slide="prev" / "next"', "Nút chuyển slide"],
+            ['data-bs-slide-to="0"', "Chọn slide theo chỉ số từ 0"],
+            ['data-bs-ride="carousel"', "Tự chạy khi trang được tải"],
+          ],
+        ],
+      ];
+      function normalize(text) {
+        return text
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d");
+      }
+      cheatGroups.forEach(([title, rows]) => {
+        const group = document.createElement("div");
+        group.className = "cheat-group mb-4";
+        const heading = document.createElement("h3");
+        heading.className = "h6";
+        heading.textContent = title;
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-responsive";
+        const table = document.createElement("table");
+        table.className = "table table-bordered table-sm";
+        table.innerHTML =
+          "<thead><tr><th>Class / thuộc tính</th><th>Công dụng</th></tr></thead><tbody></tbody>";
+        rows.forEach(([syntax, meaning]) => {
+          const row = table.tBodies[0].insertRow();
+          row.dataset.search = normalize(syntax + " " + meaning + " " + title);
+          const code = document.createElement("code");
+          code.textContent = syntax;
+          row.insertCell().append(code);
+          row.insertCell().textContent = meaning;
+        });
+        wrapper.append(table);
+        group.append(heading, wrapper);
+        get("cheat-tables").append(group);
+      });
+      function filterCheatSheet() {
+        const query = normalize(get("cheat-search").value.trim());
+        let matches = 0;
+        all(".cheat-group").forEach((group) => {
+          const rows = [...group.querySelectorAll("tbody tr")];
+          rows.forEach((row) => {
+            row.hidden = !row.dataset.search.includes(query);
+            if (!row.hidden) matches++;
+          });
+          group.hidden = rows.every((row) => row.hidden);
+        });
+        get("cheat-count").textContent = matches + " cú pháp";
+        get("cheat-empty").hidden = matches > 0;
+      }
+      get("cheat-search").addEventListener("input", filterCheatSheet);
+      filterCheatSheet();
+      get("copy-cheatsheet").addEventListener("click", () =>
+        copyText(
+          "BOOTSTRAP 5.3.1\n\n" +
+            cheatGroups
+              .map(([title, rows]) => title + "\n" + rows.map((row) => row.join(" : ")).join("\n"))
+              .join("\n\n"),
+        ),
+      );
+
+      // ===== Component Bootstrap: các thành phần dùng data-bs-* tự xử lý. =====
+      get("cdn-warning").hidden = typeof bootstrap !== "undefined";
+      if (typeof bootstrap !== "undefined") {
+        all('[data-bs-toggle="tooltip"]').forEach((element) => new bootstrap.Tooltip(element));
+        const popovers = all('[data-bs-toggle="popover"]').map((element) => new bootstrap.Popover(element));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") popovers.forEach((item) => item.hide());
+        });
+        get("save-note").addEventListener("click", () => {
+          get("saved-note").textContent = "Ghi chú đã lưu: " + get("modal-note").value.trim();
+          bootstrap.Modal.getOrCreateInstance(get("study-modal")).hide();
+        });
+        get("product-modal").addEventListener("show.bs.modal", (event) => {
+          const button = event.relatedTarget;
+          if (!button) return;
+          get("product-title").textContent = button.dataset.product;
+          get("product-description").textContent = "Giá minh họa: " + button.dataset.price + " điểm.";
+        });
+        get("toggle-tab-style").addEventListener("click", (event) => {
+          const pills = get("study-tabs").classList.toggle("nav-pills");
+          get("study-tabs").classList.toggle("nav-tabs", !pills);
+          event.currentTarget.textContent = pills ? "Đổi sang Tabs" : "Đổi sang Pills";
+          event.currentTarget.setAttribute("aria-pressed", String(pills));
+          refreshCode(document.querySelector('[data-source="tabs-example"]'));
+        });
+        const carousel = new bootstrap.Carousel(get("study-carousel"), { interval: 4000, ride: false });
+        get("toggle-carousel").addEventListener("click", (event) => {
+          const running = event.currentTarget.getAttribute("aria-pressed") !== "true";
+          event.currentTarget.setAttribute("aria-pressed", String(running));
+          event.currentTarget.textContent = running ? "Dừng tự chạy" : "Bật tự chạy";
+          if (running) carousel.cycle();
+          else carousel.pause();
+        });
+      }
+    </script>
+  </body>
+</html>
