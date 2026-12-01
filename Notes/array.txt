@@ -1,0 +1,329 @@
+================ JAVASCRIPT ARRAY METHODS =================
+
++------------+----------------------------------+----------------------+
+| METHOD     | CONG DUNG                        | KIEU TRA VE          |
++------------+----------------------------------+----------------------+
+| map()      | Bien doi tung phan tu            | Array                |
+| filter()   | Loc phan tu thoa man dieu kien   | Array                |
+| find()     | Tim phan tu dau tien thoa man    | Element / undefined  |
+| reduce()   | Tinh tong, gom nhom, thong ke    | Tuy accumulator      |
+| some()     | It nhat mot phan tu thoa man     | Boolean              |
+| includes() | Kiem tra gia tri co ton tai      | Boolean              |
+| push()     | Them phan tu vao cuoi mang       | Number (new length)  |
+| pop()      | Xoa phan tu cuoi mang            | Element / undefined  |
+| every()    | Tat ca phan tu deu thoa man      | Boolean              |
+| forEach()  | Duyet qua tung phan tu           | undefined            |
++------------+----------------------------------+----------------------+
+
+======================== CU PHAP ===========================
+
+map()      : array.map((item) => item.property)
+
+filter()   : array.filter((item) => condition)
+
+find()     : array.find((item) => condition)
+
+reduce()   : array.reduce((acc, item) => acc, initialValue)
+
+some()     : array.some((item) => condition)
+
+includes() : array.includes(value)
+
+push()     : array.push(value)
+
+pop()      : array.pop()
+
+every()    : array.every((item) => condition)
+
+forEach()  : array.forEach((item) => { /* Xu ly */ })
+
+
+================ THAY DOI MANG GOC KHONG? ==================
+
++------------+--------------------+
+| METHOD     | THAY DOI MANG GOC  |
++------------+--------------------+
+| map()      | Khong              |
+| filter()   | Khong              |
+| find()     | Khong              |
+| reduce()   | Khong              |
+| some()     | Khong              |
+| includes() | Khong              |
+| push()     | Co                 |
+| pop()      | Co                 |
+| every()    | Khong              |
+| forEach()  | Khong              |
++------------+--------------------+
+
+Luu y: Callback trong map, reduce, forEach... van co the
+lam thay doi du lieu goc neu ban truc tiep sua phan tu.
+
+
+======================== VI DU =============================
+
+const arr = [1, 2, 3, 4, 5];
+
+// 1. MAP - Bien doi du lieu
+arr.map((x) => x * 2);
+// Output: [2, 4, 6, 8, 10]
+
+// 2. FILTER - Loc du lieu
+arr.filter((x) => x > 3);
+// Output: [4, 5]
+
+// 3. FIND - Tim phan tu dau tien
+arr.find((x) => x > 3);
+// Output: 4
+
+// 4. REDUCE - Tinh tong
+arr.reduce((acc, x) => acc + x, 0);
+// Output: 15
+
+// 5. SOME - It nhat mot phan tu thoa man
+arr.some((x) => x > 4);
+// Output: true
+
+// 6. INCLUDES - Kiem tra gia tri ton tai
+arr.includes(3);
+// Output: true
+
+// 7. PUSH - Them phan tu vao cuoi mang
+arr.push(6);
+// Return: 6 (do dai moi)
+// Array: [1, 2, 3, 4, 5, 6]
+
+// 8. POP - Xoa phan tu cuoi mang
+arr.pop();
+// Return: 6 (phan tu bi xoa)
+// Array: [1, 2, 3, 4, 5]
+
+// 9. EVERY - Tat ca phan tu thoa man
+arr.every((x) => x > 0);
+// Output: true
+
+// 10. FOREACH - Duyet tung phan tu
+arr.forEach((x) => console.log(x));
+// In ra: 1, 2, 3, 4, 5
+// Return: undefined
+
+
+==================== LUU Y QUAN TRONG ======================
+
+map()      : Tao mang moi, giu nguyen do dai.
+filter()   : Khong tim thay thi tra ve [].
+find()     : Khong tim thay thi tra ve undefined.
+reduce()   : Nho return acc va khai bao initialValue.
+some()     : Dung ngay khi gap dieu kien true.
+includes() : So sanh gia tri, object so sanh theo tham chieu.
+push()     : Tra ve do dai moi, khong phai array.
+pop()      : Tra ve phan tu bi xoa, khong phai array.
+every()    : Dung ngay khi gap dieu kien false.
+forEach()  : Khong tao mang ket qua, khong the break truc tiep.
+
+Mang rong:
+some()     : false
+every()    : true
+find()     : undefined
+filter()   : []
+map()      : []
+
+
+=================== LIEN HE VOI SQL ========================
+
++----------------------+-----------------------------------+
+| SQL                  | JAVASCRIPT                        |
++----------------------+-----------------------------------+
+| SELECT               | map()                             |
+| WHERE                | filter()                          |
+| JOIN                 | map() + find()                    |
+| GROUP BY             | reduce()                          |
+| COUNT                | filter().length                   |
+| SUM                  | reduce()                          |
+| EXISTS               | some()                            |
+| IN                   | includes()                        |
+| INSERT (trong mang)  | push()                            |
+| HAVING               | filter() sau khi reduce()         |
++----------------------+-----------------------------------+
+
+
+===================== GHI NHO NHANH ========================
+
+map      -> BIEN DOI
+filter   -> LOC NHIEU
+find     -> TIM MOT
+reduce   -> TONG HOP
+some     -> IT NHAT MOT
+includes -> CO TON TAI
+push     -> THEM CUOI
+pop      -> XOA CUOI
+every    -> TAT CA
+forEach  -> DUYET MANG
+
+============================================================
+
+
+// ============================================================
+//                 REDUCE - JAVASCRIPT ARRAY
+// ============================================================
+//
+// Cu phap chung:
+//
+// array.reduce((acc, item) => {
+//     // Xu ly du lieu
+//     return acc;
+// }, initialValue);
+//
+// acc          : Bien tich luy ket qua
+// item         : Phan tu dang duoc duyet
+// initialValue : Gia tri khoi tao cua acc
+//
+// initialValue = 0  -> Tinh tong, dem so luong
+// initialValue = {} -> Gom nhom, thong ke theo nhom
+// initialValue = [] -> Tong hop thanh mang
+//
+// ============================================================
+
+
+// DATA MAU
+
+const students = [
+    { id: 1, name: "An", className: "SE01", score: 8 },
+    { id: 2, name: "Binh", className: "SE01", score: 7 },
+    { id: 3, name: "Cuong", className: "SE02", score: 9 },
+    { id: 4, name: "Dung", className: "SE02", score: 6 },
+    { id: 5, name: "Em", className: "SE01", score: 5 }
+];
+
+
+// ============================================================
+// TRUONG HOP 1: TINH TONG (SUM)
+// ============================================================
+// Muc dich: Cong don gia tri cua cac phan tu.
+// Khoi tao: 0
+// Tra ve  : Number
+// SQL     : SUM(score)
+// ============================================================
+
+const total = students.reduce((acc, item) => {
+
+    // Cong don gia tri vao accumulator
+    acc += item.score;
+
+    // Tra ket qua cho vong lap tiep theo
+    return acc;
+
+}, 0);
+
+console.log(total);
+
+// Output: 35
+
+// Qua trinh hoat dong:
+// acc = 0
+// acc = 0  + 8 = 8
+// acc = 8  + 7 = 15
+// acc = 15 + 9 = 24
+// acc = 24 + 6 = 30
+// acc = 30 + 5 = 35
+
+
+// Viet ngan gon:
+
+const sum = students.reduce(
+    (acc, item) => acc + item.score, 0
+);
+
+
+// ============================================================
+// TRUONG HOP 2: GOM NHOM (GROUP BY)
+// ============================================================
+// Muc dich: Gom cac phan tu co cung thuoc tinh vao mot nhom.
+// Khoi tao: {}
+// Tra ve  : Object chua cac Array
+// SQL     : Tuong tu GROUP BY ve mat gom nhom
+// ============================================================
+
+const grouped = students.reduce((acc, item) => {
+
+    // B1: Xac dinh khoa dung de gom nhom
+    const key = item.className;
+
+    // B2: Khoi tao nhom neu chua ton tai
+    if (!acc[key]) {
+        acc[key] = [];
+    }
+
+    // B3: Them phan tu vao nhom tuong ung
+    acc[key].push(item);
+
+    // B4: Tra ve accumulator
+    return acc;
+
+}, {});
+
+console.log(grouped);
+
+// Output:
+//
+// {
+//     SE01: [
+//         { id: 1, name: "An", ... },
+//         { id: 2, name: "Binh", ... },
+//         { id: 5, name: "Em", ... }
+//     ],
+//
+//     SE02: [
+//         { id: 3, name: "Cuong", ... },
+//         { id: 4, name: "Dung", ... }
+//     ]
+// }
+
+
+// ============================================================
+// TRUONG HOP 3: DEM SO LUONG THEO NHOM (GROUP BY + COUNT)
+// ============================================================
+// Muc dich: Dem so phan tu thuoc tung nhom.
+// Khoi tao: {}
+// Tra ve  : Object chua cac Number
+// SQL     : GROUP BY className + COUNT(*)
+// ============================================================
+
+const counted = students.reduce((acc, item) => {
+
+    // B1: Xac dinh khoa dung de gom nhom
+    const key = item.className;
+
+    // B2: Khoi tao so luong neu nhom chua ton tai
+    if (!acc[key]) {
+        acc[key] = 0;
+    }
+
+    // B3: Tang so luong cua nhom len 1
+    acc[key] += 1;
+
+    // B4: Tra ve accumulator
+    return acc;
+
+}, {});
+
+console.log(counted);
+
+// Output:
+//
+// {
+//     SE01: 3,
+//     SE02: 2
+// }
+
+
+// Viet ngan gon:
+
+const countedShort = students.reduce((acc, item) => {
+
+    const key = item.className;
+
+    acc[key] = (acc[key] || 0) + 1;
+
+    return acc;
+
+}, {});
