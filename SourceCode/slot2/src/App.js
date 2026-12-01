@@ -1,3 +1,5 @@
+import { HelloWorld } from "./components/a";
+import Exercie from "./components/practice";
 import data from "./data/database";
 
 function App() {
@@ -13,7 +15,6 @@ function App() {
     const subject = subjects.find((s) => s.id === c.subjectId);
 
     if (!subject) return null;
-
     return {
       lectureName: c.lecturerName,
       subjectCode: subject.code,
@@ -70,6 +71,8 @@ function App() {
 
   return (
     <div>
+      <HelloWorld />
+      <Exercie />
     </div>
   );
 }

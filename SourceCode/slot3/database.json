@@ -1,0 +1,89 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "name": "An",
+      "age": 20,
+      "major": "SE"
+    },
+    {
+      "id": "2",
+      "name": "Binh",
+      "age": 21,
+      "major": "AI"
+    },
+    {
+      "id": "3",
+      "name": "Cuong",
+      "age": 22,
+      "major": "SE"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "vsqpANAwBaw"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "Yc8KI5Aljxo"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "ftfbMfNWCjQ"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "MUf_ItO3b8E"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "SQ1kKhnGxG4"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "_YB3FUr6S8E"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "L2EmVVNAOlA"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "pY8AnJw3TVQ"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "7VNqtaneXzY"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "srlWhDwGZjQ"
+    },
+    {
+      "name": "Hoang Van Son",
+      "age": 21,
+      "major": "SE",
+      "id": "O_OLfB8vv3o"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,274 @@
+====================================================================
+                     AXIOS - CRUD REACTJS
+====================================================================
+
+CAI DAT PACKAGE:
+
+npm install axios
+npm install json-server
+
+CHAY JSON SERVER:
+
+npx json-server --watch database.json --port 9999
+
+
+====================================================================
+1. GET - LAY DU LIEU TU NHIEU BANG
+====================================================================
+
+import { useEffect, useState } from "react";
+import "./App.css";
+import axios from "axios";
+
+function App() {
+  const [classes, setClasses] = useState([]);
+  const [subjects, setSubjects] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const getData = async () => {
+      try {
+        const [classRes, subjectRes] = await Promise.all([
+          axios.get("http://localhost:9999/classes"),
+          axios.get("http://localhost:9999/subjects"),
+        ]);
+
+        setClasses(classRes.data);
+        setSubjects(subjectRes.data);
+      } catch (e) {
+        console.log("Loi khong tai duoc du lieu", e);
+        setError(e.message || "Lỗi không tải được dữ liệu.");
+      }
+    };
+    getData();
+  }, []);
+
+  console.log(subjects);
+
+  return <div className="App"></div>;
+}
+
+export default App;
+
+
+====================================================================
+2. POST - THEM DU LIEU
+====================================================================
+
+// Them
+    const newStudent = {
+        name: "Hoang Van Son",
+        age: 21,
+        major: "SE"
+    };
+
+    const addData = async () => {
+        try {
+            const res = await axios.post(API, newStudent);
+            console.log("Them thanh cong:", res.data);
+            // Lay lai du lieu sau khi them
+            await getData();
+
+        } catch (e) {
+            console.log("Them that bai:", e);
+        }
+    };
+
+
+====================================================================
+3. PUT - CAP NHAT TOAN BO DU LIEU
+====================================================================
+
+// Cap nhap du toan bo du lieu thi su dung PUT
+const id = "1";
+
+const updatedStudent = {
+    id: "1",
+    name: "An Nguyen",
+    age: 25,
+    major: "AI"
+};
+
+const res = await axios.put(
+    `${API}/${id}`,
+    updatedStudent
+);
+
+console.log(res.data);
+
+
+====================================================================
+4. PATCH - CAP NHAT MOT PHAN DU LIEU
+====================================================================
+
+// Cap nhap mot phan du lieu 
+const id = "1";
+
+const res = await axios.patch(`${API}/${id}`, {
+    age: 25
+});
+
+console.log(res.data);
+
+
+====================================================================
+5. DELETE - XOA DU LIEU
+====================================================================
+
+// Xoa du lieu
+const id = "2";
+
+const res = await axios.delete(`${API}/${id}`);
+
+console.log(res.status);
+
+
+====================================================================
+6. BANG TONG HOP CU PHAP CRUD
+====================================================================
+
+METHOD  | CU PHAP                           | CHUC NANG
+--------|-----------------------------------|--------------------
+GET     | axios.get(API)                    | Lay tat ca
+GET     | axios.get(`${API}/${id}`)          | Lay theo ID
+POST    | axios.post(API, data)             | Them moi
+PUT     | axios.put(`${API}/${id}`, data)   | Sua toan bo
+PATCH   | axios.patch(`${API}/${id}`, data) | Sua mot phan
+DELETE  | axios.delete(`${API}/${id}`)      | Xoa
+
+
+====================================================================
+7. BANG SO SANH CAC PHUONG THUC CRUD
+====================================================================
+
+TIEU CHI          | GET   | POST   | PUT    | PATCH  | DELETE
+------------------|-------|--------|--------|--------|--------
+Lay du lieu       | Co    | Khong  | Khong  | Khong  | Khong
+Them du lieu      | Khong | Co     | Khong  | Khong  | Khong
+Sua toan bo       | Khong | Khong  | Co     | Khong  | Khong
+Sua mot phan      | Khong | Khong  | Khong  | Co     | Khong
+Xoa du lieu       | Khong | Khong  | Khong  | Khong  | Co
+Can ID            | Tuy   | Khong  | Co     | Co     | Co
+Truyen Body       | Khong | Co     | Co     | Co     | Khong
+Thay doi database | Khong | Co     | Co     | Co     | Co
+
+
+====================================================================
+8. PHAN BIET PUT VA PATCH
+====================================================================
+
+PUT                            | PATCH
+-------------------------------|-----------------------------------
+Cap nhat toan bo               | Cap nhat mot phan
+Truyen day du thuoc tinh       | Chi truyen thuoc tinh can sua
+Co the mat thuoc tinh cu       | Giu nguyen thuoc tinh con lai
+Can ID                         | Can ID
+
+
+====================================================================
+9. CAC KIEN THUC HO TRO
+====================================================================
+
+CU PHAP             | CHUC NANG
+--------------------|-----------------------------------------------
+axios               | Gui HTTP Request den Server
+json-server         | Gia lap Backend REST API
+async               | Khai bao ham bat dong bo
+await               | Cho ket qua Promise
+try                 | Thuc hien code co the phat sinh loi
+catch               | Xu ly loi
+res.data            | Lay du lieu Server tra ve
+res.status          | Lay ma trang thai HTTP
+Promise.all()       | Goi nhieu API song song
+useState()          | Luu tru du lieu trong React
+useEffect()         | Thuc hien side effect, goi API ban dau
+setClasses()        | Cap nhat state classes
+setSubjects()       | Cap nhat state subjects
+console.log()       | Kiem tra ket qua
+
+
+====================================================================
+10. PHAN BIET AXIOS VA ARRAY
+====================================================================
+
+AXIOS                | ARRAY              | CHUC NANG
+---------------------|--------------------|-----------------------
+axios.get()          | find(), filter()   | Lay, tim du lieu
+axios.post()         | push()             | Them du lieu
+axios.put()          | map()              | Cap nhat du lieu
+axios.patch()        | map()              | Sua mot phan
+axios.delete()       | filter()           | Xoa du lieu
+
+AXIOS:
+- Thao tac du lieu tren Server.
+- Co the thay doi database.json.
+
+ARRAY:
+- Thao tac du lieu tai Client.
+- Khong truc tiep thay doi database.json.
+
+
+====================================================================
+11. NGUYEN TAC SU DUNG CRUD
+====================================================================
+
+GET     --> useEffect()  --> Lay du lieu tu dong
+POST    --> addData()    --> Them khi duoc goi
+PUT     --> updateData() --> Cap nhat toan bo
+PATCH   --> patchData()  --> Cap nhat mot phan
+DELETE  --> deleteData() --> Xoa khi duoc goi
+
+Sau khi POST / PUT / PATCH / DELETE:
+
+    Cach 1: Goi lai getData()
+    Cach 2: Cap nhat useState truc tiep
+
+LUU Y:
+
+- Khong goi POST truc tiep trong App().
+- Han che dat POST, PUT, PATCH, DELETE trong useEffect().
+- StrictMode co the lam useEffect chay them trong development.
+- F5 trang se lam component mount lai.
+- await can duoc dat trong ham async theo mau tren.
+- Cac doan CRUD la cac vi du rieng biet.
+- Can khai bao API truoc khi su dung.
+- Neu addData() can goi lai getData(), phai dua getData()
+  ra ngoai useEffect() de ham addData() co the truy cap.
+
+
+====================================================================
+12. LUONG XU LY DU LIEU TRONG BAI THI
+====================================================================
+
+database.json
+      |
+      v
+JSON Server
+      |
+      v
+Axios GET + Async/Await
+      |
+      v
+response.data
+      |
+      v
+useState
+      |
+      v
+Xu ly Array
+      |
+      |-- map()       : Bien doi du lieu
+      |-- find()      : Lien ket cac bang
+      |-- filter()    : Loc du lieu
+      |-- reduce()    : Tinh tong, dem, gom nhom
+      |-- some()      : Kiem tra it nhat mot phan tu
+      |-- every()     : Kiem tra tat ca phan tu
+      |-- includes()  : Kiem tra ton tai gia tri
+      |-- Set         : Loai bo trung lap
+      |
+      v
+console.log(result)
+
+====================================================================
+                           END
+====================================================================
