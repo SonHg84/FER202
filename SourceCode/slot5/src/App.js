@@ -96,6 +96,8 @@ function App() {
       try {
         const res = await axios.delete(`${API}/${id}`);
         console.log(res.status);
+        setStudents((prev) => prev.filter((s) => s.id !== id));
+
       } catch (e) {
         console.log("Xoa that bai: ", e);
       }

@@ -1,0 +1,104 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "studentCode": "HE180001",
+      "name": "Nguyen Van An",
+      "age": 21,
+      "gender": "Male",
+      "email": "an@example.com",
+      "major": "Software Engineering",
+      "gpa": 8.5,
+      "status": true
+    },
+    {
+      "id": "2",
+      "studentCode": "HE180002",
+      "name": "Tran Thi Binh",
+      "age": 20,
+      "gender": "Female",
+      "email": "binh@example.com",
+      "major": "Information Systems",
+      "gpa": 7.8,
+      "status": true
+    },
+    {
+      "id": "4",
+      "studentCode": "HE180004",
+      "name": "Pham Thi Dung",
+      "age": 21,
+      "gender": "Female",
+      "email": "dung@example.com",
+      "major": "Artificial Intelligence",
+      "gpa": 9.2,
+      "status": true
+    },
+    {
+      "id": "5",
+      "studentCode": "HE180005",
+      "name": "Hoang Van Huy",
+      "age": 20,
+      "gender": "Male",
+      "email": "huy@example.com",
+      "major": "Software Engineering",
+      "gpa": 7.4,
+      "status": true
+    },
+    {
+      "id": "6",
+      "studentCode": "HE180006",
+      "name": "Do Thi Lan",
+      "age": 22,
+      "gender": "Female",
+      "email": "lan@example.com",
+      "major": "Information Systems",
+      "gpa": 8.8,
+      "status": true
+    },
+    {
+      "id": "8",
+      "studentCode": "HE180008",
+      "name": "Vu Thi Nga",
+      "age": 20,
+      "gender": "Female",
+      "email": "nga@example.com",
+      "major": "Software Engineering",
+      "gpa": 8.1,
+      "status": true
+    },
+    {
+      "id": "9",
+      "studentCode": "HE180009",
+      "name": "Dang Van Phong",
+      "age": 23,
+      "gender": "Male",
+      "email": "phong@example.com",
+      "major": "Information Systems",
+      "gpa": 6.7,
+      "status": false
+    },
+    {
+      "id": "10",
+      "studentCode": "HE191304",
+      "name": "Hoang Van Son",
+      "age": 50,
+      "gender": "Female",
+      "email": "sonhg84@example.com",
+      "major": "Artificial Intelligence",
+      "gpa": 10,
+      "status": true
+    },
+    {
+      "studentCode": "HE180010",
+      "name": "Nguyen Thi Thao",
+      "age": 21,
+      "gender": "Female",
+      "email": "thao@example.com",
+      "major": "Artificial Intelligence",
+      "gpa": 9,
+      "status": true,
+      "id": "fR60bhZUszg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
