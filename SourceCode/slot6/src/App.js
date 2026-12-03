@@ -5,6 +5,8 @@ import Header from "./components/Header";
 import StudentList from "./components/StudentList";
 import axios from "axios";
 import StudentFilter from "./components/StudentFilter";
+import StudentForm from "./components/StudentForm";
+import { Row, Col } from "react-bootstrap";
 
 function App() {
   const API = "http://localhost:9999/students";
@@ -42,6 +44,25 @@ function App() {
     }
   };
 
+  // Thêm dữ liệu
+  const [editingStudent, setEditingStudent] = useState(null);
+  const handleSaveStudent = async (studentData) => {
+    try {
+      if (editingStudent) {
+        const res = await axios.put(`${API}/${editingStudent.id}`, studentData);
+        setStudents((prev) =>
+          prev.map((s) => (s.id === editingStudent.id ? res.data : s)),
+        );
+        setEditingStudent(null);
+      } else {
+        const res = await axios.post(`${API}`, studentData);
+        setStudents((prev) => [...prev, res.data]);
+      }
+    } catch (err) {
+      console.log("Loi khi luu sinh vien: ", err);
+    }
+  };
+
   // Làm về tính năng search
   const [keyword, setKeyword] = useState("");
   const [major, setMajor] = useState("");
@@ -58,14 +79,30 @@ function App() {
   return (
     <div className="App">
       <Header />
-      <StudentFilter
-        students={filteredStudents}
-        keyword={keyword}
-        setKeyword={setKeyword}
-        major={major}
-        setMajor={setMajor}
-      />
-      <StudentList students={filteredStudents} onDel={deleteStudent} />
+
+      <Row>
+        <Col md={9}>
+          <StudentFilter
+            students={filteredStudents}
+            keyword={keyword}
+            setKeyword={setKeyword}
+            major={major}
+            setMajor={setMajor}
+          />
+          <StudentList
+            students={filteredStudents}
+            onDel={deleteStudent}
+            onEdit={(student) => setEditingStudent({ ...student })}
+          />
+        </Col>
+        <Col md={3}>
+          <StudentForm
+            editingStudent={editingStudent}
+            onSave={handleSaveStudent}
+            onCancelEdit={() => setEditingStudent(null)}
+          />
+        </Col>
+      </Row>
     </div>
   );
 }

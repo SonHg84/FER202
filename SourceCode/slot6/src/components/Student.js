@@ -1,4 +1,4 @@
-const Student = ({ student, index, onDel}) => {
+const Student = ({ student, index, onDel, onEdit}) => {
   return (
     <tr>
       <td className="text-center">{index+1}</td>
@@ -11,7 +11,7 @@ const Student = ({ student, index, onDel}) => {
       <td>{student.gpa}</td>
       <td id={student.status ? 'status-active' : 'status-inactive'}>{student.status ? 'Active' : 'Inactive'}</td>
       <td>
-        <button>Sửa</button>
+        <button onClick={() => onEdit(student)}>Sửa</button>
         <button onClick={() => onDel(student.id)}>Xóa</button>
       </td>
     </tr>

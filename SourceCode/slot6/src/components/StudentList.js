@@ -2,7 +2,7 @@ import { useState } from "react";
 import Student from "./Student";
 import { Form, Table, Button } from "react-bootstrap";
 
-const StudentList = ({ students, onDel }) => {
+const StudentList = ({ students, onDel, onEdit }) => {
   const [striped, setStriped] = useState("rows");
   const [dark, setDark] = useState(false);
   const [small, setSmall] = useState(false);
@@ -34,7 +34,7 @@ const StudentList = ({ students, onDel }) => {
         </thead>
         <tbody>
           {students.map((s, index) => (
-            <Student student={s} key={s.id} index={index} onDel={onDel}/>
+            <Student student={s} key={s.id} index={index} onDel={onDel} onEdit={onEdit}/>
           ))}
           {!students.length && (
             <tr>

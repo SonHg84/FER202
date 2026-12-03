@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Col, Form, Row } from "react-bootstrap";
+import { Button, Col, Form, Row } from "react-bootstrap";
 
 const StudentFilter = ({ students, keyword, setKeyword, major, setMajor }) => {
   // lấy dữ liệu từ App.js sau đó dùng Set để loại bỏ đi ký tự trùng lặp

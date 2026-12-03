@@ -54,6 +54,28 @@
       "gpa": 9,
       "status": true,
       "id": "fR60bhZUszg"
+    },
+    {
+      "studentCode": "HE191304",
+      "name": "Hoang Van Son",
+      "age": 21,
+      "gender": "Male",
+      "email": "sonhv2k5@gmail.com",
+      "major": "Artificial Intelligence",
+      "gpa": 9,
+      "status": true,
+      "id": "IOPsptcQvBE"
+    },
+    {
+      "studentCode": "HE191305",
+      "name": "Luong ",
+      "age": 19,
+      "gender": "Male",
+      "email": "sonhv2k5@gmail.com",
+      "major": "Software Engineering",
+      "gpa": 9.9,
+      "status": true,
+      "id": "DKr_ZputQMo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

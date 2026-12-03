@@ -45,3 +45,16 @@
     transform: rotate(360deg);
   }
 }
+
+.readOnlySv {
+  background-color: #a8acb5;
+}
+
+.fix-form {
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+.fix-button {
+  width: 100%;
+}
