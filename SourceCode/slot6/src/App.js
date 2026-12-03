@@ -28,13 +28,16 @@ function App() {
 
   // Xóa dữ liệu.
   const deleteStudent = async (id) => {
-    const student = students.find((s) => s.id === id);
-    if (student) {
-      try {
-        const res = await axios.delete(`${API}/${id}`);
-        setStudents((prev) => prev.filter((s) => s.id !== id));
-      } catch (e) {
-        console.log("Xoa that bai: ", e);
+    if (window.confirm("Bạn có chắc muốn xóa?")) {
+      // Chỉ thực hiện xóa khi người dùng nhấn OK
+      const student = students.find((s) => s.id === id);
+      if (student) {
+        try {
+          const res = await axios.delete(`${API}/${id}`);
+          setStudents((prev) => prev.filter((s) => s.id !== id));
+        } catch (e) {
+          console.log("Xoa that bai: ", e);
+        }
       }
     }
   };
@@ -45,9 +48,7 @@ function App() {
 
   // Logic filter
   const filteredStudents = students.filter((s) => {
-    const matchKeyword = s.name
-      .toLowerCase()
-      .includes(keyword.toLowerCase());
+    const matchKeyword = s.name.toLowerCase().includes(keyword.toLowerCase());
 
     const matchMajor = major === "" || s.major === major;
 

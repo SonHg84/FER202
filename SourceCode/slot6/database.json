@@ -1,50 +1,6 @@
 {
   "students": [
     {
-      "id": "1",
-      "studentCode": "HE180001",
-      "name": "Nguyen Van An",
-      "age": 21,
-      "gender": "Male",
-      "email": "an@example.com",
-      "major": "Software Engineering",
-      "gpa": 8.5,
-      "status": true
-    },
-    {
-      "id": "2",
-      "studentCode": "HE180002",
-      "name": "Tran Thi Binh",
-      "age": 20,
-      "gender": "Female",
-      "email": "binh@example.com",
-      "major": "Information Systems",
-      "gpa": 7.8,
-      "status": true
-    },
-    {
-      "id": "4",
-      "studentCode": "HE180004",
-      "name": "Pham Thi Dung",
-      "age": 21,
-      "gender": "Female",
-      "email": "dung@example.com",
-      "major": "Artificial Intelligence",
-      "gpa": 9.2,
-      "status": true
-    },
-    {
-      "id": "5",
-      "studentCode": "HE180005",
-      "name": "Hoang Van Huy",
-      "age": 20,
-      "gender": "Male",
-      "email": "huy@example.com",
-      "major": "Software Engineering",
-      "gpa": 7.4,
-      "status": true
-    },
-    {
       "id": "6",
       "studentCode": "HE180006",
       "name": "Do Thi Lan",
