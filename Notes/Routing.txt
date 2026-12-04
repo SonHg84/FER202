@@ -1,0 +1,96 @@
+=============== REACT ROUTER ===============
+
+1. INSTALL
+--------------------------------------------
+npm install react-router-dom
+
+2. BROWSER ROUTER
+--------------------------------------------
+<BrowserRouter>
+    <App />
+</BrowserRouter>
+
+3. ROUTES & ROUTE
+--------------------------------------------
+<Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/about" element={<About />} />
+    <Route path="*" element={<NotFound />} />
+</Routes>
+
+4. LINK
+--------------------------------------------
+<Link to="/about">About</Link>
+
+5. NAVLINK
+--------------------------------------------
+<NavLink to="/about">About</NavLink>
+// Ho tro active class
+
+6. USE NAVIGATE
+--------------------------------------------
+const navigate = useNavigate();
+
+navigate("/students");
+navigate(-1);
+navigate("/login", { replace: true });
+
+7. USE PARAMS
+--------------------------------------------
+<Route path="/students/:id"
+       element={<Detail />} />
+
+const { id } = useParams();
+
+8. USE SEARCH PARAMS
+--------------------------------------------
+const [params, setParams] = useSearchParams();
+
+params.get("name");
+setParams({ name: "Student" });
+
+9. USE LOCATION
+--------------------------------------------
+const location = useLocation();
+
+location.pathname;
+location.search;
+location.state;
+// Lay toan bo URL
+window.location.href;
+
+// Lay http://localhost:3000
+window.location.origin;
+
+// Lay duong dan /students/1
+window.location.pathname;
+
+// Lay duong dan bang React Router
+const location = useLocation();
+location.pathname;
+
+10. NESTED ROUTES
+--------------------------------------------
+<Route path="/admin" element={<Layout />}>
+    <Route index element={<Dashboard />} />
+    <Route path="students"
+           element={<StudentList />} />
+</Route>
+
+11. OUTLET
+--------------------------------------------
+<Outlet />
+// Hien thi component cua route con
+
+12. NAVIGATE
+--------------------------------------------
+<Navigate to="/login" replace />
+
+13. REACT BOOTSTRAP + ROUTER
+--------------------------------------------
+<Nav.Link as={NavLink} to="/students">
+    Students
+</Nav.Link>
+
+
+============================================

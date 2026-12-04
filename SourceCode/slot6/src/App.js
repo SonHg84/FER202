@@ -70,7 +70,6 @@ function App() {
   // Logic filter
   const filteredStudents = students.filter((s) => {
     const matchKeyword = s.name.toLowerCase().includes(keyword.toLowerCase());
-
     const matchMajor = major === "" || s.major === major;
 
     return matchKeyword && matchMajor;

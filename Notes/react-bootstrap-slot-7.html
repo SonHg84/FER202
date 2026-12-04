@@ -2275,6 +2275,421 @@
       }
       // END EXAMPLE
 
+      // EXAMPLE: DemoDateTimeInputs
+      function DemoDateTimeInputs() {
+        const [date, setDate] = React.useState("");
+        const [time, setTime] = React.useState("");
+        const [dateTime, setDateTime] = React.useState("");
+        return (
+          <Form onSubmit={(event) => event.preventDefault()}>
+            <Row className="g-3">
+              <Form.Group as={Col} md={4} controlId="date-time-date">
+                <Form.Label>Ngày hẹn — Date</Form.Label>
+                <Form.Control
+                  type="date"
+                  value={date}
+                  onChange={(event) => setDate(event.target.value)}
+                />
+                <Form.Text>Chuỗi YYYY-MM-DD, ví dụ 2026-12-04.</Form.Text>
+              </Form.Group>
+              <Form.Group as={Col} md={4} controlId="date-time-time">
+                <Form.Label>Giờ bắt đầu — Time</Form.Label>
+                <Form.Control
+                  type="time"
+                  value={time}
+                  onChange={(event) => setTime(event.target.value)}
+                />
+                <Form.Text>Chuỗi HH:mm, ví dụ 09:30.</Form.Text>
+              </Form.Group>
+              <Form.Group as={Col} md={4} controlId="date-time-local">
+                <Form.Label>Thời điểm nhắc — Datetime local</Form.Label>
+                <Form.Control
+                  type="datetime-local"
+                  value={dateTime}
+                  onChange={(event) => setDateTime(event.target.value)}
+                />
+                <Form.Text>Chuỗi YYYY-MM-DDTHH:mm; không kèm múi giờ.</Form.Text>
+              </Form.Group>
+            </Row>
+            <p className="small text-body-secondary mt-3">
+              Trình duyệt có thể hiển thị theo định dạng địa phương. State giữ chuỗi theo định dạng trên;
+              khi xóa giá trị, state là chuỗi rỗng. Không cần chuyển qua Date hoặc toISOString().
+            </p>
+            <p className="small text-break mb-0" role="status">
+              State: <code>{JSON.stringify({ date, time, dateTime })}</code>
+            </p>
+          </Form>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoSelectInput
+      function DemoSelectInput() {
+        const options = [
+          { value: "general", label: "Chung" },
+          { value: "work", label: "Công việc" },
+          { value: "personal", label: "Cá nhân" },
+        ];
+        const [category, setCategory] = React.useState("");
+        return (
+          <>
+            <Form.Group controlId="select-category" className="mb-3">
+              <Form.Label>Danh mục — Select</Form.Label>
+              <Form.Select
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+              >
+                <option value="">Chọn danh mục…</option>
+                {options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Form.Select>
+              <Form.Text>value là chuỗi mã lựa chọn; label là nội dung hiển thị.</Form.Text>
+            </Form.Group>
+            <p className="small text-break mb-0" role="status">
+              Selected value: <code>{JSON.stringify(category)}</code>
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoMultipleSelectInput
+      function DemoMultipleSelectInput() {
+        const options = ["Reading", "Music", "Travel", "Cooking"];
+        const [selected, setSelected] = React.useState(["Music"]);
+        return (
+          <>
+            <Form.Group controlId="multiple-select-topics" className="mb-3">
+              <Form.Label>Chủ đề quan tâm — Multiple Select</Form.Label>
+              <Form.Select
+                multiple
+                htmlSize={4}
+                value={selected}
+                aria-describedby="multiple-select-hint"
+                onChange={(event) =>
+                  setSelected(Array.from(event.target.selectedOptions, (option) => option.value))
+                }
+              >
+                {options.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </Form.Select>
+              <Form.Text id="multiple-select-hint">
+                Trên máy tính, giữ Ctrl (Windows) hoặc Cmd (macOS) để chọn/bỏ từng mục;
+                Shift để chọn một dải. htmlSize là số dòng, size="sm"/"lg" là cỡ giao diện.
+              </Form.Text>
+            </Form.Group>
+            <Button type="button" size="sm" variant="outline-secondary" onClick={() => setSelected([])}>
+              Bỏ chọn tất cả
+            </Button>
+            <p className="small text-break mt-3 mb-0" role="status">
+              Selected values: <code>{JSON.stringify(selected)}</code>
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoSingleCheckbox
+      function DemoSingleCheckbox() {
+        const [subscribed, setSubscribed] = React.useState(false);
+        return (
+          <>
+            <Form.Check
+              type="checkbox"
+              id="single-checkbox-newsletter"
+              label="Nhận bản tin"
+              checked={subscribed}
+              onChange={(event) => setSubscribed(event.target.checked)}
+            />
+            <p className="small text-body-secondary mt-3">
+              checked điều khiển trạng thái tích chọn. event.target.checked trả về boolean true/false.
+            </p>
+            <p className="small mb-0" role="status">
+              State: <code>{JSON.stringify({ subscribed })}</code>
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoMultipleCheckbox
+      function DemoMultipleCheckbox() {
+        const options = ["Photography", "Cricket", "Cycling", "Writing", "Gardening", "Cooking"];
+        const [selected, setSelected] = React.useState(["Cricket", "Cycling", "Gardening"]);
+        function handleChange(event) {
+          const { value, checked } = event.target;
+          setSelected((prev) =>
+            checked ? [...prev, value] : prev.filter((item) => item !== value),
+          );
+        }
+        return (
+          <>
+            <fieldset>
+              <legend className="visually-hidden">Sở thích — chọn nhiều mục</legend>
+              {options.map((item) => (
+                <Form.Check
+                  key={item}
+                  id={`hobby-${item}`}
+                  type="checkbox"
+                  label={item}
+                  value={item}
+                  checked={selected.includes(item)}
+                  onChange={handleChange}
+                  className="mb-2"
+                />
+              ))}
+            </fieldset>
+            <p className="small text-break mt-3 mb-0" role="status">
+              Selected values: <code>{JSON.stringify(selected)}</code>
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoRadioInput
+      function DemoRadioInput() {
+        const options = [
+          { value: "email", label: "Email" },
+          { value: "push", label: "Thông báo trong ứng dụng" },
+          { value: "none", label: "Không nhận" },
+        ];
+        const [channel, setChannel] = React.useState("email");
+        return (
+          <>
+            <fieldset>
+              <legend className="fs-6">Kênh thông báo — Radio</legend>
+              {options.map((option) => (
+                <Form.Check
+                  key={option.value}
+                  id={`channel-${option.value}`}
+                  type="radio"
+                  name="notification-channel"
+                  label={option.label}
+                  value={option.value}
+                  checked={channel === option.value}
+                  onChange={(event) => setChannel(event.target.value)}
+                  className="mb-2"
+                />
+              ))}
+            </fieldset>
+            <p className="small text-body-secondary mt-3">
+              Các radio cùng nhóm dùng chung name. checked so sánh state với value của từng mục.
+            </p>
+            <p className="small mb-0" role="status">
+              Selected value: <code>{JSON.stringify(channel)}</code>
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoSwitchInput
+      function DemoSwitchInput() {
+        const [enabled, setEnabled] = React.useState(true);
+        return (
+          <>
+            <Form.Check
+              type="switch"
+              id="switch-notifications"
+              label="Bật thông báo"
+              checked={enabled}
+              onChange={(event) => setEnabled(event.target.checked)}
+            />
+            <p className="small text-body-secondary mt-3">
+              Form.Check type="switch" vẫn tạo input type="checkbox"; lấy boolean từ event.target.checked.
+            </p>
+            <p className="small mb-0" role="status">
+              State: <code>{JSON.stringify({ enabled })}</code>
+            </p>
+          </>
+        );
+      }
+      // END EXAMPLE
+
+      // EXAMPLE: DemoFormObjectState
+      function DemoFormObjectState() {
+        const initialValues = {
+          title: "",
+          date: "",
+          time: "",
+          reminderAt: "",
+          category: "general",
+          topics: ["Music"],
+          subscribed: false,
+          hobbies: ["Cricket", "Cycling", "Gardening"],
+          channel: "email",
+          notifications: true,
+        };
+        const topicOptions = ["Reading", "Music", "Travel", "Cooking"];
+        const hobbyOptions = ["Photography", "Cricket", "Cycling", "Writing", "Gardening", "Cooking"];
+        const [values, setValues] = React.useState(initialValues);
+        const [submitted, setSubmitted] = React.useState(null);
+
+        // Text, date/time, select, radio dùng value; checkbox đơn và switch dùng checked.
+        function handleChange(event) {
+          const { name, value, type, checked, multiple, selectedOptions } = event.target;
+          const nextValue = multiple
+            ? Array.from(selectedOptions, (option) => option.value)
+            : type === "checkbox" ? checked : value;
+          setValues((prev) => ({ ...prev, [name]: nextValue }));
+        }
+        // Multiple checkbox là mảng; tách khỏi checkbox đơn (boolean).
+        function handleHobbyChange(event) {
+          const { value, checked } = event.target;
+          setValues((prev) => ({
+            ...prev,
+            hobbies: checked
+              ? [...prev.hobbies, value]
+              : prev.hobbies.filter((item) => item !== value),
+          }));
+        }
+        function handleSubmit(event) {
+          event.preventDefault();
+          setSubmitted({ ...values, topics: [...values.topics], hobbies: [...values.hobbies] });
+        }
+        return (
+          <>
+            <Form
+              onSubmit={handleSubmit}
+              onReset={() => {
+                setValues(initialValues);
+                setSubmitted(null);
+              }}
+            >
+              <Row className="g-3 mb-3">
+                <Form.Group as={Col} md={6} controlId="object-title">
+                  <Form.Label>Tiêu đề ghi chú</Form.Label>
+                  <Form.Control name="title" value={values.title} onChange={handleChange} />
+                </Form.Group>
+                <Form.Group as={Col} md={6} controlId="object-category">
+                  <Form.Label>Danh mục</Form.Label>
+                  <Form.Select name="category" value={values.category} onChange={handleChange}>
+                    <option value="general">Chung</option>
+                    <option value="work">Công việc</option>
+                    <option value="personal">Cá nhân</option>
+                  </Form.Select>
+                </Form.Group>
+                <Form.Group as={Col} md={4} controlId="object-date">
+                  <Form.Label>Ngày hẹn</Form.Label>
+                  <Form.Control type="date" name="date" value={values.date} onChange={handleChange} />
+                </Form.Group>
+                <Form.Group as={Col} md={4} controlId="object-time">
+                  <Form.Label>Giờ bắt đầu</Form.Label>
+                  <Form.Control type="time" name="time" value={values.time} onChange={handleChange} />
+                </Form.Group>
+                <Form.Group as={Col} md={4} controlId="object-reminder">
+                  <Form.Label>Thời điểm nhắc</Form.Label>
+                  <Form.Control
+                    type="datetime-local"
+                    name="reminderAt"
+                    value={values.reminderAt}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+                <Form.Group as={Col} md={6} controlId="object-topics">
+                  <Form.Label>Chủ đề — chọn nhiều</Form.Label>
+                  <Form.Select
+                    multiple
+                    htmlSize={4}
+                    name="topics"
+                    value={values.topics}
+                    onChange={handleChange}
+                  >
+                    {topicOptions.map((item) => <option key={item} value={item}>{item}</option>)}
+                  </Form.Select>
+                  <Form.Text>Giữ Ctrl/Cmd để chọn nhiều mục, Shift để chọn một dải.</Form.Text>
+                </Form.Group>
+                <Col md={6}>
+                  <fieldset>
+                    <legend className="fs-6">Sở thích — Multiple Checkbox</legend>
+                    {hobbyOptions.map((item) => (
+                      <Form.Check
+                        key={item}
+                        id={`object-hobby-${item}`}
+                        type="checkbox"
+                        name="hobbies"
+                        label={item}
+                        value={item}
+                        checked={values.hobbies.includes(item)}
+                        onChange={handleHobbyChange}
+                        className="mb-2"
+                      />
+                    ))}
+                  </fieldset>
+                </Col>
+                <Col md={6}>
+                  <fieldset>
+                    <legend className="fs-6">Kênh thông báo — Radio</legend>
+                    {[
+                      { value: "email", label: "Email" },
+                      { value: "push", label: "Thông báo trong ứng dụng" },
+                      { value: "none", label: "Không nhận" },
+                    ].map((item) => (
+                      <Form.Check
+                        key={item.value}
+                        id={`object-channel-${item.value}`}
+                        type="radio"
+                        name="channel"
+                        label={item.label}
+                        value={item.value}
+                        checked={values.channel === item.value}
+                        onChange={handleChange}
+                        className="mb-2"
+                      />
+                    ))}
+                  </fieldset>
+                </Col>
+                <Col md={6}>
+                  <Form.Check
+                    type="checkbox"
+                    id="object-subscribed"
+                    name="subscribed"
+                    label="Nhận bản tin"
+                    checked={values.subscribed}
+                    onChange={handleChange}
+                    className="mb-2"
+                  />
+                  <Form.Check
+                    type="switch"
+                    id="object-notifications"
+                    name="notifications"
+                    label="Bật thông báo"
+                    checked={values.notifications}
+                    onChange={handleChange}
+                  />
+                </Col>
+              </Row>
+              <div className="d-flex gap-2">
+                <Button type="submit">Lưu thử</Button>
+                <Button type="reset" variant="outline-secondary">Đặt lại</Button>
+              </div>
+            </Form>
+            <p className="small text-body-secondary mt-3">
+              Mỗi input có name trùng khóa trong object. Cập nhật bằng spread giữ các trường còn lại;
+              multiple select đọc selectedOptions, multiple checkbox thêm/bớt phần tử trong mảng.
+              Lưu thử chụp lại dữ liệu hiện tại trong trang; tải lại trang sẽ xóa dữ liệu.
+            </p>
+            <div role="status">
+              <p className="small fw-semibold mb-2">State hiện tại:</p>
+              <pre className="mb-3"><code>{JSON.stringify(values, null, 2)}</code></pre>
+            </div>
+            {submitted && (
+              <div role="status" className="border border-success rounded p-3">
+                <p className="small fw-semibold text-success mb-2">Dữ liệu đã lưu thử:</p>
+                <pre className="mb-0"><code>{JSON.stringify(submitted, null, 2)}</code></pre>
+              </div>
+            )}
+          </>
+        );
+      }
+      // END EXAMPLE
+
+
       // ===== Code JSX lấy từ chính hàm ví dụ, không sao chép HTML sau khi render. =====
       function sourceOf(name) {
         const text = document.getElementById("examples-jsx").textContent;
@@ -2466,6 +2881,78 @@
           component: DemoFormControls,
           note: "Form.Group controlId nối label với input. Form.Control, Form.Text, Form.Select, Form.Check và Form.Range tương ứng các dạng trong slide.",
           docs: "https://react-bootstrap.netlify.app/docs/forms/form-control/",
+        },
+        {
+          id: "date-time-inputs",
+          title: "Date / Time / Datetime",
+          group: "Forms",
+          slides: "18 · bổ sung",
+          component: DemoDateTimeInputs,
+          note: "Ba input ngày, giờ và ngày-giờ dùng value + onChange; state là chuỗi, ban đầu rỗng. datetime-local không chứa múi giờ.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/form-control/",
+        },
+        {
+          id: "select-input",
+          title: "Select — chọn một",
+          group: "Forms",
+          slides: "18 · bổ sung",
+          component: DemoSelectInput,
+          note: "Chọn một giá trị chuỗi bằng Form.Select. Dùng map() cho danh sách option; value khác với nhãn hiển thị.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/select/",
+        },
+        {
+          id: "multiple-select-input",
+          title: "Multiple Select — chọn nhiều",
+          group: "Forms",
+          slides: "18 · bổ sung",
+          component: DemoMultipleSelectInput,
+          note: "value là mảng chuỗi. Chuyển selectedOptions thành mảng bằng Array.from(); htmlSize điều khiển số dòng hiển thị.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/select/",
+        },
+        {
+          id: "single-checkbox",
+          title: "Checkbox đơn",
+          group: "Forms",
+          slides: "18 · bổ sung",
+          component: DemoSingleCheckbox,
+          note: "Một lựa chọn bật/tắt: useState(false), checked và event.target.checked trả về boolean.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/checks-radios/",
+        },
+        {
+          id: "multiple-checkbox",
+          title: "Multiple Checkbox",
+          group: "Forms",
+          slides: "18 · bổ sung",
+          component: DemoMultipleCheckbox,
+          note: "Danh sách dọc Photography, Cricket, Cycling, Writing, Gardening, Cooking. State mảng chọn sẵn Cricket, Cycling và Gardening; includes() kiểm tra, spread thêm, filter() bỏ.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/checks-radios/",
+        },
+        {
+          id: "radio-input",
+          title: "Radio — chọn một trong nhóm",
+          group: "Forms",
+          slides: "18 · bổ sung",
+          component: DemoRadioInput,
+          note: "Các radio dùng chung name. checked={state === value}; onChange đọc event.target.value để lưu một chuỗi.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/checks-radios/",
+        },
+        {
+          id: "switch-input",
+          title: "Switch — bật/tắt",
+          group: "Forms",
+          slides: "18 · bổ sung",
+          component: DemoSwitchInput,
+          note: "Form.Check type=\"switch\" dùng checked và event.target.checked giống checkbox đơn; state là boolean.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/checks-radios/",
+        },
+        {
+          id: "form-object-state",
+          title: "Form State — quản lý bằng object",
+          group: "Forms",
+          slides: "18 · bổ sung",
+          component: DemoFormObjectState,
+          note: "Ví dụ tổng hợp dữ liệu ghi chú và tùy chọn: useState(object), hàm onChange chung, xử lý riêng mảng checkbox, lưu thử và đặt lại.",
+          docs: "https://react-bootstrap.netlify.app/docs/forms/overview/",
         },
         {
           id: "form-extras",
@@ -2704,6 +3191,20 @@
         ["Form.Control", "size / disabled / readOnly / plaintext", "Kích thước và trạng thái ô nhập"],
         ["Form.Check", 'type="switch"', "Công tắc bật/tắt"],
         ["Modal", "size / fullscreen / scrollable / backdrop", "Các biến thể hộp thoại"],
+        ["Date","<Form.Control type=\"date\" value={date} onChange={e => setDate(e.target.value)} />","String: YYYY-MM-DD; rỗng là \"\""],
+        ["Time","<Form.Control type=\"time\" value={time} onChange={e => setTime(e.target.value)} />","String: HH:mm với độ chính xác phút mặc định"],
+        ["Datetime local","<Form.Control type=\"datetime-local\" value={dateTime} onChange={e => setDateTime(e.target.value)} />","String: YYYY-MM-DDTHH:mm; không chứa múi giờ"],
+        ["Select","<Form.Select value={category} onChange={e => setCategory(e.target.value)}>","String: mã value của option đang chọn"],
+        ["Multiple Select","<Form.Select multiple htmlSize={4} value={selected}>","Array<string>: value là mảng; htmlSize là số dòng hiển thị"],
+        ["Multiple Select state","setSelected(Array.from(e.target.selectedOptions, option => option.value))","Đọc mọi option đang chọn; bỏ hết trả về []"],
+        ["Checkbox đơn","checked={subscribed} onChange={e => setSubscribed(e.target.checked)}","Boolean: true / false; đọc checked"],
+        ["Multiple Checkbox","value={item} checked={selected.includes(item)} onChange={handleChange}","Array<string>: Form.Check xếp dọc khi không dùng inline"],
+        ["Multiple Checkbox state","setSelected(prev => checked ? [...prev, value] : prev.filter(item => item !== value))","Thêm/bớt phần tử, giữ state bất biến"],
+        ["Radio state","name=\"channel\" value={item} checked={channel === item} onChange={e => setChannel(e.target.value)}","String: một giá trị; các radio cùng nhóm dùng chung name"],
+        ["Switch state","type=\"switch\" checked={enabled} onChange={e => setEnabled(e.target.checked)}","Boolean: switch tạo input checkbox, dùng checked"],
+        ["Form object state","setValues(prev => ({ ...prev, [name]: nextValue }))","Giữ các khóa khác; name của input trùng khóa trong state"],
+        ["Form onChange","multiple ? Array.from(selectedOptions, o => o.value) : type === \"checkbox\" ? checked : value","Array / Boolean / String theo loại input; multiple checkbox xử lý riêng"],
+        ["Form reset","onReset={() => { setValues(initialValues); setSubmitted(null); }}","Controlled form cần đặt lại React state"],
       ];
 
       function CheatSheet() {
