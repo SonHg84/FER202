@@ -1,26 +1,74 @@
-import { Link, useLocation } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
-function StudentList() {
-  const students = [
-    { id: 1, name: "Nguyen Van A", age: 20 },
-    { id: 2, name: "Nguyen Van B", age: 21 },
-    { id: 3, name: "Nguyen Van C", age: 22 },
+function StudentList({ students }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // 1. Lấy tham số từ URL
+  const keyword = searchParams.get("keyword") || "";
+  const status = searchParams.get("status") || "";
+
+  // 2. Lấy danh sách status không trùng lặp
+  const statuses = [
+    ...new Set(students.map((s) => s.status))
   ];
 
-    // const location = useLocation();
+  // 3. Hàm cập nhật URL
+  const updateParam = (key, value) => {
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+
+      if (value) {
+        params.set(key, value);
+      } else {
+        params.delete(key);
+      }
+
+      return params;
+    });
+  };
+
+  // 4. Lọc dữ liệu
+  const filteredStudents = students.filter((s) => {
+    const matchKeyword = s.name
+      .toLowerCase()
+      .includes(keyword.toLowerCase());
+
+    const matchStatus =
+      status === "" || s.status === status;
+
+    return matchKeyword && matchStatus;
+  });
+
+  // 5. Hiển thị giao diện
   return (
-
     <div>
-      <h1>Student List </h1>
+      <input
+        value={keyword}
+        placeholder="Search student..."
+        onChange={(e) =>
+          updateParam("keyword", e.target.value)
+        }
+      />
 
-      {students.map((student) => (
-        <div key={student.id}>
-          <span>{student.name}</span>
+      <select
+        value={status}
+        onChange={(e) =>
+          updateParam("status", e.target.value)
+        }
+      >
+        <option value="">All Status</option>
 
-          <Link to={`/students/${student.id}`}>
-            View Detail
-          </Link>
-        </div>
+        {statuses.map((s) => (
+          <option key={s} value={s}>
+            {s}
+          </option>
+        ))}
+      </select>
+
+      {filteredStudents.map((s) => (
+        <p key={s.id}>
+          {s.name} - {s.status}
+        </p>
       ))}
     </div>
   );

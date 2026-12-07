@@ -19,18 +19,18 @@ navigate("/students", {
 });
  */
 
-import { useParams } from "react-router-dom"
+import { useParams } from "react-router-dom";
 
+const StudentDetail = ({ student }) => {
+  const { id } = useParams();
 
-const StudentDetail = () => {
-    const {id} = useParams();
-
-    return (
-        <div>
-            <h1>Student Details {window.location.pathname}</h1>
-            <p>id: {id}</p>
-        </div>
-    );
-}
-
+  return (
+    <div>
+      <span>{id}</span>
+      <span>{student.name}</span>
+      <Link to={`/students/${student.id}`}>View Detail</Link>
+    </div>
+  );
+};
+    
 export default StudentDetail;

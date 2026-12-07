@@ -89,20 +89,34 @@ function App() {
     });
   };
 
-const handleSaveToCart = async (carts) => {
-  try {
-    const res = await Promise.all(
-      carts.map(async (c) => await axios.post(API_CART, c))
-    );
+  const handleSaveToCart = async (carts) => {
+    try {
+      const cartData = {
+        id: String(Math.floor(1000 + Math.random() * 9000)),
 
-    alert("Save cart successfully!");
-  } catch (err) {
-    console.log("Loi khong luu duoc", err);
-  }
-};
+        products: carts.map((c) => ({
+          id: c.id,
+          title: c.title,
+          price: c.price,
+          quantity: c.quantity,
+        })),
+        
+        totalPrice: Number(
+          carts.reduce((acc, c) => acc + c.price * c.quantity, 0).toFixed(2),
+        ),
+      };
+
+      const res = await axios.post(API_CART, cartData);
+
+      alert("Save cart successfully!");
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   return (
     <div className="App">
+      <p>{window.location.href}</p>
       <Header />
       <Row>
         <Col md={8}>

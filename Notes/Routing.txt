@@ -1,8 +1,21 @@
+KILL CHUONG TRINH DANG CHAY: 
+Stop-Process -Id (Get-NetTCPConnection -LocalPort 9999).OwningProcess -Force
 =============== REACT ROUTER ===============
 
 1. INSTALL
 --------------------------------------------
 npm install react-router-dom
+WINDOW.LOCATION
+--------------------------------------------------------
+window.location.href      : Toàn bộ URL
+window.location.origin    : URL gốc
+window.location.pathname  : Đường dẫn
+window.location.search    : Query String
+window.location.hash      : Hash
+window.location.host      : Host + Port
+window.location.hostname  : Hostname
+window.location.port      : Port
+window.location.protocol  : Protocol
 
 2. BROWSER ROUTER
 --------------------------------------------

@@ -263,85 +263,16 @@
   ],
   "carts": [
     {
-      "id": "APrPpujjrWw",
-      "title": "Essence Mascara Lash Princess",
-      "category": "beauty",
-      "price": 9.99,
-      "reviews": [
+      "id": "ZrI3QXt7fZ0",
+      "products": [
         {
-          "rating": 2,
-          "comment": "Very unhappy with my purchase!",
-          "date": "2024-05-23T08:56:21.618Z",
-          "reviewerName": "John Doe"
-        },
-        {
-          "rating": 2,
-          "comment": "Not as described!",
-          "date": "2024-05-23T08:56:21.618Z",
-          "reviewerName": "Nolan Gonzalez"
-        },
-        {
-          "rating": 5,
-          "comment": "Very satisfied!",
-          "date": "2024-05-23T08:56:21.618Z",
-          "reviewerName": "Scarlett Wright"
+          "id": "1",
+          "title": "Essence Mascara Lash Princess",
+          "price": 9.99,
+          "quantity": 4
         }
       ],
-      "quantity": 1
-    },
-    {
-      "id": "Tho2C8b7NV0",
-      "title": "Eyeshadow Palette with Mirror",
-      "category": "beauty",
-      "price": 19.99,
-      "reviews": [
-        {
-          "rating": 4,
-          "comment": "Very satisfied!",
-          "date": "2024-05-23T08:56:21.618Z",
-          "reviewerName": "Liam Garcia"
-        },
-        {
-          "rating": 1,
-          "comment": "Very disappointed!",
-          "date": "2024-05-23T08:56:21.618Z",
-          "reviewerName": "Nora Russell"
-        },
-        {
-          "rating": 5,
-          "comment": "Highly impressed!",
-          "date": "2024-05-23T08:56:21.618Z",
-          "reviewerName": "Elena Baker"
-        }
-      ],
-      "quantity": 1
-    },
-    {
-      "id": "COB2Ynekde0",
-      "title": "Red Nail Polish",
-      "category": "beauty",
-      "price": 8.99,
-      "reviews": [
-        {
-          "rating": 5,
-          "comment": "Very pleased!",
-          "date": "2024-05-23T08:56:21.619Z",
-          "reviewerName": "Leo Rivera"
-        },
-        {
-          "rating": 5,
-          "comment": "Great product!",
-          "date": "2024-05-23T08:56:21.619Z",
-          "reviewerName": "Evan Reed"
-        },
-        {
-          "rating": 4,
-          "comment": "Highly recommended!",
-          "date": "2024-05-23T08:56:21.619Z",
-          "reviewerName": "Evelyn Sanchez"
-        }
-      ],
-      "quantity": 1
+      "totalPrice": 39.96
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
