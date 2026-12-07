@@ -1,38 +1,15 @@
-.App {
-  text-align: center;
+.banner-image {
+  height: clamp(13rem, 35vw, 23rem);
+  object-fit: cover;
+  filter: brightness(0.45);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.cinema-banner h2 {
+  font-size: clamp(1.2rem, 3vw, 2rem);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.movie-image {
+  height: 11rem;
+  object-fit: cover;
+  background-color: var(--bs-tertiary-bg);
 }
