@@ -80,6 +80,7 @@ function App() {
           <MovieList
             id="coming-soon"
             title="Coming Soon"
+            emptyMessage="No upcoming movies."
             movies={booking.movies.filter((movie) => movie.status === "Coming Soon")}
             onBuyTicket={handleBuyTicket}
           />

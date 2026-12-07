@@ -3,6 +3,11 @@ import { FaTicketAlt } from "./Icons";
 import { formatPrice } from "../formatPrice";
 
 export default function MyTickets({ tickets }) {
+  const totalPrice = tickets.reduce(
+    (total, { price, quantity }) => total + price * quantity,
+    0,
+  );
+
   return (
     <section id="my-tickets" className="mt-4" aria-labelledby="tickets-title">
       <h2 id="tickets-title" className="h4 mb-3">
@@ -32,6 +37,12 @@ export default function MyTickets({ tickets }) {
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colSpan={3} className="text-start">Total:</th>
+              <td className="fw-bold">{formatPrice(totalPrice)}</td>
+            </tr>
+          </tfoot>
         </Table>
       )}
     </section>
