@@ -1,18 +1,16 @@
 import { Col, Row } from "react-bootstrap";
-import ClassItem from "./ClassItem";
+import Lecturer from "./Lecturer";
 
-const ClassList = ({ class_items }) => {
+const ListLecturer = ({ lecturers = [] }) => {
   return (
-    <>
-      <Row className="g-3">
-        {class_items.map((ci) => (
-          <Col key={ci.id} xs={12} md={6} lg={3}>
-            <ClassItem class_item={ci} />
-          </Col>
-        ))}
-      </Row>
-    </>
+    <Row className="g-3">
+      {lecturers.map((lm) => (
+        <Col key={lm.nameTeacher} xs={12} md={6} lg={3}>
+          <Lecturer lecturer={lm} />
+        </Col>
+      ))}
+    </Row>
   );
 };
 
-export default ClassList;
+export default ListLecturer;
