@@ -13,3 +13,9 @@
   object-fit: cover;
   background-color: var(--bs-tertiary-bg);
 }
+
+#fix-stick {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+} 

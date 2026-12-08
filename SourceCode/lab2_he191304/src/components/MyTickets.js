@@ -1,5 +1,5 @@
 import { Table } from "react-bootstrap";
-import { FaTicketAlt } from "./Icons";
+import { FaTicketAlt } from "react-icons/fa";
 import { formatPrice } from "../formatPrice";
 
 export default function MyTickets({ tickets }) {
@@ -11,7 +11,7 @@ export default function MyTickets({ tickets }) {
   return (
     <section id="my-tickets" className="mt-4" aria-labelledby="tickets-title">
       <h2 id="tickets-title" className="h4 mb-3">
-        <FaTicketAlt className="me-2" />
+        <FaTicketAlt className="me-2" aria-hidden="true" />
         My Tickets
       </h2>
 

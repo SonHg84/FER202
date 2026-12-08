@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import axios from "axios";
 import ListLecturer from "./components/ListLecturer";
+import SubjectFilter from "./components/LecturerFilter";
+import { Route, Routes, useSearchParams } from "react-router-dom";
+import Home from "./pages/Home";
 
 function App() {
   const API_CLASSES = "http://localhost:9999/classes";
@@ -28,17 +31,21 @@ function App() {
     getData();
   }, []);
 
-  const classDetails = classes.map((c) => {
-    const subject = subjects.find((s) => s.id === c.subjectId);
-    if (!subject) return null;
-    return {
-      lecture_name: c.lecturerName,
-      subjectCode: subject.code,
-      class: c.className,
-      credit: subject.credits,
-      totalStudent: c.enrollments.filter((e) => e.status === "enrolled").length,
-    };
-  }).filter(Boolean);
+  const classDetails = classes
+    .map((c) => {
+      const subject = subjects.find((s) => s.id === c.subjectId);
+      if (!subject) return null;
+      return {
+        subjectId: subject.id,
+        lecture_name: c.lecturerName,
+        subjectCode: subject.code,
+        class: c.className,
+        credit: subject.credits,
+        totalStudent: c.enrollments.filter((e) => e.status === "enrolled")
+          .length,
+      };
+    })
+    .filter(Boolean);
   console.log("class details");
   console.log(classDetails);
 
@@ -67,11 +74,49 @@ function App() {
     return acc;
   }, {});
 
-  console.log(groups);
+  const [keyword, setKeyword] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const subject = searchParams.get("subject") || "";
+  const handleSubject = (value) => {
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+      if (value === "") {
+        params.delete("subject");
+      } else {
+        params.set("subject", value);
+      }
+      return params;
+    });
+  };
+  const lecturers = Object.values(groups);
 
-  return <div className="App">
-    <ListLecturer lecturers={Object.values(groups)}/>
-  </div>;
+  const subjectsSet = [...new Set(lecturers.flatMap((lecturer) => lecturer.subjects.map((s) => s.code)))];
+  console.log(subjectsSet)
+
+  const filteredSubjects = Object.values(groups).filter((c) => {
+    const matchKeyword = (c.nameTeacher ?? "")
+      .toLowerCase()
+      .includes(keyword.toLowerCase());
+    const matchSubject =
+      subject === "" || ((c.subjects?? []).some((s) => (s.code ?.toLowerCase() === subject.toLowerCase())));
+
+    return matchKeyword && matchSubject;
+  });
+
+  return (
+    <div className="App">
+      <Routes>
+        <Route path="/lecturers" element={<Home 
+          subject={subject}
+          lecturers={filteredSubjects}
+          subjectsSet={subjectsSet}
+          handleSubject={handleSubject}
+          keyword={keyword}
+          setKeyword={setKeyword}
+        />}/>
+      </Routes>
+    </div>
+  );
 }
 
 export default App;

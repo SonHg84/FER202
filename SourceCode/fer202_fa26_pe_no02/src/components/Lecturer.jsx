@@ -14,7 +14,7 @@ const Lecturer = ({ lecturer }) => {
       >
         <Card.Body className="d-flex flex-column align-items-start">
           <Card.Title>{lecturer.nameTeacher}</Card.Title>
-          <Card.Text>Subject: {lecturer.subjects.map((s)=>(<>s.code</>))}</Card.Text>
+          <Card.Text>Subject: {(lecturer.subjects??[]).map((s)=>(s.code))}</Card.Text>
           <hr />
           <Card.Text>Total Classes: {lecturer.totalClasses}</Card.Text>
           <Card.Text>Total Credits: {lecturer.totalCredits}</Card.Text>

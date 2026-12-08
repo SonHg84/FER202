@@ -17,11 +17,13 @@ const student = {
 };
 
 function bookTicket(booking, movieId) {
+  // Kiểm tra phim tồn tại và còn vé.
   const movie = booking.movies.find((item) => item.id === movieId);
   if (!movie || movie.availableTickets <= 0) {
     return booking;
   }
 
+  // Giảm vé còn và tăng vé đã bán của phim được chọn.
   const movies = booking.movies.map((item) =>
     item.id === movieId
       ? {
@@ -32,7 +34,10 @@ function bookTicket(booking, movieId) {
       : item,
   );
 
-  const existingTicket = booking.tickets.find((ticket) => ticket.movieId === movieId);
+  // Mua lại thì cộng số lượng, mua lần đầu thì thêm dòng vé.
+  const existingTicket = booking.tickets.find(
+    (ticket) => ticket.movieId === movieId,
+  );
   const tickets = existingTicket
     ? booking.tickets.map((ticket) =>
         ticket.movieId === movieId
@@ -48,7 +53,14 @@ function bookTicket(booking, movieId) {
 }
 
 function App() {
-  const [booking, setBooking] = useState({ movies: initialMovies, tickets: [] });
+  // Kho vé và vé đã mua được cập nhật cùng nhau.
+  const [booking, setBooking] = useState({
+    movies: initialMovies,
+    tickets: [],
+  });
+
+  // ĐÃ XÓA đoạn booking_h và setBooking gây vòng lặp vô hạn ở đây
+
   const totalTickets = booking.tickets.reduce(
     (total, ticket) => total + ticket.quantity,
     0,
@@ -61,6 +73,7 @@ function App() {
   }, [totalTickets]);
 
   function handleBuyTicket(movieId) {
+    // Dùng state mới nhất cho mỗi lần bấm mua vé.
     setBooking((currentBooking) => bookTicket(currentBooking, movieId));
   }
 
@@ -74,14 +87,19 @@ function App() {
           <MovieList
             id="now-showing"
             title="Now Showing"
-            movies={booking.movies.filter((movie) => movie.status === "Now Showing")}
+            movies={booking.movies.filter(
+              (movie) =>
+                movie.status === "Now Showing" && movie.availableTickets > 0,
+            )}
             onBuyTicket={handleBuyTicket}
           />
           <MovieList
             id="coming-soon"
             title="Coming Soon"
             emptyMessage="No upcoming movies."
-            movies={booking.movies.filter((movie) => movie.status === "Coming Soon")}
+            movies={booking.movies.filter(
+              (movie) => movie.status === "Coming Soon",
+            )}
             onBuyTicket={handleBuyTicket}
           />
         </div>
