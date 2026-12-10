@@ -67,8 +67,6 @@ function App() {
   };
 
   const subjectsSet = [...new Set(classDetails.map((cd) => cd.subjectCode))];
-  console.log("==========");
-  console.log(subjectsSet);
 
   const filteredSubjects = classDetails.filter((c) => {
     const matchKeyword = (c.lecture_name ?? "")

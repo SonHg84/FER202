@@ -26,3 +26,31 @@ Khi ma muon cap nhap du lieu thay doi thi buoc phai su dung thuoc tinh set cho h
       };
     })
     .filter(Boolean);
+
+
+  const [keyword, setKeyword] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const subject = searchParams.get("subject") || "";
+  const handleSubject = (value) => {
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+      if (value === "") {
+        params.delete("subject");
+      } else {
+        params.set("subject", value);
+      }
+      return params;
+    });
+  };
+
+  const subjectsSet = [...new Set(classDetails.map((cd) => cd.subjectCode))];
+
+  const filteredSubjects = classDetails.filter((c) => {
+    const matchKeyword = (c.lecture_name ?? "")
+      .toLowerCase()
+      .includes(keyword.toLowerCase());
+    const matchSubject =
+      subject === "" || c.subjectCode.toLowerCase() === subject.toLowerCase();
+
+    return matchKeyword && matchSubject;
+  });
