@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button, Card } from "react-bootstrap";
+import { Link } from "react-router-dom";
 
 const Lecturer = ({ lecturer }) => {
   const [selected, setSelected] = useState(null);
@@ -13,19 +14,25 @@ const Lecturer = ({ lecturer }) => {
         border={tone || undefined}
       >
         <Card.Body className="d-flex flex-column align-items-start">
-          <Card.Title>{lecturer.nameTeacher}</Card.Title>
-          <Card.Text>Subject: {(lecturer.subjects??[]).map((s)=>(s.code))}</Card.Text>
+          <Card.Title>{lecturer.lecture_name}</Card.Title>
+          <Card.Text>Subject: {lecturer.subjectCode}</Card.Text>
           <hr />
-          <Card.Text>Total Classes: {lecturer.totalClasses}</Card.Text>
-          <Card.Text>Total Credits: {lecturer.totalCredits}</Card.Text>
-          <Card.Text>Total Enrolled Students: {lecturer.totalEnrolled}</Card.Text>
-          <Button
-            variant={tone ? "light" : "primary"}
-            className="mt-auto handle-center"
-            // onClick={() => setSelected(product)}
-          >
-            View Curriculum
-          </Button>
+          <Card.Text>Total Classes: {lecturer.class}</Card.Text>
+          <Card.Text>Total Credits: {lecturer.credit}</Card.Text>
+          <Card.Text>
+            Total Enrolled Students: {lecturer.totalStudent}
+          </Card.Text>
+
+          <Link className=" handle-center" to={`/subjects/${lecturer.subjectId}/curriculum`}>
+            {" "}
+            <Button
+              variant={tone ? "light" : "primary"}
+              className="mt-auto"
+              // onClick={() => setSelected(product)}
+            >
+              View Curriculum
+            </Button>
+          </Link>
         </Card.Body>
       </Card>
     </>

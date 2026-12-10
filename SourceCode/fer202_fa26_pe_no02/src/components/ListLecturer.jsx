@@ -4,13 +4,14 @@ import Lecturer from "./Lecturer";
 const ListLecturer = ({ lecturers }) => {
   return (
     <>
-        <Row className="g-1">
-      {lecturers.map((l) => (
-        <Col key={l.id} xs={12} md={6} lg={3}>
-          <Lecturer lecturer={l} />
-        </Col>
-      ))}
-    </Row></>
+      <Row className="g-1">
+        {lecturers.map((l) => (
+          <Col key={l.id} xs={12} md={6} lg={3}>
+            <Lecturer lecturer={l} />
+          </Col>
+        ))}
+      </Row>
+    </>
   );
 };
 

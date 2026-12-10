@@ -1,0 +1,105 @@
+================================================================================
+
+TỔNG HỢP KIẾN THỨC: CHECKBOX, RADIO TRONG REACT & JSON.STRINGIFY, OBJECT.VALUES
+
+================================================================================
+
+
+
+--------------------------------------------------------------------------------
+
+PHẦN 1: XỬ LÝ CHECKBOX VÀ RADIO TRONG REACT
+
+--------------------------------------------------------------------------------
+
+
+import { useState } from "react";
+
+const Hobby = () => {
+  const HOBBY_OPTIONS = [
+    { id: "coding", label: "Lập trình" },
+    { id: "gaming", label: "Chơi game" },
+    { id: "reading", label: "Đọc sách" },
+    { id: "travel", label: "Du lịch" },
+  ];
+
+  const [selectionHobbies, setSelectionHobbies] = useState("");
+
+  const handleCheckBoxChange = (e) => {
+    const { value, checked } = e.target;
+    if (checked) {
+      setSelectionHobbies((prev) => [...prev, value]);
+    } else {
+      setSelectionHobbies((prev) => prev.filter((item) => item !== value));
+    }
+  };
+  return (
+    <>
+      <h4>Chon so thich cua ban</h4>
+      {HOBBY_OPTIONS.map((hobby) => (
+        <label key={hobby.id} style={{ display: "block", marginBottom: "8px" }}>
+          <input
+            type="checkbox"
+            value={hobby.id}
+            checked={selectionHobbies.includes(hobby.id)}
+            onChange={handleCheckBoxChange}
+          ></input>
+
+          {hobby.id}
+        </label>
+      ))}
+
+      <p>Mang da chon: {JSON.stringify(selectionHobbies)}</p>
+    </>
+  );
+};
+
+export default Hobby;
+
+
+
+--------------------------------------------------------------------------------
+
+PHẦN 2: SO SÁNH JSON.stringify() VÀ Object.values()
+
+--------------------------------------------------------------------------------
+
+
+
++------------------+-----------------------------------+-----------------------------------+
+
+| Tiêu chí         | JSON.stringify(data)              | Object.values(obj)                |
+
++------------------+-----------------------------------+-----------------------------------+
+
+| Đầu vào          | Bất kỳ (Object, Array, Number...) | Object (hoặc chuỗi/mảng)          |
+
+| Đầu ra           | Một chuỗi (string) duy nhất       | Một mảng (Array) chứa các giá trị |
+
+| Mục đích chính   | Đóng gói dữ liệu để lưu trữ,      | Chuyển cấu trúc key-value thành   |
+
+|                  | truyền qua mạng hoặc in ra text   | danh sách để duyệt vòng lặp,      |
+
+|                  |                                   | tính toán                         |
+
++------------------+-----------------------------------+-----------------------------------+
+
+
+
+* HOÀN CẢNH SỬ DỤNG THỰC TẾ:
+
+1. JSON.stringify(data):
+
+   - Lưu Object/Array vào localStorage hoặc sessionStorage.
+
+   - Đóng gói body gửi lên Server qua fetch() / API (POST, PUT).
+
+   - Render nhanh Object/Array ra giao diện JSX để debug: <pre>{JSON.stringify(data, null, 2)}</pre>.
+
+
+
+2. Object.values(obj):
+
+   - Chuyển Object map theo ID sang mảng để dùng .map(), .filter(), .reduce() (ví dụ tính tổng giỏ hàng).
+
+   - Kiểm tra nhanh xem Object lỗi form có thông báo lỗi nào khác rỗng không: Object.values(errors).some(err => err !== '').

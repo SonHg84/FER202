@@ -5,6 +5,7 @@ import ListLecturer from "./components/ListLecturer";
 import SubjectFilter from "./components/LecturerFilter";
 import { Route, Routes, useSearchParams } from "react-router-dom";
 import Home from "./pages/Home";
+import SubjectCurriculum from "./components/SubjectCurriculum";
 
 function App() {
   const API_CLASSES = "http://localhost:9999/classes";
@@ -36,43 +37,19 @@ function App() {
       const subject = subjects.find((s) => s.id === c.subjectId);
       if (!subject) return null;
       return {
+        id: c.id,
         subjectId: subject.id,
         lecture_name: c.lecturerName,
         subjectCode: subject.code,
-        class: c.className,
+        class: 1,
         credit: subject.credits,
         totalStudent: c.enrollments.filter((e) => e.status === "enrolled")
           .length,
       };
     })
     .filter(Boolean);
-  console.log("class details");
+  console.log("CLASS DETAILS");
   console.log(classDetails);
-
-  const groups = classDetails.reduce((acc, c) => {
-    const nameTeacher = c.lecture_name;
-    if (!acc[nameTeacher]) {
-      acc[nameTeacher] = {
-        nameTeacher: nameTeacher,
-        subjects: [],
-        totalClasses: 0,
-        totalCredits: 0,
-        totalEnrolled: 0,
-      };
-    }
-    if (!acc[nameTeacher].subjects.some((s) => s.code === c.subjectCode)) {
-      acc[nameTeacher].subjects.push({
-        id: c.subjectId,
-        code: c.subjectCode,
-      });
-    }
-
-    acc[nameTeacher].totalClasses += 1;
-    acc[nameTeacher].totalCredits += c.credit;
-    acc[nameTeacher].totalEnrolled += c.totalStudent;
-
-    return acc;
-  }, {});
 
   const [keyword, setKeyword] = useState("");
   const [searchParams, setSearchParams] = useSearchParams();
@@ -88,32 +65,43 @@ function App() {
       return params;
     });
   };
-  const lecturers = Object.values(groups);
 
-  const subjectsSet = [...new Set(lecturers.flatMap((lecturer) => lecturer.subjects.map((s) => s.code)))];
-  console.log(subjectsSet)
+  const subjectsSet = [...new Set(classDetails.map((cd) => cd.subjectCode))];
+  console.log("==========");
+  console.log(subjectsSet);
 
-  const filteredSubjects = Object.values(groups).filter((c) => {
-    const matchKeyword = (c.nameTeacher ?? "")
+  const filteredSubjects = classDetails.filter((c) => {
+    const matchKeyword = (c.lecture_name ?? "")
       .toLowerCase()
       .includes(keyword.toLowerCase());
     const matchSubject =
-      subject === "" || ((c.subjects?? []).some((s) => (s.code ?.toLowerCase() === subject.toLowerCase())));
+      subject === "" || c.subjectCode.toLowerCase() === subject.toLowerCase();
 
     return matchKeyword && matchSubject;
   });
 
+  // Xu ly logic cho Question 2
+
   return (
     <div className="App">
       <Routes>
-        <Route path="/lecturers" element={<Home 
-          subject={subject}
-          lecturers={filteredSubjects}
-          subjectsSet={subjectsSet}
-          handleSubject={handleSubject}
-          keyword={keyword}
-          setKeyword={setKeyword}
-        />}/>
+        <Route
+          path="/lecturers"
+          element={
+            <Home
+              subject={subject}
+              lecturers={filteredSubjects}
+              subjectsSet={subjectsSet}
+              handleSubject={handleSubject}
+              keyword={keyword}
+              setKeyword={setKeyword}
+            />
+          }
+        />
+        <Route
+          path="/subjects/:id/curriculum"
+          element={<SubjectCurriculum subjects={subjects} classes={classes} />}
+        />
       </Routes>
     </div>
   );

@@ -73,7 +73,7 @@
       "className": "SE1701",
       "subjectId": "65aa00000000000000000001",
       "lecturerName": "Dr. Nguyen Minh Tuan",
-      "status": "OPEN",
+      "status": "CLOSE",
       "enrollments": [
         {
           "studentId": "65dd00000000000000000001",
@@ -852,5 +852,6 @@
       "attendanceRate": 62.5,
       "warning": true
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
