@@ -1,70 +1,56 @@
-# Getting Started with Create React App
+# Lab 3 — Student Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React, React Bootstrap và React Router. Dữ liệu lấy từ `src/data/student.js`.
 
-## Available Scripts
+## Chạy dự án
 
-In the project directory, you can run:
+```bash
+npm install
+npm start
+```
 
-### `npm start`
+Mở http://localhost:3000. Dự án dùng dữ liệu cục bộ, không cần chạy JSON Server.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm test -- --watchAll=false
+npm run build
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Chức năng theo đề
 
-### `npm test`
+1. **Home (`/`):** tiêu đề, tổng sinh viên, số lượng theo ngành SE/BA/MC và liên kết tới danh sách.
+2. **Students (`/students`):** hiển thị bằng `StudentCard`, dùng `map()` và đếm số kết quả sau khi lọc.
+3. **Search:** tìm tên ngay khi nhập, không phân biệt hoa thường; xóa từ khóa vẫn giữ bộ lọc ngành.
+4. **Major:** All Majors, SE, BA, MC; kết hợp đồng thời với tìm kiếm.
+5. **GPA:** Default, Low to High, High to Low; sắp xếp trên bản sao để giữ nguyên thứ tự dữ liệu gốc.
+6. **Pagination:** tối đa 5 sinh viên/trang, Previous/Next, các nút số trang và thông tin trang hiện tại. Thay đổi tìm kiếm/ngành/sắp xếp sẽ về trang 1.
+7. **Student Detail (`/students/:id`):** ID, họ tên, ngành, GPA; xử lý ID không tồn tại và quay lại danh sách kèm điều kiện đang xem.
+8. **Favorites:** thêm/xóa, đếm trên thanh điều hướng và lưu LocalStorage qua hook `useFavorites`. Nhấn Favorites để xem các sinh viên đã lưu.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Các điều kiện tìm kiếm, lọc, sắp xếp và trang được lưu bằng URL search params.
+Ví dụ: `/students?major=SE&sort=desc&page=2`.
 
-### `npm run build`
+Giữ nguyên bộ dữ liệu 31 sinh viên đã có, bao gồm Hoang Van Son (HE191304).
+Thống kê và số trang được tính theo dữ liệu thực tế, không cố định theo số trong hình minh họa.
+Avatar dùng duy nhất ảnh `src/assets/sonhg84.jpg`, bo tròn bằng CSS.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Cấu trúc chính
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```text
+src/
+  assets/sonhg84.jpg
+  components/
+    Navbar.jsx
+    StudentCard.jsx
+    Pagination.jsx
+  data/student.js
+  hooks/useFavorites.jsx
+  pages/
+    Home.jsx
+    Student.jsx
+    StudentDetail.jsx
+  App.js
+  App.css
+  index.js
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
