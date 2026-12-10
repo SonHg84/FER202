@@ -1,0 +1,28 @@
+Khi ma muon cap nhap du lieu thay doi thi buoc phai su dung thuoc tinh set cho hop ly
+
+      setClasses((prev) =>
+        prev.map((c) =>
+          selectionHobbies.includes(c.id) ? { ...c, status: "CLOSED" } : c,
+        ),
+      );
+
+      setSelectionHobbies([]);
+
+
+
+  const classDetails = classes
+    .map((c) => {
+      const subject = subjects.find((s) => s.id === c.subjectId);
+      if (!subject) return null;
+      return {
+        id: c.id,
+        subjectId: subject.id,
+        lecture_name: c.lecturerName,
+        subjectCode: subject.code,
+        class: 1,
+        credit: subject.credits,
+        totalStudent: c.enrollments.filter((e) => e.status === "enrolled")
+          .length,
+      };
+    })
+    .filter(Boolean);

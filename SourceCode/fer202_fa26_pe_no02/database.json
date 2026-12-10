@@ -73,7 +73,7 @@
       "className": "SE1701",
       "subjectId": "65aa00000000000000000001",
       "lecturerName": "Dr. Nguyen Minh Tuan",
-      "status": "CLOSE",
+      "status": "CLOSED",
       "enrollments": [
         {
           "studentId": "65dd00000000000000000001",
@@ -98,7 +98,7 @@
       "className": "SE1702",
       "subjectId": "65aa00000000000000000001",
       "lecturerName": "MSc. Tran Thi Lan",
-      "status": "OPEN",
+      "status": "CLOSED",
       "enrollments": [
         {
           "studentId": "65dd00000000000000000004",
@@ -119,7 +119,7 @@
       "className": "SE1703",
       "subjectId": "65aa00000000000000000002",
       "lecturerName": "Dr. Le Quoc Hung",
-      "status": "OPEN",
+      "status": "CLOSED",
       "enrollments": [
         {
           "studentId": "65dd00000000000000000001",

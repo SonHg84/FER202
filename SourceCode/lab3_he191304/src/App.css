@@ -121,3 +121,9 @@
     --bs-pagination-font-size: 0.875rem;
   }
 }
+
+.moveCenter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

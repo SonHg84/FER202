@@ -30,6 +30,9 @@ npm run build
 Các điều kiện tìm kiếm, lọc, sắp xếp và trang được lưu bằng URL search params.
 Ví dụ: `/students?major=SE&sort=desc&page=2`.
 
+Số sinh viên mỗi trang chỉnh tại `PAGE_SIZE` trong `src/pages/Students.jsx`.
+Hiện đặt 4 theo cấu hình đã chỉnh; yêu cầu của đề là tối đa 5.
+
 Giữ nguyên bộ dữ liệu 31 sinh viên đã có, bao gồm Hoang Van Son (HE191304).
 Thống kê và số trang được tính theo dữ liệu thực tế, không cố định theo số trong hình minh họa.
 Avatar dùng duy nhất ảnh `src/assets/sonhg84.jpg`, bo tròn bằng CSS.
@@ -47,7 +50,7 @@ src/
   hooks/useFavorites.jsx
   pages/
     Home.jsx
-    Student.jsx
+    Students.jsx
     StudentDetail.jsx
   App.js
   App.css

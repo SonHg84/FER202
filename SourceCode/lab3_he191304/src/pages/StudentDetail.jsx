@@ -29,7 +29,7 @@ const StudentDetail = ({ favorites, onToggleFavorite }) => {
 
   return (
     <section aria-labelledby="detail-title">
-      <Button as={Link} to={backUrl} variant="outline-secondary" className="mb-4">
+      <Button as={Link} role="link" to={backUrl} variant="outline-secondary" className="mb-4">
         <span aria-hidden="true">← </span>Back to Students
       </Button>
       <Card className="detail-card">
@@ -52,7 +52,7 @@ const StudentDetail = ({ favorites, onToggleFavorite }) => {
               </Table>
               <Button variant={isFavorite ? "warning" : "outline-dark"} aria-pressed={isFavorite}
                 onClick={() => onToggleFavorite(student.id)}>
-                <span aria-hidden="true">{isFavorite ? "★" : "☆"} </span>
+                <span aria-hidden="true">{isFavorite ? "⭐" : "🌟"} </span>
                 {isFavorite ? "Remove from Favorites" : "Add to Favorites"}
               </Button>
             </Col>

@@ -100,7 +100,7 @@ function App() {
         />
         <Route
           path="/subjects/:id/curriculum"
-          element={<SubjectCurriculum subjects={subjects} classes={classes} />}
+          element={<SubjectCurriculum subjects={subjects} classes={classes} setClasses={setClasses}/>}
         />
       </Routes>
     </div>

@@ -1,10 +1,10 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Header from "./Header";
 import { Table } from "react-bootstrap";
 import { useState } from "react";
 import axios from "axios";
 
-const SubjectCurriculum = ({ subjects, classes }) => {
+const SubjectCurriculum = ({ subjects, classes, setClasses }) => {
   const [striped, setStriped] = useState("rows");
   const [dark, setDark] = useState(false);
   const [small, setSmall] = useState(false);
@@ -36,15 +36,24 @@ const SubjectCurriculum = ({ subjects, classes }) => {
       setSelectionHobbies((prev) => prev.filter((item) => item !== value));
     }
   };
+  const [result, setResult] = useState("");
 
   const handleClose = async () => {
-    if (subject?.status !== "ACTIVE" || selectionHobbies.length === 0) return;
+    if (subject?.status !== "ACTIVE") return;
+
+    if (selectionHobbies.length === 0) {
+      setResult("Please select at least one class to close");
+      return;
+    }
+
+    setResult(`${selectionHobbies.length} class(es) closed successfully`);
+    console.log("select");
 
     try {
       await Promise.all(
         selectionHobbies.map((id) =>
           axios.patch(`http://localhost:9999/classes/${id}`, {
-            status: "CLOSE",
+            status: "CLOSED",
           }),
         ),
       );
@@ -55,11 +64,18 @@ const SubjectCurriculum = ({ subjects, classes }) => {
         ),
       );
 
+      setClasses((prev) =>
+        prev.map((c) =>
+          selectionHobbies.includes(c.id) ? { ...c, status: "CLOSED" } : c,
+        ),
+      );
+
       setSelectionHobbies([]);
     } catch (error) {
       console.log("Loi khi dong lop: ", error);
     }
   };
+
   return (
     <>
       <Header url={window.location.href} />
@@ -86,6 +102,7 @@ const SubjectCurriculum = ({ subjects, classes }) => {
             ? ""
             : "This subject is inactive. Classes cannot be updated."}
 
+          <div>{result}</div>
           <div>
             {subjectCurriculum.length !== 0 ? (
               <Table
@@ -115,6 +132,9 @@ const SubjectCurriculum = ({ subjects, classes }) => {
                           value={sc.id}
                           checked={selectionHobbies.includes(sc.id)}
                           onChange={handleCheckBoxChange}
+                          disabled={
+                            sc.status !== "OPEN"
+                          }
                         ></input>
                       </td>
                       <td>{sc.className}</td>
@@ -129,13 +149,18 @@ const SubjectCurriculum = ({ subjects, classes }) => {
               <p>No classes found for this subject</p>
             )}
 
-            <button
-              onClick={handleClose}
-              disabled={subject.status !== "ACTIVE"}
-              variant="primary"
+            <Link
+              className=" handle-center"
+              to={`/subjects/${subject.id}/curriculum`}
             >
-              Closed selected class
-            </button>
+              <button
+                onClick={handleClose}
+                disabled={subject.status !== "ACTIVE"}
+                variant="primary"
+              >
+                Closed selected class
+              </button>
+            </Link>
           </div>
         </>
       )}

@@ -28,7 +28,7 @@ const StudentCard = ({ student, isFavorite, onToggleFavorite, listUrl }) => {
             size="sm"
             aria-label={`View details for ${student.name}`}
           >
-            <span aria-hidden="true">👁 </span>Details
+            <span aria-hidden="true">👁️</span>Details
           </Button>
           <Button
             variant={isFavorite ? "warning" : "outline-secondary"}
@@ -37,7 +37,7 @@ const StudentCard = ({ student, isFavorite, onToggleFavorite, listUrl }) => {
             aria-label={`${isFavorite ? "Remove" : "Add"} ${student.name} ${isFavorite ? "from" : "to"} favorites`}
             onClick={() => onToggleFavorite(student.id)}
           >
-            <span aria-hidden="true">{isFavorite ? "★" : "☆"} </span>
+            <span aria-hidden="true">{isFavorite ? "⭐" : "🌟"} </span>
             {isFavorite ? "Favorited" : "Favorite"}
           </Button>
         </div>
